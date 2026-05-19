@@ -430,14 +430,18 @@ class _TheoryJudge:
 
     is_theory = True
 
+    def __init__(self, pn_weights: Optional[dict] = None):
+        self.pn_weights = pn_weights
+
     def score(self, data: np.ndarray, output_format: str = "freqs") -> "type[object]":
         """Score raw generator output based on the adapter's output_format."""
         per_note = None
+        pn_w = self.pn_weights
         if output_format == "voices":
             freqs_flat = data.flatten()
             score = theory_reward(freqs_flat, voices=data)
             breakdown = theory_reward_breakdown(freqs_flat, voices=data)
-            per_note = theory_reward_per_note(freqs_flat)
+            per_note = theory_reward_per_note(freqs_flat, pn_weights=pn_w)
         elif output_format == "expressive":
             n_notes = len(data) // 3
             f = data[:n_notes]
@@ -445,11 +449,12 @@ class _TheoryJudge:
             v = data[2 * n_notes:]
             score = theory_reward(f, durations=d, velocities=v)
             breakdown = theory_reward_breakdown(f, durations=d, velocities=v)
-            per_note = theory_reward_per_note(f, durations=d, velocities=v)
+            per_note = theory_reward_per_note(f, durations=d, velocities=v,
+                                              pn_weights=pn_w)
         else:
             score = theory_reward(data)
             breakdown = theory_reward_breakdown(data)
-            per_note = theory_reward_per_note(data)
+            per_note = theory_reward_per_note(data, pn_weights=pn_w)
 
         critique = " | ".join(f"{k}={val:.2f}" for k, val in breakdown.items())
         return type("R", (), {"score": score, "critique": critique,
@@ -457,11 +462,12 @@ class _TheoryJudge:
 
 
 def _build_judge(name: str, qwen_model: str, qwen_device: str,
-                 prompt_style: str = "original"):
+                 prompt_style: str = "original",
+                 pn_weights: Optional[dict] = None):
     if name == "stub":
         return _StubJudge()
     if name == "theory":
-        return _TheoryJudge()
+        return _TheoryJudge(pn_weights=pn_weights)
     if name == "qwen":
         from src.analysis.qwen_judge import QwenJudge
         return QwenJudge(model=qwen_model, device=qwen_device,
@@ -545,7 +551,8 @@ def train(generator: str,
           max_retries: int = 2,
           freq_std_clamp: Optional[float] = None,
           scale_snap: float = 0.0,
-          scale_key: Optional[str] = None):
+          scale_key: Optional[str] = None,
+          pn_weights: Optional[dict] = None):
     if generator not in _ADAPTERS:
         raise ValueError(f"unknown generator {generator!r}")
     adapter = _ADAPTERS[generator]
@@ -586,8 +593,11 @@ def train(generator: str,
 
     print(f"building judge: {judge} on {qwen_device} "
           f"(prompt={prompt_style})", flush=True)
+    if pn_weights:
+        print(f"per-note weight overrides: {pn_weights}", flush=True)
     j = _build_judge(judge, qwen_model, qwen_device,
-                     prompt_style=prompt_style)
+                     prompt_style=prompt_style,
+                     pn_weights=pn_weights)
 
     out_path = Path(out_dir)
     out_path.mkdir(parents=True, exist_ok=True)
@@ -737,7 +747,22 @@ def main():
     p.add_argument("--scale-key", type=str, default=None,
                    help="scale for snap, e.g. 'C_major', 'A_natural_minor', "
                         "'Bb_blues', 'F#_harmonic_minor' (default: C major)")
+    p.add_argument("--pn-weight", action="append", default=None,
+                   metavar="NAME=VALUE",
+                   help="override a per-note reward weight, e.g. "
+                        "--pn-weight cadence=5.0. Repeat for multiple. "
+                        "Keys: key, interval, step, rhythm, dynamics, "
+                        "cadence, tension")
     args = p.parse_args()
+
+    pn_weights = None
+    if args.pn_weight:
+        pn_weights = {}
+        for spec in args.pn_weight:
+            if "=" not in spec:
+                raise ValueError(f"--pn-weight must be NAME=VALUE, got {spec!r}")
+            name, val = spec.split("=", 1)
+            pn_weights[name.strip()] = float(val)
 
     train(
         generator=args.generator,
@@ -757,6 +782,7 @@ def main():
         freq_std_clamp=args.freq_std_clamp,
         scale_snap=args.scale_snap,
         scale_key=args.scale_key,
+        pn_weights=pn_weights,
     )
 
 

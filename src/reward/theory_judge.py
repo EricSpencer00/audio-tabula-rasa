@@ -603,16 +603,33 @@ def theory_reward(freqs: np.ndarray,
     return float(score)
 
 
+PER_NOTE_DEFAULT_WEIGHTS = {
+    "key": 5.0,
+    "interval": 2.0,
+    "step": 1.5,
+    "rhythm": 1.0,
+    "dynamics": 0.5,
+    "cadence": 1.0,
+    "tension": 0.8,
+}
+
+
 def theory_reward_per_note(freqs: np.ndarray,
                            durations: Optional[np.ndarray] = None,
                            velocities: Optional[np.ndarray] = None,
                            root_hz: Optional[float] = None,
                            scale: Optional[Tuple[int, ...]] = None,
+                           pn_weights: Optional[dict] = None,
                            ) -> np.ndarray:
     """Per-note reward for fine-grained REINFORCE credit assignment.
 
     Returns shape (N,) combining local pitch, rhythm, and dynamics signals.
     Key adherence is heavily weighted since it's the primary quality driver.
+
+    ``pn_weights`` overrides any of the keys in PER_NOTE_DEFAULT_WEIGHTS
+    (key, interval, step, rhythm, dynamics, cadence, tension). Useful for
+    boosting a sparse signal (e.g., cadence is non-zero only at phrase
+    boundaries, so a higher weight increases its training signal).
     """
     f = np.asarray(freqs, dtype=np.float64)
     n = len(f)
@@ -719,14 +736,15 @@ def theory_reward_per_note(freqs: np.ndarray,
                                float(np.exp(-tonic_dist * 1.5)))
 
     # Combine: key adherence dominates, all others contribute
-    w_total = 5.0 + 2.0 + 1.5 + 1.0 + 0.5 + 1.0 + 0.8
-    per_note = (5.0 * key_per_note
-                + 2.0 * interval_per_note
-                + 1.5 * step_per_note
-                + 1.0 * rhythm_per_note
-                + 0.5 * dynamics_per_note
-                + 1.0 * cadence_per_note
-                + 0.8 * tension_per_note)
+    w = {**PER_NOTE_DEFAULT_WEIGHTS, **(pn_weights or {})}
+    w_total = sum(w.values())
+    per_note = (w["key"] * key_per_note
+                + w["interval"] * interval_per_note
+                + w["step"] * step_per_note
+                + w["rhythm"] * rhythm_per_note
+                + w["dynamics"] * dynamics_per_note
+                + w["cadence"] * cadence_per_note
+                + w["tension"] * tension_per_note)
     per_note /= w_total
 
     return per_note.astype(np.float32)

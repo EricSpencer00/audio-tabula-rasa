@@ -405,6 +405,38 @@ class TestPerNoteReward:
         assert np.all(np.isfinite(pn))
         assert pn.max() > 0.0
 
+    def test_pn_weights_override_boosts_cadence(self):
+        """With cadence weight bumped, phrase-end positions should stand
+        out more relative to non-phrase-end positions."""
+        # 8 notes, phrase_len=4 → phrase boundaries at indices 3 and 7
+        seq = np.array([C4, E4, G4, C4, F4, A4, G4, C4])
+        default = theory_reward_per_note(seq, root_hz=C4,
+                                         scale=SCALES["major"])
+        boosted = theory_reward_per_note(seq, root_hz=C4,
+                                         scale=SCALES["major"],
+                                         pn_weights={"cadence": 5.0})
+
+        # Phrase-end positions (3 and 7) have non-zero cadence_per_note,
+        # other positions have zero. Boosting the weight should widen the
+        # gap between phrase-end and non-phrase-end positions.
+        end_idx = [3, 7]
+        non_end_idx = [0, 1, 2, 4, 5, 6]
+        default_gap = default[end_idx].mean() - default[non_end_idx].mean()
+        boosted_gap = boosted[end_idx].mean() - boosted[non_end_idx].mean()
+        assert boosted_gap > default_gap, (
+            f"Boosting cadence weight should widen end-vs-non-end gap; "
+            f"default={default_gap:.4f} boosted={boosted_gap:.4f}")
+
+    def test_pn_weights_default_unchanged(self):
+        """Passing no pn_weights must produce the same result as before
+        (regression guard for downstream training)."""
+        seq = C_MAJOR_SCALE
+        a = theory_reward_per_note(seq)
+        b = theory_reward_per_note(seq, pn_weights=None)
+        c = theory_reward_per_note(seq, pn_weights={})
+        np.testing.assert_array_equal(a, b)
+        np.testing.assert_array_equal(a, c)
+
 
 class TestUtilities:
     def test_freqs_to_semitones(self):
