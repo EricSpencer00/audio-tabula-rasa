@@ -14,19 +14,28 @@ import math
 import torch
 import torch.nn as nn
 
+from src.generator.melody_generator import _build_scale_table, _snap_to_scale
+
 
 class AutoregressiveMelodyGenerator(nn.Module):
     F_MIN = 110.0
     F_MAX = 880.0
 
     def __init__(self, hidden: int = 96, n_notes: int = 16,
-                 init_noise_dim: int = 8):
+                 init_noise_dim: int = 8,
+                 freq_std_clamp: float = 1.0,
+                 scale_snap: float = 0.0,
+                 scale_degrees: tuple = (0, 2, 4, 5, 7, 9, 11),
+                 scale_root: int = -9):
         super().__init__()
         self.n_notes = n_notes
         self.hidden = hidden
         self.init_noise_dim = init_noise_dim
         self._log_lo = math.log(self.F_MIN)
         self._log_hi = math.log(self.F_MAX)
+        self._freq_std_clamp = freq_std_clamp
+        self.scale_snap = scale_snap
+        self._scale_table = _build_scale_table(scale_degrees, scale_root)
 
         # Initial hidden state is conditioned on a latent z so the
         # generator can produce different "melodies" given different
@@ -59,13 +68,20 @@ class AutoregressiveMelodyGenerator(nn.Module):
             h = self.gru(inp, h)
             params = self.out_proj(h)
             mean_raw = params[:, 0]
-            log_std = params[:, 1].clamp(min=-4.0, max=1.0)
+            log_std = params[:, 1].clamp(min=-4.0, max=self._freq_std_clamp)
             mean = (torch.sigmoid(mean_raw)
                     * (self._log_hi - self._log_lo)
                     + self._log_lo)
             std = torch.exp(log_std)
             dist = torch.distributions.Normal(mean, std)
             sample_log = dist.rsample().clamp(min=self._log_lo, max=self._log_hi)
+            if self.scale_snap > 0:
+                # Snap unsqueezed to (B, 1, ...) to match _snap_to_scale's
+                # expected shape (operates on last dim).
+                snapped = _snap_to_scale(sample_log.unsqueeze(0),
+                                         self._scale_table).squeeze(0)
+                sample_log = ((1 - self.scale_snap) * sample_log
+                              + self.scale_snap * snapped)
             log_probs.append(dist.log_prob(sample_log))
             # Feed the normalized log-freq as the next input
             prev_log = ((sample_log - self._log_lo)
@@ -73,7 +89,9 @@ class AutoregressiveMelodyGenerator(nn.Module):
             notes.append(torch.exp(sample_log))
 
         freqs = torch.stack(notes, dim=1)
-        log_prob = torch.stack(log_probs, dim=1).sum(dim=-1)
+        per_note_lp = torch.stack(log_probs, dim=1)
+        log_prob = per_note_lp.sum(dim=-1)
+        self._last_per_note_lp = per_note_lp
         return freqs, log_prob
 
     def entropy_at(self, batch_size: int, device: str = "cpu"):
