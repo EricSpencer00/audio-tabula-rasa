@@ -1,0 +1,57 @@
+[
+  {
+    "file": "results/audio/theory_ar_v2_cadbost/sample_0.wav",
+    "total": 2.3498296066580204,
+    "key_adherence": 0.7716655127840377,
+    "interval_quality": 0.6933333333333334,
+    "melodic_contour": 0.6954141497823432,
+    "cadence_detection": 0.18941661075830601,
+    "tension_resolution": 0.0,
+    "rhythm_analysis": 0.0,
+    "dynamic_shaping": 0.0
+  },
+  {
+    "file": "results/audio/theory_ar_v2_cadbost/sample_1.wav",
+    "total": 2.1596791402319013,
+    "key_adherence": 0.8300442511728016,
+    "interval_quality": 0.5800000000000001,
+    "melodic_contour": 0.6338336015289056,
+    "cadence_detection": 0.11580128753019409,
+    "tension_resolution": 0.0,
+    "rhythm_analysis": 0.0,
+    "dynamic_shaping": 0.0
+  },
+  {
+    "file": "results/audio/theory_ar_v2_cadbost/sample_2.wav",
+    "total": 2.164335048946453,
+    "key_adherence": 0.6991318042880893,
+    "interval_quality": 0.5666666666666667,
+    "melodic_contour": 0.6042053628746554,
+    "cadence_detection": 0.2943312151170416,
+    "tension_resolution": 0.0,
+    "rhythm_analysis": 0.0,
+    "dynamic_shaping": 0.0
+  },
+  {
+    "file": "results/audio/theory_ar_v2_cadbost/sample_3.wav",
+    "total": 2.46201505024252,
+    "key_adherence": 0.7846454133146966,
+    "interval_quality": 0.6066666666666667,
+    "melodic_contour": 0.6716791066967911,
+    "cadence_detection": 0.3990238635643654,
+    "tension_resolution": 0.0,
+    "rhythm_analysis": 0.0,
+    "dynamic_shaping": 0.0
+  },
+  {
+    "file": "results/audio/theory_ar_v2_cadbost/sample_4.wav",
+    "total": 1.911240283883453,
+    "key_adherence": 0.7042336544914591,
+    "interval_quality": 0.5,
+    "melodic_contour": 0.5988968693037728,
+    "cadence_detection": 0.10810976008822115,
+    "tension_resolution": 0.0,
+    "rhythm_analysis": 0.0,
+    "dynamic_shaping": 0.0
+  }
+]
