@@ -85,7 +85,7 @@ class CounterpointGenerator(nn.Module):
         z = torch.randn(batch_size, self.latent_dim, device=device)
         log_mean, std = self.forward(z)
         dist = torch.distributions.Normal(log_mean, std)
-        log_freqs = dist.rsample()
+        log_freqs = dist.rsample().detach()
         log_freqs = torch.clamp(log_freqs,
                                 min=self.log_lo_per_head,
                                 max=self.log_hi_per_head)

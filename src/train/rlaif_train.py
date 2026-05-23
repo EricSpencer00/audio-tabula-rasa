@@ -41,7 +41,9 @@ from typing import Callable, List, Optional, Tuple
 import numpy as np
 import torch
 
-from src.generator.autoregressive_melody import AutoregressiveMelodyGenerator
+from src.generator.autoregressive_melody import (
+    AutoregressiveMelodyGenerator, ExpressiveAutoregressiveMelodyGenerator,
+)
 from src.generator.chord_generator import ChordProgressionGenerator
 from src.generator.counterpoint_generator import CounterpointGenerator
 from src.generator.melody_generator import ExpressiveMelodyGenerator, MelodyGenerator
@@ -55,6 +57,9 @@ from src.reward.psychoacoustic import (
 )
 from src.reward.theory_judge import (
     theory_reward, theory_reward_breakdown, theory_reward_per_note,
+)
+from src.reward.corpus_reward import (
+    chorale_reward_breakdown, chorale_reward_per_note,
 )
 
 
@@ -235,6 +240,48 @@ def _counterpoint_reward_wrapper(voices: np.ndarray) -> float:
     return counterpoint_reward(voices)
 
 
+def _orchestral_4v_to_audio(voices: np.ndarray) -> np.ndarray:
+    """Render 4-voice piece as a chorale-style orchestration with a
+    distinct instrument per voice.
+
+    ``voices[0]`` is the lowest band (Bass band), ``voices[3]`` is the
+    highest band (Soprano). Mapping:
+
+      * voice 0 (Bass)    → ``bass_pluck`` (low, articulated)
+      * voice 1 (Tenor)   → ``reed``      (warm mid)
+      * voice 2 (Alto)    → ``organ``     (sustained mid)
+      * voice 3 (Soprano) → ``lead``      (clear top)
+
+    Rhythm: each voice plays its N notes at a chorale-quarter
+    cadence with one phrase boundary in the middle. RMS-normalized to
+    avoid per-voice-count dependence, then reverb on the mix.
+    """
+    n_voices, n_notes = voices.shape
+    instruments = ["bass_pluck", "reed", "organ", "lead"]
+    note_dur = 0.45
+    voice_audios = []
+    for v_idx, voice in enumerate(voices):
+        inst = PRESETS[instruments[min(v_idx, len(instruments) - 1)]]
+        freqs_q = np.array([snap_to_scale(f) for f in voice])
+        chunks = []
+        for rep in range(2):           # two passes so clip is long enough
+            for i, f in enumerate(freqs_q):
+                vel = 0.55 + 0.15 * np.sin(i * 0.6 + v_idx * 1.5 + rep)
+                chunks.append(inst.render(float(f), note_dur, velocity=vel))
+                gap = 0.05 if (i + 1) % 4 == 0 else 0.015
+                chunks.append(np.zeros(int(gap * _SR)))
+            chunks.append(np.zeros(int(0.08 * _SR)))
+        voice_audios.append(np.concatenate(chunks))
+    max_len = max(len(a) for a in voice_audios)
+    mixed = np.zeros(max_len)
+    for a in voice_audios:
+        mixed[:len(a)] += a / max(n_voices, 2)
+    rms = np.sqrt(np.mean(mixed ** 2))
+    if rms > 1e-6:
+        mixed *= 0.06 / rms
+    return simple_reverb(mixed, decay=0.32, delay_ms=42.0, n_taps=5)
+
+
 def _vocal_melody_to_audio(combined: np.ndarray) -> np.ndarray:
     """Render expressive melody with TTS vocals mixed in.
 
@@ -358,6 +405,15 @@ _ADAPTERS = {
         sample_to_audio=_autoregressive_melody_to_audio,
         physics_reward=melody_reward,
     ),
+    "autoregressive_expressive": _Adapter(
+        name="autoregressive_expressive",
+        build=lambda: ExpressiveAutoregressiveMelodyGenerator(
+            hidden=128, n_notes=16, init_noise_dim=16),
+        init_weights="",
+        sample_to_audio=_layered_melody_to_audio,
+        physics_reward=_expressive_melody_reward,
+        output_format="expressive",
+    ),
     "chord_progression": _Adapter(
         name="chord_progression",
         build=lambda: ChordProgressionGenerator(
@@ -389,6 +445,15 @@ _ADAPTERS = {
             latent_dim=24, hidden=192, n_voices=3, n_notes=8),
         init_weights="results/phase13_3voice_counterpoint/counterpoint_generator.pt",
         sample_to_audio=_counterpoint_to_audio,
+        physics_reward=_counterpoint_reward_wrapper,
+        output_format="voices",
+    ),
+    "orchestral_4v": _Adapter(
+        name="orchestral_4v",
+        build=lambda: CounterpointGenerator(
+            latent_dim=32, hidden=256, n_voices=4, n_notes=8),
+        init_weights="",
+        sample_to_audio=_orchestral_4v_to_audio,
         physics_reward=_counterpoint_reward_wrapper,
         output_format="voices",
     ),
@@ -461,6 +526,44 @@ class _TheoryJudge:
                               "per_note": per_note})()
 
 
+class _ChoraleJudge:
+    """Bach-chorale empirical-distribution judge. Operates on 4-voice
+    frequency arrays; scores by log-likelihood under per-voice pitch
+    transitions, melodic intervals, vertical intervals, and bass
+    cadence. Adds a small ``theory_reward`` term so structural sanity
+    (key adherence) is also rewarded.
+    """
+
+    is_theory = True   # behaves like _TheoryJudge for the training loop
+
+    def __init__(self, theory_weight: float = 0.4,
+                 pn_weights: Optional[dict] = None):
+        self.theory_weight = theory_weight
+        self.pn_weights = pn_weights
+
+    def score(self, data: np.ndarray,
+              output_format: str = "voices") -> "type[object]":
+        if data.ndim == 1:
+            # Defensive: callers may pass flat freqs accidentally
+            data = data.reshape(4, -1)
+        bd = chorale_reward_breakdown(data)
+        flat = data.flatten()
+        theory = theory_reward(flat, voices=data)
+        composite = (5.0 * bd["corpus_total"]
+                     + self.theory_weight * theory)
+        critique = (
+            f"corpus={bd['corpus_total']:.3f} "
+            f"pc={bd['per_voice_pc']:.3f} "
+            f"iv={bd['per_voice_interval']:.3f} "
+            f"vert={bd['vertical']:.3f} "
+            f"cad={bd['cadence']:.3f} "
+            f"theory={theory:.3f}"
+        )
+        per_note = chorale_reward_per_note(data)
+        return type("R", (), {"score": composite, "critique": critique,
+                              "per_note": per_note})()
+
+
 def _build_judge(name: str, qwen_model: str, qwen_device: str,
                  prompt_style: str = "original",
                  pn_weights: Optional[dict] = None):
@@ -468,6 +571,8 @@ def _build_judge(name: str, qwen_model: str, qwen_device: str,
         return _StubJudge()
     if name == "theory":
         return _TheoryJudge(pn_weights=pn_weights)
+    if name == "chorale":
+        return _ChoraleJudge(pn_weights=pn_weights)
     if name == "qwen":
         from src.analysis.qwen_judge import QwenJudge
         return QwenJudge(model=qwen_model, device=qwen_device,
@@ -551,6 +656,8 @@ def train(generator: str,
           max_retries: int = 2,
           freq_std_clamp: Optional[float] = None,
           scale_snap: float = 0.0,
+          snap_anneal_end: Optional[float] = None,
+          entropy_coef: float = 0.0,
           scale_key: Optional[str] = None,
           pn_weights: Optional[dict] = None):
     if generator not in _ADAPTERS:
@@ -614,7 +721,20 @@ def train(generator: str,
 
     is_theory = getattr(j, "is_theory", False)
 
+    snap_start = scale_snap
+    do_anneal = (snap_anneal_end is not None
+                 and hasattr(gen, "scale_snap")
+                 and n_steps > 1)
+    if do_anneal:
+        print(f"snap anneal: {snap_start:.2f} -> {snap_anneal_end:.2f} "
+              f"over {n_steps} steps", flush=True)
+    if entropy_coef > 0:
+        print(f"entropy bonus coef: {entropy_coef}", flush=True)
+
     for step in range(n_steps):
+        if do_anneal:
+            frac = step / (n_steps - 1)
+            gen.scale_snap = snap_start + (snap_anneal_end - snap_start) * frac
         freqs, log_prob = gen.sample(batch_size)
         freqs_np = freqs.detach().cpu().numpy()
 
@@ -661,6 +781,12 @@ def train(generator: str,
             loss = 0.3 * scalar_loss + 0.7 * per_note_loss
         else:
             loss = -(log_prob * adv).mean()
+
+        if entropy_coef > 0:
+            ent = getattr(gen, "_last_entropy", None)
+            if ent is not None:
+                loss = loss - entropy_coef * ent.mean()
+
         opt.zero_grad()
         loss.backward()
         torch.nn.utils.clip_grad_norm_(gen.parameters(), max_norm=1.0)
@@ -720,7 +846,8 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--generator", required=True,
                    choices=list(_ADAPTERS.keys()))
-    p.add_argument("--judge", default="qwen", choices=["qwen", "theory", "stub"])
+    p.add_argument("--judge", default="qwen",
+                   choices=["qwen", "theory", "chorale", "stub"])
     p.add_argument("--steps", type=int, default=200)
     p.add_argument("--batch-size", type=int, default=4)
     p.add_argument("--lr", type=float, default=3e-5)
@@ -744,6 +871,14 @@ def main():
     p.add_argument("--scale-snap", type=float, default=0.0,
                    help="scale snap strength 0-1 "
                         "(0=off, 1=hard snap to nearest scale tone)")
+    p.add_argument("--snap-anneal-end", type=float, default=None,
+                   help="if set, linearly anneal scale_snap from "
+                        "--scale-snap to this value across training. "
+                        "Curriculum: start with snap helping, learn to "
+                        "stay in key without it.")
+    p.add_argument("--entropy-coef", type=float, default=0.0,
+                   help="entropy bonus coef. Adds -coef*entropy to the "
+                        "loss to fight premature policy collapse.")
     p.add_argument("--scale-key", type=str, default=None,
                    help="scale for snap, e.g. 'C_major', 'A_natural_minor', "
                         "'Bb_blues', 'F#_harmonic_minor' (default: C major)")
@@ -781,6 +916,8 @@ def main():
         max_retries=args.max_retries,
         freq_std_clamp=args.freq_std_clamp,
         scale_snap=args.scale_snap,
+        snap_anneal_end=args.snap_anneal_end,
+        entropy_coef=args.entropy_coef,
         scale_key=args.scale_key,
         pn_weights=pn_weights,
     )

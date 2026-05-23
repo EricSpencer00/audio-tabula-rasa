@@ -1,0 +1,2014 @@
+{
+  "generator": "melody_v7",
+  "judge": "theory",
+  "qwen_model": "Qwen/Qwen2.5-Omni-7B",
+  "qwen_device": "mps",
+  "prompt_style": "original",
+  "batch_size": 4,
+  "lr": 5e-05,
+  "qwen_weight": 1.0,
+  "physics_weight": 0.1,
+  "best_reward": 3.3300728797912598,
+  "history": [
+    {
+      "step": 0,
+      "mean_judge": 2.4135427474975586,
+      "mean_physics": 4.985320568084717,
+      "mean_reward": 2.9120750427246094,
+      "loss": 0.6942318677902222,
+      "elapsed_sec": 0.1,
+      "critiques": [
+        "key_adherence=-0.40 | interval_quality=0.47 | melodic_contour=0.81 | cadence_detection=0.43 | tension_resolution=0.30 | rhythm_analysis=0.62 | dynamic_shaping=0.30",
+        "key_adherence=-0.33 | interval_quality=0.56 | melodic_contour=0.70 | cadence_detection=0.32 | tension_resolution=0.50 | rhythm_analysis=0.48 | dynamic_shaping=0.40",
+        "key_adherence=-0.25 | interval_quality=0.51 | melodic_contour=0.61 | cadence_detection=0.51 | tension_resolution=0.23 | rhythm_analysis=0.60 | dynamic_shaping=0.32",
+        "key_adherence=-0.38 | interval_quality=0.51 | melodic_contour=0.59 | cadence_detection=0.34 | tension_resolution=0.22 | rhythm_analysis=0.60 | dynamic_shaping=0.30"
+      ],
+      "judge_scores": [
+        2.3786001205444336,
+        2.593188762664795,
+        2.6277987957000732,
+        2.0545835494995117
+      ]
+    },
+    {
+      "step": 1,
+      "mean_judge": 2.404275894165039,
+      "mean_physics": 5.294436454772949,
+      "mean_reward": 2.9337196350097656,
+      "loss": 0.3262459933757782,
+      "elapsed_sec": 0.1,
+      "critiques": [
+        "key_adherence=-0.35 | interval_quality=0.57 | melodic_contour=0.59 | cadence_detection=0.36 | tension_resolution=0.23 | rhythm_analysis=0.63 | dynamic_shaping=0.35",
+        "key_adherence=-0.37 | interval_quality=0.66 | melodic_contour=0.67 | cadence_detection=0.17 | tension_resolution=0.07 | rhythm_analysis=0.44 | dynamic_shaping=0.30",
+        "key_adherence=-0.25 | interval_quality=0.41 | melodic_contour=0.82 | cadence_detection=0.22 | tension_resolution=0.63 | rhythm_analysis=0.60 | dynamic_shaping=0.28",
+        "key_adherence=-0.32 | interval_quality=0.44 | melodic_contour=0.82 | cadence_detection=0.30 | tension_resolution=0.41 | rhythm_analysis=0.54 | dynamic_shaping=0.34"
+      ],
+      "judge_scores": [
+        2.32055926322937,
+        2.0270447731018066,
+        2.7806036472320557,
+        2.488896608352661
+      ]
+    },
+    {
+      "step": 2,
+      "mean_judge": 2.5445175170898438,
+      "mean_physics": 4.652645111083984,
+      "mean_reward": 3.009782075881958,
+      "loss": -2.501418352127075,
+      "elapsed_sec": 0.1,
+      "critiques": [
+        "key_adherence=-0.32 | interval_quality=0.64 | melodic_contour=0.71 | cadence_detection=0.40 | tension_resolution=0.56 | rhythm_analysis=0.59 | dynamic_shaping=0.28",
+        "key_adherence=-0.31 | interval_quality=0.49 | melodic_contour=0.70 | cadence_detection=0.38 | tension_resolution=0.21 | rhythm_analysis=0.58 | dynamic_shaping=0.29",
+        "key_adherence=-0.30 | interval_quality=0.41 | melodic_contour=0.62 | cadence_detection=0.39 | tension_resolution=0.29 | rhythm_analysis=0.56 | dynamic_shaping=0.26",
+        "key_adherence=-0.30 | interval_quality=0.71 | melodic_contour=0.67 | cadence_detection=0.28 | tension_resolution=0.13 | rhythm_analysis=0.60 | dynamic_shaping=0.35"
+      ],
+      "judge_scores": [
+        2.9661548137664795,
+        2.377061605453491,
+        2.1537394523620605,
+        2.6811141967773438
+      ]
+    },
+    {
+      "step": 3,
+      "mean_judge": 2.456941604614258,
+      "mean_physics": 4.765019416809082,
+      "mean_reward": 2.933443784713745,
+      "loss": 1.1429065465927124,
+      "elapsed_sec": 0.2,
+      "critiques": [
+        "key_adherence=-0.40 | interval_quality=0.51 | melodic_contour=0.67 | cadence_detection=0.22 | tension_resolution=0.67 | rhythm_analysis=0.57 | dynamic_shaping=0.41",
+        "key_adherence=-0.26 | interval_quality=0.41 | melodic_contour=0.63 | cadence_detection=0.44 | tension_resolution=0.20 | rhythm_analysis=0.70 | dynamic_shaping=0.32",
+        "key_adherence=-0.35 | interval_quality=0.55 | melodic_contour=0.67 | cadence_detection=0.30 | tension_resolution=0.48 | rhythm_analysis=0.58 | dynamic_shaping=0.38",
+        "key_adherence=-0.40 | interval_quality=0.56 | melodic_contour=0.66 | cadence_detection=0.37 | tension_resolution=0.57 | rhythm_analysis=0.58 | dynamic_shaping=0.37"
+      ],
+      "judge_scores": [
+        2.340812921524048,
+        2.4559059143066406,
+        2.5195975303649902,
+        2.51145076751709
+      ]
+    },
+    {
+      "step": 4,
+      "mean_judge": 2.304379463195801,
+      "mean_physics": 5.256504535675049,
+      "mean_reward": 2.8300299644470215,
+      "loss": 2.125633716583252,
+      "elapsed_sec": 0.2,
+      "critiques": [
+        "key_adherence=-0.34 | interval_quality=0.37 | melodic_contour=0.64 | cadence_detection=0.52 | tension_resolution=0.15 | rhythm_analysis=0.60 | dynamic_shaping=0.29",
+        "key_adherence=-0.34 | interval_quality=0.62 | melodic_contour=0.65 | cadence_detection=0.32 | tension_resolution=0.05 | rhythm_analysis=0.68 | dynamic_shaping=0.32",
+        "key_adherence=-0.40 | interval_quality=0.44 | melodic_contour=0.70 | cadence_detection=0.31 | tension_resolution=0.25 | rhythm_analysis=0.53 | dynamic_shaping=0.35",
+        "key_adherence=-0.36 | interval_quality=0.56 | melodic_contour=0.74 | cadence_detection=0.40 | tension_resolution=0.69 | rhythm_analysis=0.56 | dynamic_shaping=0.31"
+      ],
+      "judge_scores": [
+        2.059852123260498,
+        2.3832387924194336,
+        1.9623703956604004,
+        2.812056303024292
+      ]
+    },
+    {
+      "step": 5,
+      "mean_judge": 2.3496458530426025,
+      "mean_physics": 4.687719345092773,
+      "mean_reward": 2.818417549133301,
+      "loss": 1.8941624164581299,
+      "elapsed_sec": 0.2,
+      "critiques": [
+        "key_adherence=-0.31 | interval_quality=0.51 | melodic_contour=0.61 | cadence_detection=0.33 | tension_resolution=0.00 | rhythm_analysis=0.61 | dynamic_shaping=0.29",
+        "key_adherence=-0.26 | interval_quality=0.49 | melodic_contour=0.62 | cadence_detection=0.22 | tension_resolution=0.41 | rhythm_analysis=0.66 | dynamic_shaping=0.28",
+        "key_adherence=-0.36 | interval_quality=0.53 | melodic_contour=0.69 | cadence_detection=0.65 | tension_resolution=0.14 | rhythm_analysis=0.71 | dynamic_shaping=0.30",
+        "key_adherence=-0.36 | interval_quality=0.46 | melodic_contour=0.75 | cadence_detection=0.24 | tension_resolution=0.26 | rhythm_analysis=0.59 | dynamic_shaping=0.32"
+      ],
+      "judge_scores": [
+        2.098585367202759,
+        2.4757654666900635,
+        2.668977975845337,
+        2.1552541255950928
+      ]
+    },
+    {
+      "step": 6,
+      "mean_judge": 2.6363699436187744,
+      "mean_physics": 4.745323657989502,
+      "mean_reward": 3.1109023094177246,
+      "loss": -11.745656967163086,
+      "elapsed_sec": 0.3,
+      "critiques": [
+        "key_adherence=-0.26 | interval_quality=0.62 | melodic_contour=0.63 | cadence_detection=0.50 | tension_resolution=0.36 | rhythm_analysis=0.58 | dynamic_shaping=0.38",
+        "key_adherence=-0.32 | interval_quality=0.53 | melodic_contour=0.59 | cadence_detection=0.20 | tension_resolution=0.47 | rhythm_analysis=0.56 | dynamic_shaping=0.25",
+        "key_adherence=-0.37 | interval_quality=0.46 | melodic_contour=0.76 | cadence_detection=0.27 | tension_resolution=0.14 | rhythm_analysis=0.68 | dynamic_shaping=0.30",
+        "key_adherence=-0.28 | interval_quality=0.61 | melodic_contour=0.72 | cadence_detection=0.38 | tension_resolution=0.73 | rhythm_analysis=0.58 | dynamic_shaping=0.37"
+      ],
+      "judge_scores": [
+        2.955484390258789,
+        2.2618088722229004,
+        2.141770124435425,
+        3.1864168643951416
+      ]
+    },
+    {
+      "step": 7,
+      "mean_judge": 2.5343127250671387,
+      "mean_physics": 5.031622409820557,
+      "mean_reward": 3.037475109100342,
+      "loss": 0.8500758409500122,
+      "elapsed_sec": 0.3,
+      "critiques": [
+        "key_adherence=-0.36 | interval_quality=0.47 | melodic_contour=0.75 | cadence_detection=0.30 | tension_resolution=0.46 | rhythm_analysis=0.50 | dynamic_shaping=0.43",
+        "key_adherence=-0.33 | interval_quality=0.50 | melodic_contour=0.81 | cadence_detection=0.49 | tension_resolution=0.73 | rhythm_analysis=0.57 | dynamic_shaping=0.28",
+        "key_adherence=-0.35 | interval_quality=0.50 | melodic_contour=0.73 | cadence_detection=0.36 | tension_resolution=0.73 | rhythm_analysis=0.52 | dynamic_shaping=0.34",
+        "key_adherence=-0.35 | interval_quality=0.42 | melodic_contour=0.65 | cadence_detection=0.30 | tension_resolution=0.32 | rhythm_analysis=0.59 | dynamic_shaping=0.34"
+      ],
+      "judge_scores": [
+        2.369292974472046,
+        3.0104589462280273,
+        2.688859462738037,
+        2.0686395168304443
+      ]
+    },
+    {
+      "step": 8,
+      "mean_judge": 2.3693056106567383,
+      "mean_physics": 5.05302619934082,
+      "mean_reward": 2.8746085166931152,
+      "loss": 0.896399199962616,
+      "elapsed_sec": 0.4,
+      "critiques": [
+        "key_adherence=-0.34 | interval_quality=0.46 | melodic_contour=0.75 | cadence_detection=0.40 | tension_resolution=0.50 | rhythm_analysis=0.56 | dynamic_shaping=0.28",
+        "key_adherence=-0.30 | interval_quality=0.59 | melodic_contour=0.49 | cadence_detection=0.39 | tension_resolution=0.05 | rhythm_analysis=0.69 | dynamic_shaping=0.34",
+        "key_adherence=-0.35 | interval_quality=0.31 | melodic_contour=0.80 | cadence_detection=0.43 | tension_resolution=0.16 | rhythm_analysis=0.68 | dynamic_shaping=0.34",
+        "key_adherence=-0.33 | interval_quality=0.50 | melodic_contour=0.66 | cadence_detection=0.35 | tension_resolution=0.44 | rhythm_analysis=0.54 | dynamic_shaping=0.43"
+      ],
+      "judge_scores": [
+        2.5336780548095703,
+        2.3075032234191895,
+        2.1628024578094482,
+        2.4732394218444824
+      ]
+    },
+    {
+      "step": 9,
+      "mean_judge": 2.6442019939422607,
+      "mean_physics": 5.278820037841797,
+      "mean_reward": 3.172084093093872,
+      "loss": -4.353028774261475,
+      "elapsed_sec": 0.4,
+      "critiques": [
+        "key_adherence=-0.33 | interval_quality=0.62 | melodic_contour=0.64 | cadence_detection=0.42 | tension_resolution=0.53 | rhythm_analysis=0.51 | dynamic_shaping=0.38",
+        "key_adherence=-0.36 | interval_quality=0.53 | melodic_contour=0.59 | cadence_detection=0.71 | tension_resolution=0.09 | rhythm_analysis=0.62 | dynamic_shaping=0.22",
+        "key_adherence=-0.32 | interval_quality=0.52 | melodic_contour=0.72 | cadence_detection=0.33 | tension_resolution=0.84 | rhythm_analysis=0.56 | dynamic_shaping=0.36",
+        "key_adherence=-0.29 | interval_quality=0.51 | melodic_contour=0.76 | cadence_detection=0.37 | tension_resolution=0.23 | rhythm_analysis=0.55 | dynamic_shaping=0.31"
+      ],
+      "judge_scores": [
+        2.763637065887451,
+        2.3661975860595703,
+        2.89562726020813,
+        2.5513455867767334
+      ]
+    },
+    {
+      "step": 10,
+      "mean_judge": 2.200410842895508,
+      "mean_physics": 5.29178524017334,
+      "mean_reward": 2.7295892238616943,
+      "loss": 4.7903523445129395,
+      "elapsed_sec": 0.4,
+      "critiques": [
+        "key_adherence=-0.34 | interval_quality=0.60 | melodic_contour=0.62 | cadence_detection=0.30 | tension_resolution=0.13 | rhythm_analysis=0.55 | dynamic_shaping=0.38",
+        "key_adherence=-0.35 | interval_quality=0.51 | melodic_contour=0.66 | cadence_detection=0.19 | tension_resolution=0.26 | rhythm_analysis=0.57 | dynamic_shaping=0.29",
+        "key_adherence=-0.34 | interval_quality=0.45 | melodic_contour=0.67 | cadence_detection=0.27 | tension_resolution=0.15 | rhythm_analysis=0.45 | dynamic_shaping=0.33",
+        "key_adherence=-0.37 | interval_quality=0.39 | melodic_contour=0.73 | cadence_detection=0.53 | tension_resolution=0.70 | rhythm_analysis=0.49 | dynamic_shaping=0.41"
+      ],
+      "judge_scores": [
+        2.2770698070526123,
+        2.0621893405914307,
+        1.8928849697113037,
+        2.5694985389709473
+      ]
+    },
+    {
+      "step": 11,
+      "mean_judge": 2.4171295166015625,
+      "mean_physics": 4.665894508361816,
+      "mean_reward": 2.883718967437744,
+      "loss": -0.0632893443107605,
+      "elapsed_sec": 0.5,
+      "critiques": [
+        "key_adherence=-0.39 | interval_quality=0.60 | melodic_contour=0.62 | cadence_detection=0.63 | tension_resolution=0.16 | rhythm_analysis=0.58 | dynamic_shaping=0.30",
+        "key_adherence=-0.38 | interval_quality=0.48 | melodic_contour=0.70 | cadence_detection=0.53 | tension_resolution=0.31 | rhythm_analysis=0.53 | dynamic_shaping=0.32",
+        "key_adherence=-0.38 | interval_quality=0.52 | melodic_contour=0.66 | cadence_detection=0.43 | tension_resolution=0.22 | rhythm_analysis=0.57 | dynamic_shaping=0.36",
+        "key_adherence=-0.36 | interval_quality=0.63 | melodic_contour=0.61 | cadence_detection=0.35 | tension_resolution=0.61 | rhythm_analysis=0.59 | dynamic_shaping=0.24"
+      ],
+      "judge_scores": [
+        2.441477060317993,
+        2.3323793411254883,
+        2.2450642585754395,
+        2.64959716796875
+      ]
+    },
+    {
+      "step": 12,
+      "mean_judge": 2.495103597640991,
+      "mean_physics": 4.841814994812012,
+      "mean_reward": 2.9792850017547607,
+      "loss": -0.04906400665640831,
+      "elapsed_sec": 0.5,
+      "critiques": [
+        "key_adherence=-0.37 | interval_quality=0.55 | melodic_contour=0.71 | cadence_detection=0.29 | tension_resolution=0.23 | rhythm_analysis=0.63 | dynamic_shaping=0.35",
+        "key_adherence=-0.28 | interval_quality=0.49 | melodic_contour=0.73 | cadence_detection=0.46 | tension_resolution=0.65 | rhythm_analysis=0.61 | dynamic_shaping=0.25",
+        "key_adherence=-0.34 | interval_quality=0.43 | melodic_contour=0.72 | cadence_detection=0.30 | tension_resolution=0.20 | rhythm_analysis=0.70 | dynamic_shaping=0.39",
+        "key_adherence=-0.32 | interval_quality=0.48 | melodic_contour=0.76 | cadence_detection=0.55 | tension_resolution=0.05 | rhythm_analysis=0.56 | dynamic_shaping=0.35"
+      ],
+      "judge_scores": [
+        2.320762872695923,
+        2.929347515106201,
+        2.267477512359619,
+        2.4628262519836426
+      ]
+    },
+    {
+      "step": 13,
+      "mean_judge": 2.6792333126068115,
+      "mean_physics": 5.283385276794434,
+      "mean_reward": 3.2075719833374023,
+      "loss": -5.423908233642578,
+      "elapsed_sec": 0.6,
+      "critiques": [
+        "key_adherence=-0.36 | interval_quality=0.53 | melodic_contour=0.59 | cadence_detection=0.28 | tension_resolution=0.30 | rhythm_analysis=0.56 | dynamic_shaping=0.30",
+        "key_adherence=-0.34 | interval_quality=0.59 | melodic_contour=0.71 | cadence_detection=0.49 | tension_resolution=0.34 | rhythm_analysis=0.51 | dynamic_shaping=0.36",
+        "key_adherence=-0.29 | interval_quality=0.63 | melodic_contour=0.69 | cadence_detection=0.70 | tension_resolution=0.18 | rhythm_analysis=0.56 | dynamic_shaping=0.42",
+        "key_adherence=-0.21 | interval_quality=0.64 | melodic_contour=0.57 | cadence_detection=0.35 | tension_resolution=0.51 | rhythm_analysis=0.54 | dynamic_shaping=0.21"
+      ],
+      "judge_scores": [
+        2.0949320793151855,
+        2.6473758220672607,
+        3.0530312061309814,
+        2.9215948581695557
+      ]
+    },
+    {
+      "step": 14,
+      "mean_judge": 2.573688507080078,
+      "mean_physics": 4.988111972808838,
+      "mean_reward": 3.0724997520446777,
+      "loss": -9.569955825805664,
+      "elapsed_sec": 0.6,
+      "critiques": [
+        "key_adherence=-0.42 | interval_quality=0.59 | melodic_contour=0.70 | cadence_detection=0.54 | tension_resolution=0.42 | rhythm_analysis=0.68 | dynamic_shaping=0.40",
+        "key_adherence=-0.32 | interval_quality=0.60 | melodic_contour=0.56 | cadence_detection=0.61 | tension_resolution=0.53 | rhythm_analysis=0.60 | dynamic_shaping=0.37",
+        "key_adherence=-0.35 | interval_quality=0.57 | melodic_contour=0.72 | cadence_detection=0.55 | tension_resolution=0.19 | rhythm_analysis=0.57 | dynamic_shaping=0.31",
+        "key_adherence=-0.35 | interval_quality=0.60 | melodic_contour=0.67 | cadence_detection=0.12 | tension_resolution=0.11 | rhythm_analysis=0.55 | dynamic_shaping=0.31"
+      ],
+      "judge_scores": [
+        2.737067937850952,
+        2.894773244857788,
+        2.5909271240234375,
+        2.0719852447509766
+      ]
+    },
+    {
+      "step": 15,
+      "mean_judge": 2.4684231281280518,
+      "mean_physics": 4.451093673706055,
+      "mean_reward": 2.9135327339172363,
+      "loss": 1.4752562046051025,
+      "elapsed_sec": 0.6,
+      "critiques": [
+        "key_adherence=-0.36 | interval_quality=0.47 | melodic_contour=0.59 | cadence_detection=0.50 | tension_resolution=0.54 | rhythm_analysis=0.62 | dynamic_shaping=0.39",
+        "key_adherence=-0.28 | interval_quality=0.48 | melodic_contour=0.62 | cadence_detection=0.37 | tension_resolution=0.37 | rhythm_analysis=0.59 | dynamic_shaping=0.39",
+        "key_adherence=-0.29 | interval_quality=0.48 | melodic_contour=0.67 | cadence_detection=0.24 | tension_resolution=0.35 | rhythm_analysis=0.66 | dynamic_shaping=0.36",
+        "key_adherence=-0.36 | interval_quality=0.67 | melodic_contour=0.67 | cadence_detection=0.22 | tension_resolution=0.18 | rhythm_analysis=0.62 | dynamic_shaping=0.36"
+      ],
+      "judge_scores": [
+        2.4964847564697266,
+        2.480983257293701,
+        2.4629034996032715,
+        2.433321237564087
+      ]
+    },
+    {
+      "step": 16,
+      "mean_judge": 2.592097759246826,
+      "mean_physics": 5.314313888549805,
+      "mean_reward": 3.1235291957855225,
+      "loss": -1.2980825901031494,
+      "elapsed_sec": 0.7,
+      "critiques": [
+        "key_adherence=-0.34 | interval_quality=0.63 | melodic_contour=0.67 | cadence_detection=0.15 | tension_resolution=0.31 | rhythm_analysis=0.58 | dynamic_shaping=0.38",
+        "key_adherence=-0.35 | interval_quality=0.61 | melodic_contour=0.74 | cadence_detection=0.25 | tension_resolution=0.12 | rhythm_analysis=0.58 | dynamic_shaping=0.29",
+        "key_adherence=-0.28 | interval_quality=0.64 | melodic_contour=0.62 | cadence_detection=0.47 | tension_resolution=0.18 | rhythm_analysis=0.65 | dynamic_shaping=0.38",
+        "key_adherence=-0.33 | interval_quality=0.58 | melodic_contour=0.68 | cadence_detection=0.42 | tension_resolution=0.56 | rhythm_analysis=0.54 | dynamic_shaping=0.40"
+      ],
+      "judge_scores": [
+        2.40706467628479,
+        2.3355259895324707,
+        2.8375654220581055,
+        2.788234233856201
+      ]
+    },
+    {
+      "step": 17,
+      "mean_judge": 2.3412458896636963,
+      "mean_physics": 5.338891983032227,
+      "mean_reward": 2.8751351833343506,
+      "loss": 3.164670467376709,
+      "elapsed_sec": 0.7,
+      "critiques": [
+        "key_adherence=-0.33 | interval_quality=0.50 | melodic_contour=0.73 | cadence_detection=0.34 | tension_resolution=0.11 | rhythm_analysis=0.55 | dynamic_shaping=0.28",
+        "key_adherence=-0.35 | interval_quality=0.61 | melodic_contour=0.75 | cadence_detection=0.35 | tension_resolution=0.62 | rhythm_analysis=0.49 | dynamic_shaping=0.33",
+        "key_adherence=-0.41 | interval_quality=0.55 | melodic_contour=0.63 | cadence_detection=0.31 | tension_resolution=0.40 | rhythm_analysis=0.62 | dynamic_shaping=0.31",
+        "key_adherence=-0.34 | interval_quality=0.49 | melodic_contour=0.53 | cadence_detection=0.37 | tension_resolution=0.12 | rhythm_analysis=0.71 | dynamic_shaping=0.33"
+      ],
+      "judge_scores": [
+        2.2144134044647217,
+        2.8025763034820557,
+        2.245417356491089,
+        2.102576494216919
+      ]
+    },
+    {
+      "step": 18,
+      "mean_judge": 2.2488608360290527,
+      "mean_physics": 5.035434246063232,
+      "mean_reward": 2.7524044513702393,
+      "loss": 2.7462921142578125,
+      "elapsed_sec": 0.8,
+      "critiques": [
+        "key_adherence=-0.31 | interval_quality=0.67 | melodic_contour=0.60 | cadence_detection=0.41 | tension_resolution=0.06 | rhythm_analysis=0.52 | dynamic_shaping=0.28",
+        "key_adherence=-0.38 | interval_quality=0.47 | melodic_contour=0.70 | cadence_detection=0.57 | tension_resolution=0.23 | rhythm_analysis=0.62 | dynamic_shaping=0.31",
+        "key_adherence=-0.35 | interval_quality=0.52 | melodic_contour=0.62 | cadence_detection=0.27 | tension_resolution=0.30 | rhythm_analysis=0.55 | dynamic_shaping=0.41",
+        "key_adherence=-0.39 | interval_quality=0.51 | melodic_contour=0.70 | cadence_detection=0.19 | tension_resolution=0.36 | rhythm_analysis=0.48 | dynamic_shaping=0.28"
+      ],
+      "judge_scores": [
+        2.419694423675537,
+        2.3820080757141113,
+        2.197340726852417,
+        1.9964003562927246
+      ]
+    },
+    {
+      "step": 19,
+      "mean_judge": 2.669098377227783,
+      "mean_physics": 4.862036228179932,
+      "mean_reward": 3.155302047729492,
+      "loss": -3.5214951038360596,
+      "elapsed_sec": 0.8,
+      "critiques": [
+        "key_adherence=-0.32 | interval_quality=0.57 | melodic_contour=0.83 | cadence_detection=0.28 | tension_resolution=0.96 | rhythm_analysis=0.54 | dynamic_shaping=0.30",
+        "key_adherence=-0.37 | interval_quality=0.61 | melodic_contour=0.69 | cadence_detection=0.46 | tension_resolution=0.50 | rhythm_analysis=0.55 | dynamic_shaping=0.32",
+        "key_adherence=-0.35 | interval_quality=0.63 | melodic_contour=0.64 | cadence_detection=0.22 | tension_resolution=0.24 | rhythm_analysis=0.53 | dynamic_shaping=0.39",
+        "key_adherence=-0.33 | interval_quality=0.54 | melodic_contour=0.72 | cadence_detection=0.43 | tension_resolution=0.06 | rhythm_analysis=0.69 | dynamic_shaping=0.39"
+      ],
+      "judge_scores": [
+        3.1478757858276367,
+        2.6998651027679443,
+        2.2994892597198486,
+        2.5291635990142822
+      ]
+    },
+    {
+      "step": 20,
+      "mean_judge": 2.318896770477295,
+      "mean_physics": 4.135814666748047,
+      "mean_reward": 2.732478380203247,
+      "loss": -1.1704483032226562,
+      "elapsed_sec": 0.8,
+      "critiques": [
+        "key_adherence=-0.32 | interval_quality=0.59 | melodic_contour=0.73 | cadence_detection=0.22 | tension_resolution=0.23 | rhythm_analysis=0.68 | dynamic_shaping=0.36",
+        "key_adherence=-0.35 | interval_quality=0.62 | melodic_contour=0.61 | cadence_detection=0.40 | tension_resolution=0.14 | rhythm_analysis=0.63 | dynamic_shaping=0.33",
+        "key_adherence=-0.40 | interval_quality=0.63 | melodic_contour=0.67 | cadence_detection=0.25 | tension_resolution=0.43 | rhythm_analysis=0.53 | dynamic_shaping=0.30",
+        "key_adherence=-0.40 | interval_quality=0.48 | melodic_contour=0.66 | cadence_detection=0.26 | tension_resolution=0.28 | rhythm_analysis=0.59 | dynamic_shaping=0.21"
+      ],
+      "judge_scores": [
+        2.5852549076080322,
+        2.409961700439453,
+        2.336735963821411,
+        1.9436348676681519
+      ]
+    },
+    {
+      "step": 21,
+      "mean_judge": 2.4417643547058105,
+      "mean_physics": 4.48848819732666,
+      "mean_reward": 2.890613079071045,
+      "loss": 3.0300748348236084,
+      "elapsed_sec": 0.9,
+      "critiques": [
+        "key_adherence=-0.38 | interval_quality=0.52 | melodic_contour=0.60 | cadence_detection=0.38 | tension_resolution=0.58 | rhythm_analysis=0.57 | dynamic_shaping=0.31",
+        "key_adherence=-0.32 | interval_quality=0.59 | melodic_contour=0.71 | cadence_detection=0.24 | tension_resolution=0.34 | rhythm_analysis=0.57 | dynamic_shaping=0.27",
+        "key_adherence=-0.31 | interval_quality=0.46 | melodic_contour=0.74 | cadence_detection=0.26 | tension_resolution=0.31 | rhythm_analysis=0.56 | dynamic_shaping=0.27",
+        "key_adherence=-0.29 | interval_quality=0.47 | melodic_contour=0.74 | cadence_detection=0.17 | tension_resolution=0.68 | rhythm_analysis=0.50 | dynamic_shaping=0.38"
+      ],
+      "judge_scores": [
+        2.3658268451690674,
+        2.4903736114501953,
+        2.3140485286712646,
+        2.5968081951141357
+      ]
+    },
+    {
+      "step": 22,
+      "mean_judge": 2.19862961769104,
+      "mean_physics": 4.892706871032715,
+      "mean_reward": 2.6879005432128906,
+      "loss": 5.015581130981445,
+      "elapsed_sec": 0.9,
+      "critiques": [
+        "key_adherence=-0.39 | interval_quality=0.59 | melodic_contour=0.55 | cadence_detection=0.40 | tension_resolution=0.20 | rhythm_analysis=0.48 | dynamic_shaping=0.39",
+        "key_adherence=-0.38 | interval_quality=0.58 | melodic_contour=0.64 | cadence_detection=0.31 | tension_resolution=0.44 | rhythm_analysis=0.59 | dynamic_shaping=0.39",
+        "key_adherence=-0.35 | interval_quality=0.41 | melodic_contour=0.70 | cadence_detection=0.50 | tension_resolution=0.22 | rhythm_analysis=0.56 | dynamic_shaping=0.33",
+        "key_adherence=-0.32 | interval_quality=0.40 | melodic_contour=0.63 | cadence_detection=0.28 | tension_resolution=0.35 | rhythm_analysis=0.56 | dynamic_shaping=0.35"
+      ],
+      "judge_scores": [
+        2.086007833480835,
+        2.4173991680145264,
+        2.2154178619384766,
+        2.0756938457489014
+      ]
+    },
+    {
+      "step": 23,
+      "mean_judge": 2.4228053092956543,
+      "mean_physics": 4.909541606903076,
+      "mean_reward": 2.913759469985962,
+      "loss": 3.241633892059326,
+      "elapsed_sec": 1.0,
+      "critiques": [
+        "key_adherence=-0.38 | interval_quality=0.48 | melodic_contour=0.72 | cadence_detection=0.29 | tension_resolution=0.01 | rhythm_analysis=0.58 | dynamic_shaping=0.23",
+        "key_adherence=-0.31 | interval_quality=0.56 | melodic_contour=0.63 | cadence_detection=0.18 | tension_resolution=0.56 | rhythm_analysis=0.52 | dynamic_shaping=0.33",
+        "key_adherence=-0.30 | interval_quality=0.62 | melodic_contour=0.72 | cadence_detection=0.15 | tension_resolution=0.55 | rhythm_analysis=0.51 | dynamic_shaping=0.33",
+        "key_adherence=-0.36 | interval_quality=0.67 | melodic_contour=0.70 | cadence_detection=0.27 | tension_resolution=0.47 | rhythm_analysis=0.57 | dynamic_shaping=0.26"
+      ],
+      "judge_scores": [
+        1.893938422203064,
+        2.4617726802825928,
+        2.6927499771118164,
+        2.6427600383758545
+      ]
+    },
+    {
+      "step": 24,
+      "mean_judge": 2.645745277404785,
+      "mean_physics": 5.467385292053223,
+      "mean_reward": 3.19248366355896,
+      "loss": -4.804905891418457,
+      "elapsed_sec": 1.0,
+      "critiques": [
+        "key_adherence=-0.33 | interval_quality=0.54 | melodic_contour=0.75 | cadence_detection=0.43 | tension_resolution=0.15 | rhythm_analysis=0.62 | dynamic_shaping=0.32",
+        "key_adherence=-0.29 | interval_quality=0.61 | melodic_contour=0.86 | cadence_detection=0.31 | tension_resolution=0.82 | rhythm_analysis=0.58 | dynamic_shaping=0.35",
+        "key_adherence=-0.38 | interval_quality=0.51 | melodic_contour=0.72 | cadence_detection=0.38 | tension_resolution=0.16 | rhythm_analysis=0.48 | dynamic_shaping=0.38",
+        "key_adherence=-0.33 | interval_quality=0.46 | melodic_contour=0.73 | cadence_detection=0.39 | tension_resolution=0.43 | rhythm_analysis=0.64 | dynamic_shaping=0.26"
+      ],
+      "judge_scores": [
+        2.539597511291504,
+        3.363799571990967,
+        2.1646056175231934,
+        2.5149781703948975
+      ]
+    },
+    {
+      "step": 25,
+      "mean_judge": 2.650386095046997,
+      "mean_physics": 5.129607200622559,
+      "mean_reward": 3.163346767425537,
+      "loss": -1.7048659324645996,
+      "elapsed_sec": 1.0,
+      "critiques": [
+        "key_adherence=-0.34 | interval_quality=0.61 | melodic_contour=0.73 | cadence_detection=0.68 | tension_resolution=0.54 | rhythm_analysis=0.63 | dynamic_shaping=0.37",
+        "key_adherence=-0.34 | interval_quality=0.61 | melodic_contour=0.68 | cadence_detection=0.49 | tension_resolution=0.18 | rhythm_analysis=0.47 | dynamic_shaping=0.38",
+        "key_adherence=-0.31 | interval_quality=0.47 | melodic_contour=0.68 | cadence_detection=0.42 | tension_resolution=0.60 | rhythm_analysis=0.71 | dynamic_shaping=0.26",
+        "key_adherence=-0.35 | interval_quality=0.47 | melodic_contour=0.68 | cadence_detection=0.41 | tension_resolution=0.11 | rhythm_analysis=0.52 | dynamic_shaping=0.36"
+      ],
+      "judge_scores": [
+        3.218357563018799,
+        2.5075159072875977,
+        2.780207395553589,
+        2.095463752746582
+      ]
+    },
+    {
+      "step": 26,
+      "mean_judge": 2.3948776721954346,
+      "mean_physics": 4.004753589630127,
+      "mean_reward": 2.7953526973724365,
+      "loss": 0.44473958015441895,
+      "elapsed_sec": 1.1,
+      "critiques": [
+        "key_adherence=-0.32 | interval_quality=0.47 | melodic_contour=0.66 | cadence_detection=0.16 | tension_resolution=0.23 | rhythm_analysis=0.57 | dynamic_shaping=0.36",
+        "key_adherence=-0.30 | interval_quality=0.47 | melodic_contour=0.67 | cadence_detection=0.16 | tension_resolution=0.53 | rhythm_analysis=0.53 | dynamic_shaping=0.29",
+        "key_adherence=-0.30 | interval_quality=0.60 | melodic_contour=0.66 | cadence_detection=0.32 | tension_resolution=0.63 | rhythm_analysis=0.53 | dynamic_shaping=0.30",
+        "key_adherence=-0.31 | interval_quality=0.39 | melodic_contour=0.73 | cadence_detection=0.55 | tension_resolution=0.20 | rhythm_analysis=0.59 | dynamic_shaping=0.36"
+      ],
+      "judge_scores": [
+        2.0467255115509033,
+        2.306724786758423,
+        2.8073227405548096,
+        2.4187371730804443
+      ]
+    },
+    {
+      "step": 27,
+      "mean_judge": 2.6018919944763184,
+      "mean_physics": 5.078143119812012,
+      "mean_reward": 3.109706401824951,
+      "loss": -3.624465227127075,
+      "elapsed_sec": 1.1,
+      "critiques": [
+        "key_adherence=-0.36 | interval_quality=0.57 | melodic_contour=0.71 | cadence_detection=0.34 | tension_resolution=0.45 | rhythm_analysis=0.56 | dynamic_shaping=0.31",
+        "key_adherence=-0.27 | interval_quality=0.40 | melodic_contour=0.58 | cadence_detection=0.39 | tension_resolution=0.38 | rhythm_analysis=0.58 | dynamic_shaping=0.30",
+        "key_adherence=-0.31 | interval_quality=0.61 | melodic_contour=0.77 | cadence_detection=0.51 | tension_resolution=0.50 | rhythm_analysis=0.61 | dynamic_shaping=0.38",
+        "key_adherence=-0.36 | interval_quality=0.55 | melodic_contour=0.65 | cadence_detection=0.30 | tension_resolution=0.29 | rhythm_analysis=0.62 | dynamic_shaping=0.45"
+      ],
+      "judge_scores": [
+        2.561166286468506,
+        2.2897121906280518,
+        3.1618683338165283,
+        2.3948211669921875
+      ]
+    },
+    {
+      "step": 28,
+      "mean_judge": 2.2361226081848145,
+      "mean_physics": 4.3577880859375,
+      "mean_reward": 2.671901226043701,
+      "loss": 3.433980703353882,
+      "elapsed_sec": 1.2,
+      "critiques": [
+        "key_adherence=-0.41 | interval_quality=0.53 | melodic_contour=0.68 | cadence_detection=0.24 | tension_resolution=0.20 | rhythm_analysis=0.49 | dynamic_shaping=0.29",
+        "key_adherence=-0.32 | interval_quality=0.55 | melodic_contour=0.64 | cadence_detection=0.30 | tension_resolution=0.60 | rhythm_analysis=0.54 | dynamic_shaping=0.38",
+        "key_adherence=-0.30 | interval_quality=0.36 | melodic_contour=0.68 | cadence_detection=0.32 | tension_resolution=0.21 | rhythm_analysis=0.54 | dynamic_shaping=0.39",
+        "key_adherence=-0.34 | interval_quality=0.49 | melodic_contour=0.65 | cadence_detection=0.42 | tension_resolution=0.31 | rhythm_analysis=0.56 | dynamic_shaping=0.36"
+      ],
+      "judge_scores": [
+        1.8909600973129272,
+        2.633302688598633,
+        2.0696120262145996,
+        2.3506152629852295
+      ]
+    },
+    {
+      "step": 29,
+      "mean_judge": 2.5246119499206543,
+      "mean_physics": 5.216701507568359,
+      "mean_reward": 3.0462822914123535,
+      "loss": -4.5243353843688965,
+      "elapsed_sec": 1.2,
+      "critiques": [
+        "key_adherence=-0.40 | interval_quality=0.51 | melodic_contour=0.79 | cadence_detection=0.17 | tension_resolution=0.21 | rhythm_analysis=0.48 | dynamic_shaping=0.36",
+        "key_adherence=-0.28 | interval_quality=0.67 | melodic_contour=0.67 | cadence_detection=0.30 | tension_resolution=0.52 | rhythm_analysis=0.64 | dynamic_shaping=0.30",
+        "key_adherence=-0.33 | interval_quality=0.47 | melodic_contour=0.66 | cadence_detection=0.37 | tension_resolution=0.61 | rhythm_analysis=0.58 | dynamic_shaping=0.38",
+        "key_adherence=-0.37 | interval_quality=0.40 | melodic_contour=0.77 | cadence_detection=0.43 | tension_resolution=0.72 | rhythm_analysis=0.53 | dynamic_shaping=0.29"
+      ],
+      "judge_scores": [
+        2.003364086151123,
+        3.010287046432495,
+        2.559668779373169,
+        2.5251283645629883
+      ]
+    },
+    {
+      "step": 30,
+      "mean_judge": 2.234140157699585,
+      "mean_physics": 4.548928737640381,
+      "mean_reward": 2.689033031463623,
+      "loss": 4.517763137817383,
+      "elapsed_sec": 1.2,
+      "critiques": [
+        "key_adherence=-0.34 | interval_quality=0.51 | melodic_contour=0.63 | cadence_detection=0.29 | tension_resolution=0.12 | rhythm_analysis=0.60 | dynamic_shaping=0.33",
+        "key_adherence=-0.37 | interval_quality=0.45 | melodic_contour=0.54 | cadence_detection=0.48 | tension_resolution=0.41 | rhythm_analysis=0.46 | dynamic_shaping=0.39",
+        "key_adherence=-0.38 | interval_quality=0.51 | melodic_contour=0.69 | cadence_detection=0.50 | tension_resolution=0.15 | rhythm_analysis=0.66 | dynamic_shaping=0.33",
+        "key_adherence=-0.34 | interval_quality=0.51 | melodic_contour=0.60 | cadence_detection=0.29 | tension_resolution=0.62 | rhythm_analysis=0.56 | dynamic_shaping=0.32"
+      ],
+      "judge_scores": [
+        2.099109411239624,
+        2.072547435760498,
+        2.373429775238037,
+        2.3914742469787598
+      ]
+    },
+    {
+      "step": 31,
+      "mean_judge": 2.2799315452575684,
+      "mean_physics": 4.7356157302856445,
+      "mean_reward": 2.753493309020996,
+      "loss": 1.4591753482818604,
+      "elapsed_sec": 1.3,
+      "critiques": [
+        "key_adherence=-0.34 | interval_quality=0.66 | melodic_contour=0.55 | cadence_detection=0.34 | tension_resolution=0.41 | rhythm_analysis=0.47 | dynamic_shaping=0.37",
+        "key_adherence=-0.37 | interval_quality=0.59 | melodic_contour=0.67 | cadence_detection=0.15 | tension_resolution=0.42 | rhythm_analysis=0.53 | dynamic_shaping=0.31",
+        "key_adherence=-0.32 | interval_quality=0.55 | melodic_contour=0.63 | cadence_detection=0.15 | tension_resolution=0.45 | rhythm_analysis=0.53 | dynamic_shaping=0.41",
+        "key_adherence=-0.38 | interval_quality=0.41 | melodic_contour=0.68 | cadence_detection=0.29 | tension_resolution=0.32 | rhythm_analysis=0.67 | dynamic_shaping=0.35"
+      ],
+      "judge_scores": [
+        2.4497265815734863,
+        2.247934579849243,
+        2.325664758682251,
+        2.096400022506714
+      ]
+    },
+    {
+      "step": 32,
+      "mean_judge": 2.74303936958313,
+      "mean_physics": 5.058411598205566,
+      "mean_reward": 3.248880386352539,
+      "loss": -5.694765090942383,
+      "elapsed_sec": 1.3,
+      "critiques": [
+        "key_adherence=-0.37 | interval_quality=0.65 | melodic_contour=0.65 | cadence_detection=0.22 | tension_resolution=0.83 | rhythm_analysis=0.65 | dynamic_shaping=0.28",
+        "key_adherence=-0.37 | interval_quality=0.49 | melodic_contour=0.68 | cadence_detection=0.32 | tension_resolution=0.75 | rhythm_analysis=0.57 | dynamic_shaping=0.29",
+        "key_adherence=-0.27 | interval_quality=0.56 | melodic_contour=0.66 | cadence_detection=0.46 | tension_resolution=0.38 | rhythm_analysis=0.64 | dynamic_shaping=0.24",
+        "key_adherence=-0.34 | interval_quality=0.59 | melodic_contour=0.73 | cadence_detection=0.37 | tension_resolution=0.43 | rhythm_analysis=0.61 | dynamic_shaping=0.38"
+      ],
+      "judge_scores": [
+        2.8398263454437256,
+        2.5381901264190674,
+        2.817870855331421,
+        2.7762696743011475
+      ]
+    },
+    {
+      "step": 33,
+      "mean_judge": 2.7600560188293457,
+      "mean_physics": 5.642605781555176,
+      "mean_reward": 3.3243162631988525,
+      "loss": -7.509184837341309,
+      "elapsed_sec": 1.4,
+      "critiques": [
+        "key_adherence=-0.32 | interval_quality=0.64 | melodic_contour=0.69 | cadence_detection=0.40 | tension_resolution=0.43 | rhythm_analysis=0.56 | dynamic_shaping=0.33",
+        "key_adherence=-0.28 | interval_quality=0.54 | melodic_contour=0.80 | cadence_detection=0.50 | tension_resolution=0.46 | rhythm_analysis=0.59 | dynamic_shaping=0.34",
+        "key_adherence=-0.33 | interval_quality=0.59 | melodic_contour=0.66 | cadence_detection=0.38 | tension_resolution=0.50 | rhythm_analysis=0.61 | dynamic_shaping=0.38",
+        "key_adherence=-0.29 | interval_quality=0.53 | melodic_contour=0.78 | cadence_detection=0.32 | tension_resolution=0.02 | rhythm_analysis=0.58 | dynamic_shaping=0.30"
+      ],
+      "judge_scores": [
+        2.821166753768921,
+        3.059504747390747,
+        2.738308906555176,
+        2.421243190765381
+      ]
+    },
+    {
+      "step": 34,
+      "mean_judge": 2.453739643096924,
+      "mean_physics": 4.812775611877441,
+      "mean_reward": 2.9350171089172363,
+      "loss": -0.5587705373764038,
+      "elapsed_sec": 1.4,
+      "critiques": [
+        "key_adherence=-0.31 | interval_quality=0.63 | melodic_contour=0.55 | cadence_detection=0.51 | tension_resolution=0.21 | rhythm_analysis=0.63 | dynamic_shaping=0.29",
+        "key_adherence=-0.34 | interval_quality=0.56 | melodic_contour=0.67 | cadence_detection=0.34 | tension_resolution=0.26 | rhythm_analysis=0.55 | dynamic_shaping=0.39",
+        "key_adherence=-0.33 | interval_quality=0.43 | melodic_contour=0.55 | cadence_detection=0.55 | tension_resolution=0.38 | rhythm_analysis=0.56 | dynamic_shaping=0.36",
+        "key_adherence=-0.33 | interval_quality=0.53 | melodic_contour=0.69 | cadence_detection=0.33 | tension_resolution=0.33 | rhythm_analysis=0.67 | dynamic_shaping=0.28"
+      ],
+      "judge_scores": [
+        2.6068899631500244,
+        2.404615640640259,
+        2.3000004291534424,
+        2.5034520626068115
+      ]
+    },
+    {
+      "step": 35,
+      "mean_judge": 2.243248462677002,
+      "mean_physics": 5.068115234375,
+      "mean_reward": 2.7500596046447754,
+      "loss": 3.734764814376831,
+      "elapsed_sec": 1.4,
+      "critiques": [
+        "key_adherence=-0.33 | interval_quality=0.41 | melodic_contour=0.69 | cadence_detection=0.18 | tension_resolution=0.22 | rhythm_analysis=0.39 | dynamic_shaping=0.29",
+        "key_adherence=-0.34 | interval_quality=0.54 | melodic_contour=0.78 | cadence_detection=0.48 | tension_resolution=0.41 | rhythm_analysis=0.49 | dynamic_shaping=0.26",
+        "key_adherence=-0.37 | interval_quality=0.48 | melodic_contour=0.69 | cadence_detection=0.35 | tension_resolution=0.77 | rhythm_analysis=0.56 | dynamic_shaping=0.27",
+        "key_adherence=-0.38 | interval_quality=0.51 | melodic_contour=0.68 | cadence_detection=0.41 | tension_resolution=0.10 | rhythm_analysis=0.48 | dynamic_shaping=0.37"
+      ],
+      "judge_scores": [
+        1.734133005142212,
+        2.651888370513916,
+        2.536463737487793,
+        2.0505080223083496
+      ]
+    },
+    {
+      "step": 36,
+      "mean_judge": 2.5316433906555176,
+      "mean_physics": 4.737117767333984,
+      "mean_reward": 3.0053551197052,
+      "loss": -0.32972580194473267,
+      "elapsed_sec": 1.5,
+      "critiques": [
+        "key_adherence=-0.32 | interval_quality=0.59 | melodic_contour=0.60 | cadence_detection=0.60 | tension_resolution=0.82 | rhythm_analysis=0.48 | dynamic_shaping=0.28",
+        "key_adherence=-0.34 | interval_quality=0.45 | melodic_contour=0.78 | cadence_detection=0.27 | tension_resolution=0.23 | rhythm_analysis=0.49 | dynamic_shaping=0.42",
+        "key_adherence=-0.38 | interval_quality=0.52 | melodic_contour=0.62 | cadence_detection=0.28 | tension_resolution=0.92 | rhythm_analysis=0.49 | dynamic_shaping=0.39",
+        "key_adherence=-0.34 | interval_quality=0.59 | melodic_contour=0.68 | cadence_detection=0.36 | tension_resolution=0.12 | rhythm_analysis=0.59 | dynamic_shaping=0.38"
+      ],
+      "judge_scores": [
+        2.990781307220459,
+        2.213331699371338,
+        2.5285212993621826,
+        2.393939256668091
+      ]
+    },
+    {
+      "step": 37,
+      "mean_judge": 2.5539121627807617,
+      "mean_physics": 4.988947868347168,
+      "mean_reward": 3.052806854248047,
+      "loss": -5.474133014678955,
+      "elapsed_sec": 1.5,
+      "critiques": [
+        "key_adherence=-0.33 | interval_quality=0.61 | melodic_contour=0.70 | cadence_detection=0.38 | tension_resolution=0.18 | rhythm_analysis=0.53 | dynamic_shaping=0.37",
+        "key_adherence=-0.34 | interval_quality=0.57 | melodic_contour=0.69 | cadence_detection=0.17 | tension_resolution=0.30 | rhythm_analysis=0.56 | dynamic_shaping=0.30",
+        "key_adherence=-0.37 | interval_quality=0.55 | melodic_contour=0.59 | cadence_detection=0.28 | tension_resolution=0.76 | rhythm_analysis=0.59 | dynamic_shaping=0.28",
+        "key_adherence=-0.35 | interval_quality=0.61 | melodic_contour=0.61 | cadence_detection=0.56 | tension_resolution=0.70 | rhythm_analysis=0.57 | dynamic_shaping=0.40"
+      ],
+      "judge_scores": [
+        2.503525972366333,
+        2.254143714904785,
+        2.497976303100586,
+        2.9600024223327637
+      ]
+    },
+    {
+      "step": 38,
+      "mean_judge": 2.341913938522339,
+      "mean_physics": 4.927148342132568,
+      "mean_reward": 2.8346288204193115,
+      "loss": 1.358754277229309,
+      "elapsed_sec": 1.6,
+      "critiques": [
+        "key_adherence=-0.34 | interval_quality=0.59 | melodic_contour=0.70 | cadence_detection=0.48 | tension_resolution=0.28 | rhythm_analysis=0.59 | dynamic_shaping=0.38",
+        "key_adherence=-0.36 | interval_quality=0.56 | melodic_contour=0.75 | cadence_detection=0.24 | tension_resolution=0.25 | rhythm_analysis=0.54 | dynamic_shaping=0.30",
+        "key_adherence=-0.38 | interval_quality=0.51 | melodic_contour=0.71 | cadence_detection=0.48 | tension_resolution=0.26 | rhythm_analysis=0.56 | dynamic_shaping=0.28",
+        "key_adherence=-0.35 | interval_quality=0.51 | melodic_contour=0.76 | cadence_detection=0.26 | tension_resolution=0.00 | rhythm_analysis=0.53 | dynamic_shaping=0.28"
+      ],
+      "judge_scores": [
+        2.713930606842041,
+        2.3088879585266113,
+        2.3076171875,
+        2.037219762802124
+      ]
+    },
+    {
+      "step": 39,
+      "mean_judge": 2.2857325077056885,
+      "mean_physics": 4.858100414276123,
+      "mean_reward": 2.771542549133301,
+      "loss": 8.623977661132812,
+      "elapsed_sec": 1.6,
+      "critiques": [
+        "key_adherence=-0.36 | interval_quality=0.41 | melodic_contour=0.73 | cadence_detection=0.24 | tension_resolution=0.09 | rhythm_analysis=0.50 | dynamic_shaping=0.29",
+        "key_adherence=-0.36 | interval_quality=0.62 | melodic_contour=0.56 | cadence_detection=0.16 | tension_resolution=0.06 | rhythm_analysis=0.45 | dynamic_shaping=0.30",
+        "key_adherence=-0.27 | interval_quality=0.56 | melodic_contour=0.73 | cadence_detection=0.47 | tension_resolution=0.48 | rhythm_analysis=0.62 | dynamic_shaping=0.28",
+        "key_adherence=-0.32 | interval_quality=0.43 | melodic_contour=0.74 | cadence_detection=0.35 | tension_resolution=0.52 | rhythm_analysis=0.53 | dynamic_shaping=0.36"
+      ],
+      "judge_scores": [
+        1.7856100797653198,
+        1.8294110298156738,
+        3.030336380004883,
+        2.497572183609009
+      ]
+    },
+    {
+      "step": 40,
+      "mean_judge": 2.8454904556274414,
+      "mean_physics": 4.845823287963867,
+      "mean_reward": 3.3300728797912598,
+      "loss": -7.427786827087402,
+      "elapsed_sec": 1.6,
+      "critiques": [
+        "key_adherence=-0.22 | interval_quality=0.78 | melodic_contour=0.56 | cadence_detection=0.18 | tension_resolution=0.47 | rhythm_analysis=0.58 | dynamic_shaping=0.42",
+        "key_adherence=-0.30 | interval_quality=0.57 | melodic_contour=0.68 | cadence_detection=0.38 | tension_resolution=0.66 | rhythm_analysis=0.66 | dynamic_shaping=0.29",
+        "key_adherence=-0.32 | interval_quality=0.61 | melodic_contour=0.57 | cadence_detection=0.32 | tension_resolution=0.24 | rhythm_analysis=0.59 | dynamic_shaping=0.31",
+        "key_adherence=-0.34 | interval_quality=0.51 | melodic_contour=0.74 | cadence_detection=0.75 | tension_resolution=0.31 | rhythm_analysis=0.66 | dynamic_shaping=0.38"
+      ],
+      "judge_scores": [
+        3.079185724258423,
+        2.973630666732788,
+        2.3774240016937256,
+        2.951721668243408
+      ]
+    },
+    {
+      "step": 41,
+      "mean_judge": 2.3472650051116943,
+      "mean_physics": 4.5816650390625,
+      "mean_reward": 2.805431365966797,
+      "loss": 1.6678330898284912,
+      "elapsed_sec": 1.7,
+      "critiques": [
+        "key_adherence=-0.34 | interval_quality=0.46 | melodic_contour=0.50 | cadence_detection=0.48 | tension_resolution=0.50 | rhythm_analysis=0.56 | dynamic_shaping=0.39",
+        "key_adherence=-0.33 | interval_quality=0.45 | melodic_contour=0.69 | cadence_detection=0.44 | tension_resolution=0.63 | rhythm_analysis=0.48 | dynamic_shaping=0.29",
+        "key_adherence=-0.32 | interval_quality=0.58 | melodic_contour=0.60 | cadence_detection=0.39 | tension_resolution=0.15 | rhythm_analysis=0.62 | dynamic_shaping=0.30",
+        "key_adherence=-0.34 | interval_quality=0.51 | melodic_contour=0.85 | cadence_detection=0.16 | tension_resolution=0.20 | rhythm_analysis=0.52 | dynamic_shaping=0.29"
+      ],
+      "judge_scores": [
+        2.2610092163085938,
+        2.505824565887451,
+        2.3757948875427246,
+        2.2464311122894287
+      ]
+    },
+    {
+      "step": 42,
+      "mean_judge": 2.2438197135925293,
+      "mean_physics": 4.732351779937744,
+      "mean_reward": 2.717054843902588,
+      "loss": 5.904776573181152,
+      "elapsed_sec": 1.7,
+      "critiques": [
+        "key_adherence=-0.32 | interval_quality=0.55 | melodic_contour=0.66 | cadence_detection=0.38 | tension_resolution=0.52 | rhythm_analysis=0.50 | dynamic_shaping=0.33",
+        "key_adherence=-0.35 | interval_quality=0.49 | melodic_contour=0.71 | cadence_detection=0.24 | tension_resolution=0.48 | rhythm_analysis=0.52 | dynamic_shaping=0.24",
+        "key_adherence=-0.39 | interval_quality=0.45 | melodic_contour=0.62 | cadence_detection=0.45 | tension_resolution=0.14 | rhythm_analysis=0.49 | dynamic_shaping=0.42",
+        "key_adherence=-0.31 | interval_quality=0.53 | melodic_contour=0.70 | cadence_detection=0.21 | tension_resolution=0.16 | rhythm_analysis=0.56 | dynamic_shaping=0.29"
+      ],
+      "judge_scores": [
+        2.5822715759277344,
+        2.2388148307800293,
+        1.9403468370437622,
+        2.21384596824646
+      ]
+    },
+    {
+      "step": 43,
+      "mean_judge": 2.4115545749664307,
+      "mean_physics": 5.009014129638672,
+      "mean_reward": 2.9124560356140137,
+      "loss": 0.34881865978240967,
+      "elapsed_sec": 1.8,
+      "critiques": [
+        "key_adherence=-0.37 | interval_quality=0.52 | melodic_contour=0.73 | cadence_detection=0.25 | tension_resolution=0.29 | rhythm_analysis=0.46 | dynamic_shaping=0.31",
+        "key_adherence=-0.36 | interval_quality=0.54 | melodic_contour=0.73 | cadence_detection=0.62 | tension_resolution=0.06 | rhythm_analysis=0.59 | dynamic_shaping=0.26",
+        "key_adherence=-0.32 | interval_quality=0.60 | melodic_contour=0.64 | cadence_detection=0.42 | tension_resolution=0.48 | rhythm_analysis=0.53 | dynamic_shaping=0.38",
+        "key_adherence=-0.40 | interval_quality=0.63 | melodic_contour=0.61 | cadence_detection=0.47 | tension_resolution=0.10 | rhythm_analysis=0.63 | dynamic_shaping=0.23"
+      ],
+      "judge_scores": [
+        2.1315627098083496,
+        2.499021053314209,
+        2.7184598445892334,
+        2.2971744537353516
+      ]
+    },
+    {
+      "step": 44,
+      "mean_judge": 2.361677885055542,
+      "mean_physics": 4.260404109954834,
+      "mean_reward": 2.7877182960510254,
+      "loss": 2.199057102203369,
+      "elapsed_sec": 1.8,
+      "critiques": [
+        "key_adherence=-0.35 | interval_quality=0.45 | melodic_contour=0.62 | cadence_detection=0.29 | tension_resolution=0.24 | rhythm_analysis=0.51 | dynamic_shaping=0.39",
+        "key_adherence=-0.28 | interval_quality=0.48 | melodic_contour=0.74 | cadence_detection=0.17 | tension_resolution=0.20 | rhythm_analysis=0.57 | dynamic_shaping=0.40",
+        "key_adherence=-0.33 | interval_quality=0.59 | melodic_contour=0.61 | cadence_detection=0.54 | tension_resolution=0.66 | rhythm_analysis=0.58 | dynamic_shaping=0.36",
+        "key_adherence=-0.29 | interval_quality=0.47 | melodic_contour=0.70 | cadence_detection=0.22 | tension_resolution=0.33 | rhythm_analysis=0.50 | dynamic_shaping=0.27"
+      ],
+      "judge_scores": [
+        1.954921841621399,
+        2.3217241764068604,
+        2.9400081634521484,
+        2.23005747795105
+      ]
+    },
+    {
+      "step": 45,
+      "mean_judge": 2.3066675662994385,
+      "mean_physics": 4.602540016174316,
+      "mean_reward": 2.7669215202331543,
+      "loss": 5.069220066070557,
+      "elapsed_sec": 1.8,
+      "critiques": [
+        "key_adherence=-0.34 | interval_quality=0.59 | melodic_contour=0.59 | cadence_detection=0.38 | tension_resolution=0.52 | rhythm_analysis=0.50 | dynamic_shaping=0.30",
+        "key_adherence=-0.35 | interval_quality=0.56 | melodic_contour=0.71 | cadence_detection=0.48 | tension_resolution=0.07 | rhythm_analysis=0.67 | dynamic_shaping=0.39",
+        "key_adherence=-0.37 | interval_quality=0.44 | melodic_contour=0.65 | cadence_detection=0.33 | tension_resolution=0.44 | rhythm_analysis=0.69 | dynamic_shaping=0.41",
+        "key_adherence=-0.36 | interval_quality=0.44 | melodic_contour=0.76 | cadence_detection=0.30 | tension_resolution=0.07 | rhythm_analysis=0.49 | dynamic_shaping=0.24"
+      ],
+      "judge_scores": [
+        2.4811341762542725,
+        2.542450428009033,
+        2.3159008026123047,
+        1.8871852159500122
+      ]
+    },
+    {
+      "step": 46,
+      "mean_judge": 2.4773993492126465,
+      "mean_physics": 4.9034929275512695,
+      "mean_reward": 2.9677486419677734,
+      "loss": 2.3855292797088623,
+      "elapsed_sec": 1.9,
+      "critiques": [
+        "key_adherence=-0.32 | interval_quality=0.65 | melodic_contour=0.66 | cadence_detection=0.23 | tension_resolution=0.32 | rhythm_analysis=0.60 | dynamic_shaping=0.38",
+        "key_adherence=-0.36 | interval_quality=0.53 | melodic_contour=0.68 | cadence_detection=0.15 | tension_resolution=0.44 | rhythm_analysis=0.51 | dynamic_shaping=0.27",
+        "key_adherence=-0.32 | interval_quality=0.53 | melodic_contour=0.64 | cadence_detection=0.47 | tension_resolution=0.03 | rhythm_analysis=0.61 | dynamic_shaping=0.39",
+        "key_adherence=-0.31 | interval_quality=0.49 | melodic_contour=0.64 | cadence_detection=0.56 | tension_resolution=0.66 | rhythm_analysis=0.55 | dynamic_shaping=0.27"
+      ],
+      "judge_scores": [
+        2.5931341648101807,
+        2.152576446533203,
+        2.3554627895355225,
+        2.8084239959716797
+      ]
+    },
+    {
+      "step": 47,
+      "mean_judge": 2.2068464756011963,
+      "mean_physics": 5.003075122833252,
+      "mean_reward": 2.707153797149658,
+      "loss": 0.6377200484275818,
+      "elapsed_sec": 1.9,
+      "critiques": [
+        "key_adherence=-0.37 | interval_quality=0.57 | melodic_contour=0.65 | cadence_detection=0.20 | tension_resolution=0.23 | rhythm_analysis=0.58 | dynamic_shaping=0.32",
+        "key_adherence=-0.38 | interval_quality=0.47 | melodic_contour=0.72 | cadence_detection=0.39 | tension_resolution=0.14 | rhythm_analysis=0.53 | dynamic_shaping=0.30",
+        "key_adherence=-0.40 | interval_quality=0.52 | melodic_contour=0.66 | cadence_detection=0.42 | tension_resolution=0.25 | rhythm_analysis=0.70 | dynamic_shaping=0.27",
+        "key_adherence=-0.37 | interval_quality=0.47 | melodic_contour=0.71 | cadence_detection=0.34 | tension_resolution=0.55 | rhythm_analysis=0.55 | dynamic_shaping=0.33"
+      ],
+      "judge_scores": [
+        2.1326260566711426,
+        2.0548338890075684,
+        2.2758994102478027,
+        2.3640263080596924
+      ]
+    },
+    {
+      "step": 48,
+      "mean_judge": 2.7075541019439697,
+      "mean_physics": 4.952486515045166,
+      "mean_reward": 3.202802896499634,
+      "loss": -3.578706741333008,
+      "elapsed_sec": 1.9,
+      "critiques": [
+        "key_adherence=-0.30 | interval_quality=0.53 | melodic_contour=0.63 | cadence_detection=0.33 | tension_resolution=0.73 | rhythm_analysis=0.64 | dynamic_shaping=0.37",
+        "key_adherence=-0.36 | interval_quality=0.57 | melodic_contour=0.69 | cadence_detection=0.27 | tension_resolution=0.59 | rhythm_analysis=0.58 | dynamic_shaping=0.37",
+        "key_adherence=-0.30 | interval_quality=0.59 | melodic_contour=0.71 | cadence_detection=0.30 | tension_resolution=0.29 | rhythm_analysis=0.62 | dynamic_shaping=0.28",
+        "key_adherence=-0.34 | interval_quality=0.53 | melodic_contour=0.71 | cadence_detection=0.50 | tension_resolution=0.57 | rhythm_analysis=0.56 | dynamic_shaping=0.33"
+      ],
+      "judge_scores": [
+        2.8199622631073,
+        2.6070311069488525,
+        2.623077630996704,
+        2.7801458835601807
+      ]
+    },
+    {
+      "step": 49,
+      "mean_judge": 2.361405849456787,
+      "mean_physics": 5.580564498901367,
+      "mean_reward": 2.919462203979492,
+      "loss": -0.15961194038391113,
+      "elapsed_sec": 2.0,
+      "critiques": [
+        "key_adherence=-0.38 | interval_quality=0.61 | melodic_contour=0.64 | cadence_detection=0.24 | tension_resolution=0.13 | rhythm_analysis=0.60 | dynamic_shaping=0.37",
+        "key_adherence=-0.41 | interval_quality=0.50 | melodic_contour=0.76 | cadence_detection=0.34 | tension_resolution=0.17 | rhythm_analysis=0.57 | dynamic_shaping=0.22",
+        "key_adherence=-0.33 | interval_quality=0.51 | melodic_contour=0.66 | cadence_detection=0.55 | tension_resolution=0.00 | rhythm_analysis=0.56 | dynamic_shaping=0.38",
+        "key_adherence=-0.33 | interval_quality=0.69 | melodic_contour=0.85 | cadence_detection=0.36 | tension_resolution=0.17 | rhythm_analysis=0.57 | dynamic_shaping=0.30"
+      ],
+      "judge_scores": [
+        2.1663618087768555,
+        2.0660886764526367,
+        2.3264310359954834,
+        2.8867416381835938
+      ]
+    },
+    {
+      "step": 50,
+      "mean_judge": 2.3252859115600586,
+      "mean_physics": 5.299919128417969,
+      "mean_reward": 2.8552780151367188,
+      "loss": 1.1069667339324951,
+      "elapsed_sec": 2.0,
+      "critiques": [
+        "key_adherence=-0.29 | interval_quality=0.60 | melodic_contour=0.58 | cadence_detection=0.18 | tension_resolution=0.37 | rhythm_analysis=0.61 | dynamic_shaping=0.27",
+        "key_adherence=-0.37 | interval_quality=0.47 | melodic_contour=0.71 | cadence_detection=0.49 | tension_resolution=0.11 | rhythm_analysis=0.57 | dynamic_shaping=0.36",
+        "key_adherence=-0.35 | interval_quality=0.45 | melodic_contour=0.68 | cadence_detection=0.29 | tension_resolution=0.48 | rhythm_analysis=0.58 | dynamic_shaping=0.35",
+        "key_adherence=-0.37 | interval_quality=0.51 | melodic_contour=0.74 | cadence_detection=0.20 | tension_resolution=0.43 | rhythm_analysis=0.56 | dynamic_shaping=0.39"
+      ],
+      "judge_scores": [
+        2.423504114151001,
+        2.2374372482299805,
+        2.312013864517212,
+        2.3281891345977783
+      ]
+    },
+    {
+      "step": 51,
+      "mean_judge": 2.5578062534332275,
+      "mean_physics": 4.44846773147583,
+      "mean_reward": 3.002653121948242,
+      "loss": 0.82465660572052,
+      "elapsed_sec": 2.1,
+      "critiques": [
+        "key_adherence=-0.31 | interval_quality=0.51 | melodic_contour=0.64 | cadence_detection=0.43 | tension_resolution=0.08 | rhythm_analysis=0.58 | dynamic_shaping=0.29",
+        "key_adherence=-0.30 | interval_quality=0.54 | melodic_contour=0.70 | cadence_detection=0.46 | tension_resolution=0.38 | rhythm_analysis=0.55 | dynamic_shaping=0.38",
+        "key_adherence=-0.36 | interval_quality=0.55 | melodic_contour=0.61 | cadence_detection=0.47 | tension_resolution=0.65 | rhythm_analysis=0.56 | dynamic_shaping=0.39",
+        "key_adherence=-0.29 | interval_quality=0.57 | melodic_contour=0.67 | cadence_detection=0.26 | tension_resolution=0.29 | rhythm_analysis=0.68 | dynamic_shaping=0.30"
+      ],
+      "judge_scores": [
+        2.2629430294036865,
+        2.718859910964966,
+        2.6580893993377686,
+        2.5913326740264893
+      ]
+    },
+    {
+      "step": 52,
+      "mean_judge": 2.7010416984558105,
+      "mean_physics": 4.617002487182617,
+      "mean_reward": 3.1627416610717773,
+      "loss": -4.556037902832031,
+      "elapsed_sec": 2.1,
+      "critiques": [
+        "key_adherence=-0.37 | interval_quality=0.55 | melodic_contour=0.81 | cadence_detection=0.45 | tension_resolution=0.22 | rhythm_analysis=0.65 | dynamic_shaping=0.33",
+        "key_adherence=-0.35 | interval_quality=0.49 | melodic_contour=0.58 | cadence_detection=0.44 | tension_resolution=0.78 | rhythm_analysis=0.67 | dynamic_shaping=0.36",
+        "key_adherence=-0.27 | interval_quality=0.56 | melodic_contour=0.68 | cadence_detection=0.41 | tension_resolution=0.26 | rhythm_analysis=0.62 | dynamic_shaping=0.28",
+        "key_adherence=-0.35 | interval_quality=0.67 | melodic_contour=0.64 | cadence_detection=0.25 | tension_resolution=0.55 | rhythm_analysis=0.58 | dynamic_shaping=0.37"
+      ],
+      "judge_scores": [
+        2.6610159873962402,
+        2.7244389057159424,
+        2.71006178855896,
+        2.7086498737335205
+      ]
+    },
+    {
+      "step": 53,
+      "mean_judge": 2.4315741062164307,
+      "mean_physics": 4.480574607849121,
+      "mean_reward": 2.879631757736206,
+      "loss": -0.8792306184768677,
+      "elapsed_sec": 2.1,
+      "critiques": [
+        "key_adherence=-0.35 | interval_quality=0.66 | melodic_contour=0.66 | cadence_detection=0.41 | tension_resolution=0.26 | rhythm_analysis=0.50 | dynamic_shaping=0.41",
+        "key_adherence=-0.33 | interval_quality=0.59 | melodic_contour=0.67 | cadence_detection=0.24 | tension_resolution=0.04 | rhythm_analysis=0.67 | dynamic_shaping=0.37",
+        "key_adherence=-0.34 | interval_quality=0.52 | melodic_contour=0.66 | cadence_detection=0.36 | tension_resolution=0.48 | rhythm_analysis=0.60 | dynamic_shaping=0.35",
+        "key_adherence=-0.29 | interval_quality=0.39 | melodic_contour=0.76 | cadence_detection=0.21 | tension_resolution=0.43 | rhythm_analysis=0.50 | dynamic_shaping=0.29"
+      ],
+      "judge_scores": [
+        2.6052818298339844,
+        2.340167999267578,
+        2.524404764175415,
+        2.2564423084259033
+      ]
+    },
+    {
+      "step": 54,
+      "mean_judge": 2.5284039974212646,
+      "mean_physics": 4.965849876403809,
+      "mean_reward": 3.024988889694214,
+      "loss": -0.1581319272518158,
+      "elapsed_sec": 2.2,
+      "critiques": [
+        "key_adherence=-0.36 | interval_quality=0.51 | melodic_contour=0.63 | cadence_detection=0.36 | tension_resolution=0.14 | rhythm_analysis=0.59 | dynamic_shaping=0.36",
+        "key_adherence=-0.34 | interval_quality=0.55 | melodic_contour=0.71 | cadence_detection=0.31 | tension_resolution=0.03 | rhythm_analysis=0.61 | dynamic_shaping=0.29",
+        "key_adherence=-0.34 | interval_quality=0.60 | melodic_contour=0.61 | cadence_detection=0.52 | tension_resolution=0.76 | rhythm_analysis=0.67 | dynamic_shaping=0.36",
+        "key_adherence=-0.29 | interval_quality=0.61 | melodic_contour=0.70 | cadence_detection=0.41 | tension_resolution=0.19 | rhythm_analysis=0.52 | dynamic_shaping=0.35"
+      ],
+      "judge_scores": [
+        2.109947919845581,
+        2.2565507888793945,
+        3.0855517387390137,
+        2.661565065383911
+      ]
+    },
+    {
+      "step": 55,
+      "mean_judge": 2.568268060684204,
+      "mean_physics": 4.943851470947266,
+      "mean_reward": 3.062653064727783,
+      "loss": -1.6710116863250732,
+      "elapsed_sec": 2.2,
+      "critiques": [
+        "key_adherence=-0.39 | interval_quality=0.54 | melodic_contour=0.70 | cadence_detection=0.41 | tension_resolution=0.69 | rhythm_analysis=0.60 | dynamic_shaping=0.30",
+        "key_adherence=-0.39 | interval_quality=0.43 | melodic_contour=0.79 | cadence_detection=0.25 | tension_resolution=0.94 | rhythm_analysis=0.58 | dynamic_shaping=0.30",
+        "key_adherence=-0.30 | interval_quality=0.54 | melodic_contour=0.60 | cadence_detection=0.24 | tension_resolution=0.48 | rhythm_analysis=0.47 | dynamic_shaping=0.32",
+        "key_adherence=-0.34 | interval_quality=0.52 | melodic_contour=0.76 | cadence_detection=0.64 | tension_resolution=0.12 | rhythm_analysis=0.62 | dynamic_shaping=0.27"
+      ],
+      "judge_scores": [
+        2.6893558502197266,
+        2.589353084564209,
+        2.35359263420105,
+        2.640770673751831
+      ]
+    },
+    {
+      "step": 56,
+      "mean_judge": 2.6557986736297607,
+      "mean_physics": 4.423604965209961,
+      "mean_reward": 3.0981593132019043,
+      "loss": -4.610201835632324,
+      "elapsed_sec": 2.3,
+      "critiques": [
+        "key_adherence=-0.31 | interval_quality=0.55 | melodic_contour=0.67 | cadence_detection=0.33 | tension_resolution=0.63 | rhythm_analysis=0.52 | dynamic_shaping=0.36",
+        "key_adherence=-0.35 | interval_quality=0.69 | melodic_contour=0.66 | cadence_detection=0.39 | tension_resolution=0.40 | rhythm_analysis=0.62 | dynamic_shaping=0.34",
+        "key_adherence=-0.33 | interval_quality=0.58 | melodic_contour=0.63 | cadence_detection=0.38 | tension_resolution=0.76 | rhythm_analysis=0.54 | dynamic_shaping=0.29",
+        "key_adherence=-0.38 | interval_quality=0.57 | melodic_contour=0.64 | cadence_detection=0.38 | tension_resolution=0.23 | rhythm_analysis=0.59 | dynamic_shaping=0.38"
+      ],
+      "judge_scores": [
+        2.707176685333252,
+        2.832225799560547,
+        2.7890639305114746,
+        2.2947285175323486
+      ]
+    },
+    {
+      "step": 57,
+      "mean_judge": 2.454423666000366,
+      "mean_physics": 5.138826847076416,
+      "mean_reward": 2.968306303024292,
+      "loss": -0.5816807746887207,
+      "elapsed_sec": 2.3,
+      "critiques": [
+        "key_adherence=-0.26 | interval_quality=0.48 | melodic_contour=0.67 | cadence_detection=0.19 | tension_resolution=0.23 | rhythm_analysis=0.56 | dynamic_shaping=0.41",
+        "key_adherence=-0.29 | interval_quality=0.51 | melodic_contour=0.61 | cadence_detection=0.41 | tension_resolution=0.29 | rhythm_analysis=0.56 | dynamic_shaping=0.34",
+        "key_adherence=-0.41 | interval_quality=0.54 | melodic_contour=0.70 | cadence_detection=0.59 | tension_resolution=0.28 | rhythm_analysis=0.60 | dynamic_shaping=0.24",
+        "key_adherence=-0.37 | interval_quality=0.69 | melodic_contour=0.71 | cadence_detection=0.22 | tension_resolution=0.33 | rhythm_analysis=0.59 | dynamic_shaping=0.33"
+      ],
+      "judge_scores": [
+        2.313523769378662,
+        2.460355043411255,
+        2.4485809803009033,
+        2.5952351093292236
+      ]
+    },
+    {
+      "step": 58,
+      "mean_judge": 2.4327244758605957,
+      "mean_physics": 4.9091877937316895,
+      "mean_reward": 2.923643112182617,
+      "loss": -4.1818928718566895,
+      "elapsed_sec": 2.3,
+      "critiques": [
+        "key_adherence=-0.35 | interval_quality=0.46 | melodic_contour=0.58 | cadence_detection=0.58 | tension_resolution=0.18 | rhythm_analysis=0.66 | dynamic_shaping=0.44",
+        "key_adherence=-0.35 | interval_quality=0.61 | melodic_contour=0.66 | cadence_detection=0.37 | tension_resolution=0.25 | rhythm_analysis=0.57 | dynamic_shaping=0.36",
+        "key_adherence=-0.35 | interval_quality=0.59 | melodic_contour=0.59 | cadence_detection=0.48 | tension_resolution=0.68 | rhythm_analysis=0.60 | dynamic_shaping=0.37",
+        "key_adherence=-0.38 | interval_quality=0.50 | melodic_contour=0.58 | cadence_detection=0.23 | tension_resolution=0.52 | rhythm_analysis=0.51 | dynamic_shaping=0.36"
+      ],
+      "judge_scores": [
+        2.352189779281616,
+        2.4782159328460693,
+        2.821345806121826,
+        2.079146146774292
+      ]
+    },
+    {
+      "step": 59,
+      "mean_judge": 2.7431297302246094,
+      "mean_physics": 4.857431888580322,
+      "mean_reward": 3.228872776031494,
+      "loss": -3.8299593925476074,
+      "elapsed_sec": 2.4,
+      "critiques": [
+        "key_adherence=-0.30 | interval_quality=0.57 | melodic_contour=0.60 | cadence_detection=0.43 | tension_resolution=0.33 | rhythm_analysis=0.54 | dynamic_shaping=0.28",
+        "key_adherence=-0.37 | interval_quality=0.65 | melodic_contour=0.70 | cadence_detection=0.37 | tension_resolution=0.53 | rhythm_analysis=0.56 | dynamic_shaping=0.37",
+        "key_adherence=-0.28 | interval_quality=0.73 | melodic_contour=0.69 | cadence_detection=0.30 | tension_resolution=0.73 | rhythm_analysis=0.67 | dynamic_shaping=0.29",
+        "key_adherence=-0.37 | interval_quality=0.49 | melodic_contour=0.73 | cadence_detection=0.37 | tension_resolution=0.31 | rhythm_analysis=0.58 | dynamic_shaping=0.42"
+      ],
+      "judge_scores": [
+        2.497675657272339,
+        2.772510290145874,
+        3.32682204246521,
+        2.3755109310150146
+      ]
+    },
+    {
+      "step": 60,
+      "mean_judge": 2.409376382827759,
+      "mean_physics": 5.385578632354736,
+      "mean_reward": 2.947934150695801,
+      "loss": 3.121748447418213,
+      "elapsed_sec": 2.4,
+      "critiques": [
+        "key_adherence=-0.32 | interval_quality=0.53 | melodic_contour=0.70 | cadence_detection=0.34 | tension_resolution=0.15 | rhythm_analysis=0.50 | dynamic_shaping=0.37",
+        "key_adherence=-0.26 | interval_quality=0.49 | melodic_contour=0.64 | cadence_detection=0.46 | tension_resolution=0.41 | rhythm_analysis=0.50 | dynamic_shaping=0.22",
+        "key_adherence=-0.28 | interval_quality=0.55 | melodic_contour=0.72 | cadence_detection=0.23 | tension_resolution=0.69 | rhythm_analysis=0.52 | dynamic_shaping=0.37",
+        "key_adherence=-0.39 | interval_quality=0.39 | melodic_contour=0.64 | cadence_detection=0.46 | tension_resolution=0.23 | rhythm_analysis=0.56 | dynamic_shaping=0.33"
+      ],
+      "judge_scores": [
+        2.284485101699829,
+        2.5668656826019287,
+        2.8442142009735107,
+        1.9419399499893188
+      ]
+    },
+    {
+      "step": 61,
+      "mean_judge": 2.578582763671875,
+      "mean_physics": 4.808399200439453,
+      "mean_reward": 3.059422731399536,
+      "loss": 1.030461311340332,
+      "elapsed_sec": 2.5,
+      "critiques": [
+        "key_adherence=-0.37 | interval_quality=0.48 | melodic_contour=0.61 | cadence_detection=0.34 | tension_resolution=0.24 | rhythm_analysis=0.57 | dynamic_shaping=0.42",
+        "key_adherence=-0.29 | interval_quality=0.70 | melodic_contour=0.60 | cadence_detection=0.22 | tension_resolution=0.62 | rhythm_analysis=0.58 | dynamic_shaping=0.27",
+        "key_adherence=-0.38 | interval_quality=0.66 | melodic_contour=0.73 | cadence_detection=0.23 | tension_resolution=0.87 | rhythm_analysis=0.59 | dynamic_shaping=0.35",
+        "key_adherence=-0.32 | interval_quality=0.51 | melodic_contour=0.66 | cadence_detection=0.24 | tension_resolution=0.40 | rhythm_analysis=0.66 | dynamic_shaping=0.26"
+      ],
+      "judge_scores": [
+        2.0860555171966553,
+        2.851242780685425,
+        2.978661298751831,
+        2.398371458053589
+      ]
+    },
+    {
+      "step": 62,
+      "mean_judge": 2.5669994354248047,
+      "mean_physics": 4.96749210357666,
+      "mean_reward": 3.063748598098755,
+      "loss": -2.4180755615234375,
+      "elapsed_sec": 2.5,
+      "critiques": [
+        "key_adherence=-0.38 | interval_quality=0.45 | melodic_contour=0.62 | cadence_detection=0.53 | tension_resolution=0.76 | rhythm_analysis=0.68 | dynamic_shaping=0.39",
+        "key_adherence=-0.37 | interval_quality=0.45 | melodic_contour=0.73 | cadence_detection=0.32 | tension_resolution=0.34 | rhythm_analysis=0.60 | dynamic_shaping=0.28",
+        "key_adherence=-0.29 | interval_quality=0.50 | melodic_contour=0.77 | cadence_detection=0.41 | tension_resolution=0.27 | rhythm_analysis=0.44 | dynamic_shaping=0.41",
+        "key_adherence=-0.30 | interval_quality=0.50 | melodic_contour=0.76 | cadence_detection=0.47 | tension_resolution=0.48 | rhythm_analysis=0.58 | dynamic_shaping=0.35"
+      ],
+      "judge_scores": [
+        2.7071123123168945,
+        2.182374954223633,
+        2.540379285812378,
+        2.8381309509277344
+      ]
+    },
+    {
+      "step": 63,
+      "mean_judge": 2.666712522506714,
+      "mean_physics": 5.776553153991699,
+      "mean_reward": 3.244368076324463,
+      "loss": -3.1293416023254395,
+      "elapsed_sec": 2.5,
+      "critiques": [
+        "key_adherence=-0.34 | interval_quality=0.59 | melodic_contour=0.57 | cadence_detection=0.38 | tension_resolution=0.33 | rhythm_analysis=0.56 | dynamic_shaping=0.27",
+        "key_adherence=-0.39 | interval_quality=0.52 | melodic_contour=0.75 | cadence_detection=0.50 | tension_resolution=0.60 | rhythm_analysis=0.57 | dynamic_shaping=0.43",
+        "key_adherence=-0.27 | interval_quality=0.45 | melodic_contour=0.73 | cadence_detection=0.46 | tension_resolution=0.34 | rhythm_analysis=0.57 | dynamic_shaping=0.32",
+        "key_adherence=-0.35 | interval_quality=0.77 | melodic_contour=0.62 | cadence_detection=0.69 | tension_resolution=0.15 | rhythm_analysis=0.52 | dynamic_shaping=0.34"
+      ],
+      "judge_scores": [
+        2.351649761199951,
+        2.7429590225219727,
+        2.6380555629730225,
+        2.9341859817504883
+      ]
+    },
+    {
+      "step": 64,
+      "mean_judge": 2.672189474105835,
+      "mean_physics": 5.11013126373291,
+      "mean_reward": 3.1832027435302734,
+      "loss": -9.080838203430176,
+      "elapsed_sec": 2.6,
+      "critiques": [
+        "key_adherence=-0.24 | interval_quality=0.54 | melodic_contour=0.74 | cadence_detection=0.33 | tension_resolution=0.24 | rhythm_analysis=0.64 | dynamic_shaping=0.38",
+        "key_adherence=-0.26 | interval_quality=0.62 | melodic_contour=0.62 | cadence_detection=0.73 | tension_resolution=0.64 | rhythm_analysis=0.71 | dynamic_shaping=0.23",
+        "key_adherence=-0.37 | interval_quality=0.56 | melodic_contour=0.59 | cadence_detection=0.33 | tension_resolution=0.32 | rhythm_analysis=0.45 | dynamic_shaping=0.30",
+        "key_adherence=-0.39 | interval_quality=0.53 | melodic_contour=0.63 | cadence_detection=0.45 | tension_resolution=0.30 | rhythm_analysis=0.63 | dynamic_shaping=0.35"
+      ],
+      "judge_scores": [
+        2.8137359619140625,
+        3.4653027057647705,
+        2.075920343399048,
+        2.333799362182617
+      ]
+    },
+    {
+      "step": 65,
+      "mean_judge": 2.440828800201416,
+      "mean_physics": 4.533051490783691,
+      "mean_reward": 2.894134044647217,
+      "loss": 0.059906005859375,
+      "elapsed_sec": 2.6,
+      "critiques": [
+        "key_adherence=-0.34 | interval_quality=0.65 | melodic_contour=0.64 | cadence_detection=0.40 | tension_resolution=0.42 | rhythm_analysis=0.59 | dynamic_shaping=0.20",
+        "key_adherence=-0.39 | interval_quality=0.57 | melodic_contour=0.62 | cadence_detection=0.24 | tension_resolution=0.05 | rhythm_analysis=0.60 | dynamic_shaping=0.36",
+        "key_adherence=-0.40 | interval_quality=0.58 | melodic_contour=0.64 | cadence_detection=0.33 | tension_resolution=0.40 | rhythm_analysis=0.61 | dynamic_shaping=0.32",
+        "key_adherence=-0.32 | interval_quality=0.72 | melodic_contour=0.62 | cadence_detection=0.28 | tension_resolution=0.47 | rhythm_analysis=0.54 | dynamic_shaping=0.39"
+      ],
+      "judge_scores": [
+        2.680842638015747,
+        1.953356146812439,
+        2.341273546218872,
+        2.7878432273864746
+      ]
+    },
+    {
+      "step": 66,
+      "mean_judge": 2.4370205402374268,
+      "mean_physics": 4.601407051086426,
+      "mean_reward": 2.8971612453460693,
+      "loss": -6.790308952331543,
+      "elapsed_sec": 2.7,
+      "critiques": [
+        "key_adherence=-0.35 | interval_quality=0.51 | melodic_contour=0.72 | cadence_detection=0.26 | tension_resolution=0.48 | rhythm_analysis=0.61 | dynamic_shaping=0.29",
+        "key_adherence=-0.38 | interval_quality=0.53 | melodic_contour=0.55 | cadence_detection=0.19 | tension_resolution=0.50 | rhythm_analysis=0.55 | dynamic_shaping=0.26",
+        "key_adherence=-0.24 | interval_quality=0.53 | melodic_contour=0.57 | cadence_detection=0.48 | tension_resolution=0.21 | rhythm_analysis=0.66 | dynamic_shaping=0.32",
+        "key_adherence=-0.37 | interval_quality=0.61 | melodic_contour=0.67 | cadence_detection=0.33 | tension_resolution=0.63 | rhythm_analysis=0.52 | dynamic_shaping=0.36"
+      ],
+      "judge_scores": [
+        2.42688250541687,
+        2.0184438228607178,
+        2.670088052749634,
+        2.6326677799224854
+      ]
+    },
+    {
+      "step": 67,
+      "mean_judge": 2.3839921951293945,
+      "mean_physics": 5.088881492614746,
+      "mean_reward": 2.892880439758301,
+      "loss": 4.9073686599731445,
+      "elapsed_sec": 2.7,
+      "critiques": [
+        "key_adherence=-0.30 | interval_quality=0.48 | melodic_contour=0.71 | cadence_detection=0.21 | tension_resolution=0.52 | rhythm_analysis=0.51 | dynamic_shaping=0.31",
+        "key_adherence=-0.28 | interval_quality=0.47 | melodic_contour=0.64 | cadence_detection=0.37 | tension_resolution=0.17 | rhythm_analysis=0.54 | dynamic_shaping=0.37",
+        "key_adherence=-0.31 | interval_quality=0.57 | melodic_contour=0.56 | cadence_detection=0.72 | tension_resolution=0.47 | rhythm_analysis=0.50 | dynamic_shaping=0.35",
+        "key_adherence=-0.31 | interval_quality=0.39 | melodic_contour=0.62 | cadence_detection=0.33 | tension_resolution=0.20 | rhythm_analysis=0.53 | dynamic_shaping=0.41"
+      ],
+      "judge_scores": [
+        2.421842575073242,
+        2.282416582107544,
+        2.8278191089630127,
+        2.0038907527923584
+      ]
+    },
+    {
+      "step": 68,
+      "mean_judge": 2.532864809036255,
+      "mean_physics": 5.440424919128418,
+      "mean_reward": 3.076907157897949,
+      "loss": -1.1430916786193848,
+      "elapsed_sec": 2.7,
+      "critiques": [
+        "key_adherence=-0.31 | interval_quality=0.53 | melodic_contour=0.83 | cadence_detection=0.47 | tension_resolution=0.48 | rhythm_analysis=0.64 | dynamic_shaping=0.28",
+        "key_adherence=-0.35 | interval_quality=0.55 | melodic_contour=0.63 | cadence_detection=0.24 | tension_resolution=0.14 | rhythm_analysis=0.55 | dynamic_shaping=0.44",
+        "key_adherence=-0.33 | interval_quality=0.50 | melodic_contour=0.64 | cadence_detection=0.39 | tension_resolution=0.29 | rhythm_analysis=0.69 | dynamic_shaping=0.30",
+        "key_adherence=-0.33 | interval_quality=0.53 | melodic_contour=0.72 | cadence_detection=0.46 | tension_resolution=0.34 | rhythm_analysis=0.48 | dynamic_shaping=0.35"
+      ],
+      "judge_scores": [
+        3.0108888149261475,
+        2.1281871795654297,
+        2.4387147426605225,
+        2.553668260574341
+      ]
+    },
+    {
+      "step": 69,
+      "mean_judge": 2.4094698429107666,
+      "mean_physics": 4.584725856781006,
+      "mean_reward": 2.8679425716400146,
+      "loss": -0.3631438910961151,
+      "elapsed_sec": 2.8,
+      "critiques": [
+        "key_adherence=-0.38 | interval_quality=0.51 | melodic_contour=0.70 | cadence_detection=0.22 | tension_resolution=0.51 | rhythm_analysis=0.55 | dynamic_shaping=0.33",
+        "key_adherence=-0.34 | interval_quality=0.57 | melodic_contour=0.75 | cadence_detection=0.39 | tension_resolution=0.36 | rhythm_analysis=0.50 | dynamic_shaping=0.27",
+        "key_adherence=-0.40 | interval_quality=0.57 | melodic_contour=0.55 | cadence_detection=0.34 | tension_resolution=0.94 | rhythm_analysis=0.61 | dynamic_shaping=0.30",
+        "key_adherence=-0.38 | interval_quality=0.55 | melodic_contour=0.62 | cadence_detection=0.32 | tension_resolution=0.31 | rhythm_analysis=0.50 | dynamic_shaping=0.44"
+      ],
+      "judge_scores": [
+        2.2979893684387207,
+        2.5513205528259277,
+        2.631924867630005,
+        2.156644821166992
+      ]
+    },
+    {
+      "step": 70,
+      "mean_judge": 2.282257080078125,
+      "mean_physics": 4.748245716094971,
+      "mean_reward": 2.7570815086364746,
+      "loss": 5.274841785430908,
+      "elapsed_sec": 2.8,
+      "critiques": [
+        "key_adherence=-0.31 | interval_quality=0.61 | melodic_contour=0.60 | cadence_detection=0.32 | tension_resolution=0.26 | rhythm_analysis=0.59 | dynamic_shaping=0.40",
+        "key_adherence=-0.30 | interval_quality=0.38 | melodic_contour=0.65 | cadence_detection=0.30 | tension_resolution=0.31 | rhythm_analysis=0.51 | dynamic_shaping=0.27",
+        "key_adherence=-0.38 | interval_quality=0.41 | melodic_contour=0.60 | cadence_detection=0.52 | tension_resolution=0.51 | rhythm_analysis=0.60 | dynamic_shaping=0.38",
+        "key_adherence=-0.38 | interval_quality=0.62 | melodic_contour=0.55 | cadence_detection=0.22 | tension_resolution=0.50 | rhythm_analysis=0.58 | dynamic_shaping=0.28"
+      ],
+      "judge_scores": [
+        2.5039405822753906,
+        2.051487922668457,
+        2.2987983226776123,
+        2.2748007774353027
+      ]
+    },
+    {
+      "step": 71,
+      "mean_judge": 2.4474098682403564,
+      "mean_physics": 4.835099220275879,
+      "mean_reward": 2.930919885635376,
+      "loss": -1.0587137937545776,
+      "elapsed_sec": 2.9,
+      "critiques": [
+        "key_adherence=-0.31 | interval_quality=0.45 | melodic_contour=0.58 | cadence_detection=0.35 | tension_resolution=0.60 | rhythm_analysis=0.59 | dynamic_shaping=0.37",
+        "key_adherence=-0.35 | interval_quality=0.64 | melodic_contour=0.59 | cadence_detection=0.38 | tension_resolution=0.21 | rhythm_analysis=0.59 | dynamic_shaping=0.24",
+        "key_adherence=-0.30 | interval_quality=0.53 | melodic_contour=0.74 | cadence_detection=0.42 | tension_resolution=0.34 | rhythm_analysis=0.58 | dynamic_shaping=0.39",
+        "key_adherence=-0.36 | interval_quality=0.47 | melodic_contour=0.75 | cadence_detection=0.48 | tension_resolution=0.12 | rhythm_analysis=0.45 | dynamic_shaping=0.38"
+      ],
+      "judge_scores": [
+        2.4630203247070312,
+        2.3868343830108643,
+        2.7482471466064453,
+        2.191538095474243
+      ]
+    },
+    {
+      "step": 72,
+      "mean_judge": 2.2918946743011475,
+      "mean_physics": 4.631433010101318,
+      "mean_reward": 2.755038022994995,
+      "loss": 4.307435512542725,
+      "elapsed_sec": 2.9,
+      "critiques": [
+        "key_adherence=-0.37 | interval_quality=0.48 | melodic_contour=0.57 | cadence_detection=0.29 | tension_resolution=0.31 | rhythm_analysis=0.47 | dynamic_shaping=0.38",
+        "key_adherence=-0.33 | interval_quality=0.55 | melodic_contour=0.59 | cadence_detection=0.42 | tension_resolution=0.57 | rhythm_analysis=0.48 | dynamic_shaping=0.27",
+        "key_adherence=-0.41 | interval_quality=0.45 | melodic_contour=0.81 | cadence_detection=0.42 | tension_resolution=0.33 | rhythm_analysis=0.48 | dynamic_shaping=0.41",
+        "key_adherence=-0.37 | interval_quality=0.54 | melodic_contour=0.80 | cadence_detection=0.44 | tension_resolution=0.25 | rhythm_analysis=0.54 | dynamic_shaping=0.30"
+      ],
+      "judge_scores": [
+        1.8996660709381104,
+        2.512346029281616,
+        2.256927013397217,
+        2.4986395835876465
+      ]
+    },
+    {
+      "step": 73,
+      "mean_judge": 2.2308969497680664,
+      "mean_physics": 4.77961540222168,
+      "mean_reward": 2.7088584899902344,
+      "loss": 8.155189514160156,
+      "elapsed_sec": 2.9,
+      "critiques": [
+        "key_adherence=-0.42 | interval_quality=0.59 | melodic_contour=0.56 | cadence_detection=0.33 | tension_resolution=0.35 | rhythm_analysis=0.54 | dynamic_shaping=0.38",
+        "key_adherence=-0.34 | interval_quality=0.51 | melodic_contour=0.56 | cadence_detection=0.38 | tension_resolution=0.59 | rhythm_analysis=0.64 | dynamic_shaping=0.37",
+        "key_adherence=-0.26 | interval_quality=0.41 | melodic_contour=0.69 | cadence_detection=0.35 | tension_resolution=0.17 | rhythm_analysis=0.54 | dynamic_shaping=0.21",
+        "key_adherence=-0.39 | interval_quality=0.49 | melodic_contour=0.76 | cadence_detection=0.15 | tension_resolution=0.39 | rhythm_analysis=0.56 | dynamic_shaping=0.34"
+      ],
+      "judge_scores": [
+        2.083481550216675,
+        2.52327823638916,
+        2.1797664165496826,
+        2.137061595916748
+      ]
+    },
+    {
+      "step": 74,
+      "mean_judge": 2.5006256103515625,
+      "mean_physics": 4.080291271209717,
+      "mean_reward": 2.9086546897888184,
+      "loss": 4.839970588684082,
+      "elapsed_sec": 3.0,
+      "critiques": [
+        "key_adherence=-0.35 | interval_quality=0.55 | melodic_contour=0.56 | cadence_detection=0.33 | tension_resolution=0.71 | rhythm_analysis=0.70 | dynamic_shaping=0.38",
+        "key_adherence=-0.36 | interval_quality=0.42 | melodic_contour=0.64 | cadence_detection=0.27 | tension_resolution=0.46 | rhythm_analysis=0.56 | dynamic_shaping=0.40",
+        "key_adherence=-0.29 | interval_quality=0.73 | melodic_contour=0.73 | cadence_detection=0.38 | tension_resolution=0.42 | rhythm_analysis=0.51 | dynamic_shaping=0.26",
+        "key_adherence=-0.40 | interval_quality=0.49 | melodic_contour=0.68 | cadence_detection=0.49 | tension_resolution=0.20 | rhythm_analysis=0.53 | dynamic_shaping=0.33"
+      ],
+      "judge_scores": [
+        2.668088912963867,
+        2.129317045211792,
+        3.0422565937042236,
+        2.162839651107788
+      ]
+    },
+    {
+      "step": 75,
+      "mean_judge": 2.4123167991638184,
+      "mean_physics": 5.064324378967285,
+      "mean_reward": 2.9187493324279785,
+      "loss": 0.3535252809524536,
+      "elapsed_sec": 3.0,
+      "critiques": [
+        "key_adherence=-0.40 | interval_quality=0.59 | melodic_contour=0.67 | cadence_detection=0.30 | tension_resolution=0.31 | rhythm_analysis=0.61 | dynamic_shaping=0.27",
+        "key_adherence=-0.33 | interval_quality=0.57 | melodic_contour=0.67 | cadence_detection=0.38 | tension_resolution=0.38 | rhythm_analysis=0.64 | dynamic_shaping=0.18",
+        "key_adherence=-0.40 | interval_quality=0.53 | melodic_contour=0.70 | cadence_detection=0.49 | tension_resolution=0.30 | rhythm_analysis=0.56 | dynamic_shaping=0.34",
+        "key_adherence=-0.38 | interval_quality=0.57 | melodic_contour=0.58 | cadence_detection=0.48 | tension_resolution=0.45 | rhythm_analysis=0.60 | dynamic_shaping=0.30"
+      ],
+      "judge_scores": [
+        2.2502260208129883,
+        2.5646960735321045,
+        2.3744683265686035,
+        2.459876775741577
+      ]
+    },
+    {
+      "step": 76,
+      "mean_judge": 2.2266855239868164,
+      "mean_physics": 4.583272457122803,
+      "mean_reward": 2.6850125789642334,
+      "loss": 8.363005638122559,
+      "elapsed_sec": 3.1,
+      "critiques": [
+        "key_adherence=-0.39 | interval_quality=0.51 | melodic_contour=0.61 | cadence_detection=0.23 | tension_resolution=0.80 | rhythm_analysis=0.57 | dynamic_shaping=0.35",
+        "key_adherence=-0.38 | interval_quality=0.58 | melodic_contour=0.51 | cadence_detection=0.20 | tension_resolution=0.00 | rhythm_analysis=0.65 | dynamic_shaping=0.31",
+        "key_adherence=-0.39 | interval_quality=0.43 | melodic_contour=0.70 | cadence_detection=0.46 | tension_resolution=0.53 | rhythm_analysis=0.59 | dynamic_shaping=0.25",
+        "key_adherence=-0.35 | interval_quality=0.56 | melodic_contour=0.64 | cadence_detection=0.24 | tension_resolution=0.67 | rhythm_analysis=0.51 | dynamic_shaping=0.23"
+      ],
+      "judge_scores": [
+        2.3885762691497803,
+        1.7844539880752563,
+        2.3293516635894775,
+        2.4043593406677246
+      ]
+    },
+    {
+      "step": 77,
+      "mean_judge": 2.559838056564331,
+      "mean_physics": 4.8677849769592285,
+      "mean_reward": 3.046616554260254,
+      "loss": -6.760859489440918,
+      "elapsed_sec": 3.1,
+      "critiques": [
+        "key_adherence=-0.36 | interval_quality=0.45 | melodic_contour=0.72 | cadence_detection=0.45 | tension_resolution=0.88 | rhythm_analysis=0.56 | dynamic_shaping=0.30",
+        "key_adherence=-0.38 | interval_quality=0.51 | melodic_contour=0.61 | cadence_detection=0.45 | tension_resolution=0.14 | rhythm_analysis=0.61 | dynamic_shaping=0.40",
+        "key_adherence=-0.28 | interval_quality=0.49 | melodic_contour=0.62 | cadence_detection=0.66 | tension_resolution=0.65 | rhythm_analysis=0.55 | dynamic_shaping=0.42",
+        "key_adherence=-0.36 | interval_quality=0.63 | melodic_contour=0.62 | cadence_detection=0.38 | tension_resolution=0.19 | rhythm_analysis=0.50 | dynamic_shaping=0.33"
+      ],
+      "judge_scores": [
+        2.7621326446533203,
+        2.1742160320281982,
+        2.9919745922088623,
+        2.311028242111206
+      ]
+    },
+    {
+      "step": 78,
+      "mean_judge": 2.3948886394500732,
+      "mean_physics": 5.000802993774414,
+      "mean_reward": 2.8949689865112305,
+      "loss": -0.3892078399658203,
+      "elapsed_sec": 3.1,
+      "critiques": [
+        "key_adherence=-0.27 | interval_quality=0.53 | melodic_contour=0.56 | cadence_detection=0.20 | tension_resolution=0.80 | rhythm_analysis=0.52 | dynamic_shaping=0.35",
+        "key_adherence=-0.35 | interval_quality=0.57 | melodic_contour=0.63 | cadence_detection=0.35 | tension_resolution=0.34 | rhythm_analysis=0.52 | dynamic_shaping=0.34",
+        "key_adherence=-0.35 | interval_quality=0.63 | melodic_contour=0.54 | cadence_detection=0.28 | tension_resolution=0.37 | rhythm_analysis=0.52 | dynamic_shaping=0.37",
+        "key_adherence=-0.30 | interval_quality=0.41 | melodic_contour=0.72 | cadence_detection=0.42 | tension_resolution=0.30 | rhythm_analysis=0.55 | dynamic_shaping=0.23"
+      ],
+      "judge_scores": [
+        2.6284351348876953,
+        2.3229172229766846,
+        2.2920167446136475,
+        2.3361852169036865
+      ]
+    },
+    {
+      "step": 79,
+      "mean_judge": 2.68992280960083,
+      "mean_physics": 5.427335262298584,
+      "mean_reward": 3.232656478881836,
+      "loss": -5.358692646026611,
+      "elapsed_sec": 3.2,
+      "critiques": [
+        "key_adherence=-0.33 | interval_quality=0.55 | melodic_contour=0.69 | cadence_detection=0.30 | tension_resolution=0.18 | rhythm_analysis=0.66 | dynamic_shaping=0.25",
+        "key_adherence=-0.31 | interval_quality=0.49 | melodic_contour=0.63 | cadence_detection=0.52 | tension_resolution=0.82 | rhythm_analysis=0.50 | dynamic_shaping=0.29",
+        "key_adherence=-0.18 | interval_quality=0.66 | melodic_contour=0.71 | cadence_detection=0.31 | tension_resolution=0.34 | rhythm_analysis=0.52 | dynamic_shaping=0.35",
+        "key_adherence=-0.30 | interval_quality=0.62 | melodic_contour=0.68 | cadence_detection=0.30 | tension_resolution=0.20 | rhythm_analysis=0.49 | dynamic_shaping=0.29"
+      ],
+      "judge_scores": [
+        2.3656935691833496,
+        2.8156235218048096,
+        3.1281239986419678,
+        2.4502501487731934
+      ]
+    },
+    {
+      "step": 80,
+      "mean_judge": 2.619504690170288,
+      "mean_physics": 5.176239013671875,
+      "mean_reward": 3.1371285915374756,
+      "loss": -4.7388434410095215,
+      "elapsed_sec": 3.2,
+      "critiques": [
+        "key_adherence=-0.33 | interval_quality=0.50 | melodic_contour=0.68 | cadence_detection=0.50 | tension_resolution=0.22 | rhythm_analysis=0.69 | dynamic_shaping=0.35",
+        "key_adherence=-0.29 | interval_quality=0.65 | melodic_contour=0.61 | cadence_detection=0.57 | tension_resolution=0.69 | rhythm_analysis=0.45 | dynamic_shaping=0.32",
+        "key_adherence=-0.34 | interval_quality=0.63 | melodic_contour=0.68 | cadence_detection=0.26 | tension_resolution=0.24 | rhythm_analysis=0.45 | dynamic_shaping=0.31",
+        "key_adherence=-0.36 | interval_quality=0.49 | melodic_contour=0.64 | cadence_detection=0.48 | tension_resolution=0.48 | rhythm_analysis=0.58 | dynamic_shaping=0.43"
+      ],
+      "judge_scores": [
+        2.573596239089966,
+        3.0645947456359863,
+        2.300112724304199,
+        2.539715051651001
+      ]
+    },
+    {
+      "step": 81,
+      "mean_judge": 2.501481771469116,
+      "mean_physics": 4.757137775421143,
+      "mean_reward": 2.9771957397460938,
+      "loss": 2.943840980529785,
+      "elapsed_sec": 3.3,
+      "critiques": [
+        "key_adherence=-0.28 | interval_quality=0.58 | melodic_contour=0.60 | cadence_detection=0.17 | tension_resolution=0.14 | rhythm_analysis=0.59 | dynamic_shaping=0.44",
+        "key_adherence=-0.31 | interval_quality=0.45 | melodic_contour=0.66 | cadence_detection=0.40 | tension_resolution=0.28 | rhythm_analysis=0.53 | dynamic_shaping=0.35",
+        "key_adherence=-0.37 | interval_quality=0.59 | melodic_contour=0.73 | cadence_detection=0.60 | tension_resolution=0.60 | rhythm_analysis=0.60 | dynamic_shaping=0.29",
+        "key_adherence=-0.25 | interval_quality=0.47 | melodic_contour=0.61 | cadence_detection=0.32 | tension_resolution=0.32 | rhythm_analysis=0.58 | dynamic_shaping=0.40"
+      ],
+      "judge_scores": [
+        2.292222738265991,
+        2.2954282760620117,
+        2.9745543003082275,
+        2.4437217712402344
+      ]
+    },
+    {
+      "step": 82,
+      "mean_judge": 2.4836080074310303,
+      "mean_physics": 5.012503147125244,
+      "mean_reward": 2.984858512878418,
+      "loss": 0.7553406357765198,
+      "elapsed_sec": 3.3,
+      "critiques": [
+        "key_adherence=-0.33 | interval_quality=0.60 | melodic_contour=0.82 | cadence_detection=0.30 | tension_resolution=0.51 | rhythm_analysis=0.55 | dynamic_shaping=0.38",
+        "key_adherence=-0.39 | interval_quality=0.59 | melodic_contour=0.75 | cadence_detection=0.36 | tension_resolution=0.06 | rhythm_analysis=0.55 | dynamic_shaping=0.37",
+        "key_adherence=-0.38 | interval_quality=0.39 | melodic_contour=0.72 | cadence_detection=0.23 | tension_resolution=0.39 | rhythm_analysis=0.59 | dynamic_shaping=0.34",
+        "key_adherence=-0.36 | interval_quality=0.48 | melodic_contour=0.77 | cadence_detection=0.34 | tension_resolution=0.77 | rhythm_analysis=0.62 | dynamic_shaping=0.26"
+      ],
+      "judge_scores": [
+        2.8825457096099854,
+        2.294408082962036,
+        2.019848108291626,
+        2.7376301288604736
+      ]
+    },
+    {
+      "step": 83,
+      "mean_judge": 2.436631679534912,
+      "mean_physics": 4.732234477996826,
+      "mean_reward": 2.909855365753174,
+      "loss": 1.5016088485717773,
+      "elapsed_sec": 3.3,
+      "critiques": [
+        "key_adherence=-0.32 | interval_quality=0.57 | melodic_contour=0.73 | cadence_detection=0.48 | tension_resolution=0.15 | rhythm_analysis=0.75 | dynamic_shaping=0.30",
+        "key_adherence=-0.37 | interval_quality=0.53 | melodic_contour=0.67 | cadence_detection=0.33 | tension_resolution=0.30 | rhythm_analysis=0.61 | dynamic_shaping=0.36",
+        "key_adherence=-0.35 | interval_quality=0.47 | melodic_contour=0.58 | cadence_detection=0.32 | tension_resolution=0.55 | rhythm_analysis=0.62 | dynamic_shaping=0.39",
+        "key_adherence=-0.29 | interval_quality=0.64 | melodic_contour=0.56 | cadence_detection=0.32 | tension_resolution=0.01 | rhythm_analysis=0.57 | dynamic_shaping=0.37"
+      ],
+      "judge_scores": [
+        2.7632150650024414,
+        2.3145227432250977,
+        2.3385915756225586,
+        2.33019757270813
+      ]
+    },
+    {
+      "step": 84,
+      "mean_judge": 2.4768166542053223,
+      "mean_physics": 4.544003486633301,
+      "mean_reward": 2.9312171936035156,
+      "loss": 10.732401847839355,
+      "elapsed_sec": 3.4,
+      "critiques": [
+        "key_adherence=-0.39 | interval_quality=0.55 | melodic_contour=0.71 | cadence_detection=0.39 | tension_resolution=0.15 | rhythm_analysis=0.51 | dynamic_shaping=0.35",
+        "key_adherence=-0.32 | interval_quality=0.45 | melodic_contour=0.65 | cadence_detection=0.30 | tension_resolution=0.27 | rhythm_analysis=0.50 | dynamic_shaping=0.40",
+        "key_adherence=-0.19 | interval_quality=0.65 | melodic_contour=0.77 | cadence_detection=0.19 | tension_resolution=0.79 | rhythm_analysis=0.58 | dynamic_shaping=0.28",
+        "key_adherence=-0.33 | interval_quality=0.41 | melodic_contour=0.55 | cadence_detection=0.59 | tension_resolution=0.19 | rhythm_analysis=0.59 | dynamic_shaping=0.32"
+      ],
+      "judge_scores": [
+        2.1934316158294678,
+        2.121131420135498,
+        3.43113112449646,
+        2.1615724563598633
+      ]
+    },
+    {
+      "step": 85,
+      "mean_judge": 2.6116538047790527,
+      "mean_physics": 5.1528730392456055,
+      "mean_reward": 3.126941204071045,
+      "loss": -4.22560977935791,
+      "elapsed_sec": 3.4,
+      "critiques": [
+        "key_adherence=-0.39 | interval_quality=0.57 | melodic_contour=0.59 | cadence_detection=0.66 | tension_resolution=0.44 | rhythm_analysis=0.52 | dynamic_shaping=0.34",
+        "key_adherence=-0.39 | interval_quality=0.37 | melodic_contour=0.73 | cadence_detection=0.47 | tension_resolution=0.46 | rhythm_analysis=0.67 | dynamic_shaping=0.34",
+        "key_adherence=-0.32 | interval_quality=0.57 | melodic_contour=0.73 | cadence_detection=0.39 | tension_resolution=0.28 | rhythm_analysis=0.66 | dynamic_shaping=0.33",
+        "key_adherence=-0.32 | interval_quality=0.73 | melodic_contour=0.76 | cadence_detection=0.36 | tension_resolution=0.21 | rhythm_analysis=0.51 | dynamic_shaping=0.31"
+      ],
+      "judge_scores": [
+        2.5600311756134033,
+        2.331676483154297,
+        2.720414161682129,
+        2.834493398666382
+      ]
+    },
+    {
+      "step": 86,
+      "mean_judge": 2.2348880767822266,
+      "mean_physics": 4.687251567840576,
+      "mean_reward": 2.70361328125,
+      "loss": 4.558361530303955,
+      "elapsed_sec": 3.5,
+      "critiques": [
+        "key_adherence=-0.42 | interval_quality=0.65 | melodic_contour=0.69 | cadence_detection=0.24 | tension_resolution=0.30 | rhythm_analysis=0.59 | dynamic_shaping=0.33",
+        "key_adherence=-0.36 | interval_quality=0.51 | melodic_contour=0.62 | cadence_detection=0.49 | tension_resolution=0.15 | rhythm_analysis=0.58 | dynamic_shaping=0.26",
+        "key_adherence=-0.33 | interval_quality=0.45 | melodic_contour=0.59 | cadence_detection=0.51 | tension_resolution=0.17 | rhythm_analysis=0.65 | dynamic_shaping=0.25",
+        "key_adherence=-0.33 | interval_quality=0.61 | melodic_contour=0.64 | cadence_detection=0.22 | tension_resolution=0.02 | rhythm_analysis=0.66 | dynamic_shaping=0.35"
+      ],
+      "judge_scores": [
+        2.2897419929504395,
+        2.168303966522217,
+        2.209474802017212,
+        2.272031545639038
+      ]
+    },
+    {
+      "step": 87,
+      "mean_judge": 2.7187790870666504,
+      "mean_physics": 4.620094299316406,
+      "mean_reward": 3.180788516998291,
+      "loss": 1.5952320098876953,
+      "elapsed_sec": 3.5,
+      "critiques": [
+        "key_adherence=-0.31 | interval_quality=0.58 | melodic_contour=0.75 | cadence_detection=0.23 | tension_resolution=0.57 | rhythm_analysis=0.62 | dynamic_shaping=0.37",
+        "key_adherence=-0.27 | interval_quality=0.43 | melodic_contour=0.71 | cadence_detection=0.47 | tension_resolution=0.82 | rhythm_analysis=0.56 | dynamic_shaping=0.37",
+        "key_adherence=-0.41 | interval_quality=0.48 | melodic_contour=0.56 | cadence_detection=0.29 | tension_resolution=0.61 | rhythm_analysis=0.65 | dynamic_shaping=0.39",
+        "key_adherence=-0.35 | interval_quality=0.55 | melodic_contour=0.68 | cadence_detection=0.45 | tension_resolution=0.72 | rhythm_analysis=0.56 | dynamic_shaping=0.36"
+      ],
+      "judge_scores": [
+        2.853996515274048,
+        2.983232259750366,
+        2.1955833435058594,
+        2.842303991317749
+      ]
+    },
+    {
+      "step": 88,
+      "mean_judge": 2.473167896270752,
+      "mean_physics": 4.891149044036865,
+      "mean_reward": 2.962282657623291,
+      "loss": -1.2411351203918457,
+      "elapsed_sec": 3.5,
+      "critiques": [
+        "key_adherence=-0.39 | interval_quality=0.39 | melodic_contour=0.80 | cadence_detection=0.22 | tension_resolution=0.11 | rhythm_analysis=0.58 | dynamic_shaping=0.29",
+        "key_adherence=-0.36 | interval_quality=0.55 | melodic_contour=0.59 | cadence_detection=0.63 | tension_resolution=0.58 | rhythm_analysis=0.50 | dynamic_shaping=0.31",
+        "key_adherence=-0.28 | interval_quality=0.59 | melodic_contour=0.76 | cadence_detection=0.71 | tension_resolution=0.24 | rhythm_analysis=0.64 | dynamic_shaping=0.36",
+        "key_adherence=-0.41 | interval_quality=0.53 | melodic_contour=0.67 | cadence_detection=0.42 | tension_resolution=0.29 | rhythm_analysis=0.52 | dynamic_shaping=0.36"
+      ],
+      "judge_scores": [
+        1.8380746841430664,
+        2.653700828552246,
+        3.1989691257476807,
+        2.2019267082214355
+      ]
+    },
+    {
+      "step": 89,
+      "mean_judge": 2.661494255065918,
+      "mean_physics": 5.320464134216309,
+      "mean_reward": 3.193540573120117,
+      "loss": -1.8526172637939453,
+      "elapsed_sec": 3.6,
+      "critiques": [
+        "key_adherence=-0.30 | interval_quality=0.49 | melodic_contour=0.74 | cadence_detection=0.07 | tension_resolution=1.00 | rhythm_analysis=0.49 | dynamic_shaping=0.30",
+        "key_adherence=-0.31 | interval_quality=0.54 | melodic_contour=0.70 | cadence_detection=0.34 | tension_resolution=0.21 | rhythm_analysis=0.55 | dynamic_shaping=0.28",
+        "key_adherence=-0.30 | interval_quality=0.56 | melodic_contour=0.74 | cadence_detection=0.36 | tension_resolution=0.50 | rhythm_analysis=0.57 | dynamic_shaping=0.27",
+        "key_adherence=-0.31 | interval_quality=0.57 | melodic_contour=0.56 | cadence_detection=0.37 | tension_resolution=0.69 | rhythm_analysis=0.61 | dynamic_shaping=0.35"
+      ],
+      "judge_scores": [
+        2.7060561180114746,
+        2.3885252475738525,
+        2.7961032390594482,
+        2.7552924156188965
+      ]
+    },
+    {
+      "step": 90,
+      "mean_judge": 2.424781560897827,
+      "mean_physics": 4.530050277709961,
+      "mean_reward": 2.877786636352539,
+      "loss": 3.8688735961914062,
+      "elapsed_sec": 3.6,
+      "critiques": [
+        "key_adherence=-0.35 | interval_quality=0.59 | melodic_contour=0.62 | cadence_detection=0.33 | tension_resolution=0.37 | rhythm_analysis=0.52 | dynamic_shaping=0.32",
+        "key_adherence=-0.37 | interval_quality=0.41 | melodic_contour=0.66 | cadence_detection=0.33 | tension_resolution=0.47 | rhythm_analysis=0.68 | dynamic_shaping=0.33",
+        "key_adherence=-0.30 | interval_quality=0.48 | melodic_contour=0.73 | cadence_detection=0.46 | tension_resolution=0.20 | rhythm_analysis=0.66 | dynamic_shaping=0.27",
+        "key_adherence=-0.33 | interval_quality=0.57 | melodic_contour=0.64 | cadence_detection=0.30 | tension_resolution=0.41 | rhythm_analysis=0.65 | dynamic_shaping=0.32"
+      ],
+      "judge_scores": [
+        2.3453316688537598,
+        2.257615804672241,
+        2.55293345451355,
+        2.543245553970337
+      ]
+    },
+    {
+      "step": 91,
+      "mean_judge": 2.6122071743011475,
+      "mean_physics": 4.7101850509643555,
+      "mean_reward": 3.083225727081299,
+      "loss": -1.5837202072143555,
+      "elapsed_sec": 3.7,
+      "critiques": [
+        "key_adherence=-0.31 | interval_quality=0.61 | melodic_contour=0.54 | cadence_detection=0.31 | tension_resolution=0.10 | rhythm_analysis=0.61 | dynamic_shaping=0.28",
+        "key_adherence=-0.40 | interval_quality=0.61 | melodic_contour=0.63 | cadence_detection=0.31 | tension_resolution=0.84 | rhythm_analysis=0.57 | dynamic_shaping=0.31",
+        "key_adherence=-0.35 | interval_quality=0.70 | melodic_contour=0.64 | cadence_detection=0.25 | tension_resolution=0.20 | rhythm_analysis=0.55 | dynamic_shaping=0.22",
+        "key_adherence=-0.32 | interval_quality=0.58 | melodic_contour=0.69 | cadence_detection=0.69 | tension_resolution=0.44 | rhythm_analysis=0.69 | dynamic_shaping=0.38"
+      ],
+      "judge_scores": [
+        2.2239179611206055,
+        2.6979236602783203,
+        2.3750998973846436,
+        3.1518871784210205
+      ]
+    },
+    {
+      "step": 92,
+      "mean_judge": 2.4021804332733154,
+      "mean_physics": 5.111131191253662,
+      "mean_reward": 2.9132938385009766,
+      "loss": 1.9251022338867188,
+      "elapsed_sec": 3.7,
+      "critiques": [
+        "key_adherence=-0.33 | interval_quality=0.57 | melodic_contour=0.85 | cadence_detection=0.06 | tension_resolution=0.42 | rhythm_analysis=0.51 | dynamic_shaping=0.42",
+        "key_adherence=-0.37 | interval_quality=0.43 | melodic_contour=0.75 | cadence_detection=0.40 | tension_resolution=0.34 | rhythm_analysis=0.64 | dynamic_shaping=0.35",
+        "key_adherence=-0.35 | interval_quality=0.53 | melodic_contour=0.71 | cadence_detection=0.26 | tension_resolution=0.19 | rhythm_analysis=0.62 | dynamic_shaping=0.31",
+        "key_adherence=-0.32 | interval_quality=0.57 | melodic_contour=0.73 | cadence_detection=0.24 | tension_resolution=0.17 | rhythm_analysis=0.58 | dynamic_shaping=0.37"
+      ],
+      "judge_scores": [
+        2.5429470539093018,
+        2.3618850708007812,
+        2.2653095722198486,
+        2.438580274581909
+      ]
+    },
+    {
+      "step": 93,
+      "mean_judge": 2.63301682472229,
+      "mean_physics": 4.147921562194824,
+      "mean_reward": 3.04780912399292,
+      "loss": -8.176759719848633,
+      "elapsed_sec": 3.7,
+      "critiques": [
+        "key_adherence=-0.29 | interval_quality=0.67 | melodic_contour=0.56 | cadence_detection=0.31 | tension_resolution=0.68 | rhythm_analysis=0.56 | dynamic_shaping=0.30",
+        "key_adherence=-0.33 | interval_quality=0.61 | melodic_contour=0.64 | cadence_detection=0.34 | tension_resolution=0.26 | rhythm_analysis=0.56 | dynamic_shaping=0.27",
+        "key_adherence=-0.28 | interval_quality=0.63 | melodic_contour=0.67 | cadence_detection=0.37 | tension_resolution=0.06 | rhythm_analysis=0.65 | dynamic_shaping=0.29",
+        "key_adherence=-0.35 | interval_quality=0.50 | melodic_contour=0.80 | cadence_detection=0.42 | tension_resolution=0.19 | rhythm_analysis=0.67 | dynamic_shaping=0.40"
+      ],
+      "judge_scores": [
+        2.870844602584839,
+        2.4448025226593018,
+        2.6388561725616455,
+        2.5775644779205322
+      ]
+    },
+    {
+      "step": 94,
+      "mean_judge": 2.5746607780456543,
+      "mean_physics": 5.559762954711914,
+      "mean_reward": 3.1306369304656982,
+      "loss": -3.6626510620117188,
+      "elapsed_sec": 3.8,
+      "critiques": [
+        "key_adherence=-0.35 | interval_quality=0.57 | melodic_contour=0.71 | cadence_detection=0.33 | tension_resolution=0.34 | rhythm_analysis=0.59 | dynamic_shaping=0.31",
+        "key_adherence=-0.35 | interval_quality=0.54 | melodic_contour=0.79 | cadence_detection=0.37 | tension_resolution=0.83 | rhythm_analysis=0.58 | dynamic_shaping=0.27",
+        "key_adherence=-0.36 | interval_quality=0.47 | melodic_contour=0.77 | cadence_detection=0.35 | tension_resolution=0.01 | rhythm_analysis=0.61 | dynamic_shaping=0.36",
+        "key_adherence=-0.34 | interval_quality=0.63 | melodic_contour=0.67 | cadence_detection=0.22 | tension_resolution=0.60 | rhythm_analysis=0.55 | dynamic_shaping=0.31"
+      ],
+      "judge_scores": [
+        2.509228467941284,
+        2.975721597671509,
+        2.155595064163208,
+        2.658097743988037
+      ]
+    },
+    {
+      "step": 95,
+      "mean_judge": 2.39052414894104,
+      "mean_physics": 5.0514235496521,
+      "mean_reward": 2.8956665992736816,
+      "loss": 0.7664453983306885,
+      "elapsed_sec": 3.8,
+      "critiques": [
+        "key_adherence=-0.35 | interval_quality=0.51 | melodic_contour=0.80 | cadence_detection=0.38 | tension_resolution=0.25 | rhythm_analysis=0.54 | dynamic_shaping=0.27",
+        "key_adherence=-0.37 | interval_quality=0.48 | melodic_contour=0.72 | cadence_detection=0.34 | tension_resolution=0.58 | rhythm_analysis=0.54 | dynamic_shaping=0.40",
+        "key_adherence=-0.38 | interval_quality=0.63 | melodic_contour=0.70 | cadence_detection=0.35 | tension_resolution=0.00 | rhythm_analysis=0.52 | dynamic_shaping=0.37",
+        "key_adherence=-0.36 | interval_quality=0.49 | melodic_contour=0.66 | cadence_detection=0.36 | tension_resolution=0.59 | rhythm_analysis=0.61 | dynamic_shaping=0.25"
+      ],
+      "judge_scores": [
+        2.414158582687378,
+        2.462951898574829,
+        2.2128584384918213,
+        2.472127914428711
+      ]
+    },
+    {
+      "step": 96,
+      "mean_judge": 2.5112688541412354,
+      "mean_physics": 5.252529144287109,
+      "mean_reward": 3.0365216732025146,
+      "loss": -4.854267597198486,
+      "elapsed_sec": 3.8,
+      "critiques": [
+        "key_adherence=-0.35 | interval_quality=0.55 | melodic_contour=0.59 | cadence_detection=0.15 | tension_resolution=0.15 | rhythm_analysis=0.60 | dynamic_shaping=0.37",
+        "key_adherence=-0.32 | interval_quality=0.55 | melodic_contour=0.70 | cadence_detection=0.51 | tension_resolution=0.16 | rhythm_analysis=0.58 | dynamic_shaping=0.33",
+        "key_adherence=-0.35 | interval_quality=0.54 | melodic_contour=0.71 | cadence_detection=0.48 | tension_resolution=0.70 | rhythm_analysis=0.59 | dynamic_shaping=0.30",
+        "key_adherence=-0.30 | interval_quality=0.57 | melodic_contour=0.71 | cadence_detection=0.33 | tension_resolution=0.46 | rhythm_analysis=0.46 | dynamic_shaping=0.38"
+      ],
+      "judge_scores": [
+        1.983941674232483,
+        2.5699727535247803,
+        2.870004653930664,
+        2.6211559772491455
+      ]
+    },
+    {
+      "step": 97,
+      "mean_judge": 2.4500374794006348,
+      "mean_physics": 4.803346633911133,
+      "mean_reward": 2.9303722381591797,
+      "loss": 0.4263266324996948,
+      "elapsed_sec": 3.9,
+      "critiques": [
+        "key_adherence=-0.32 | interval_quality=0.61 | melodic_contour=0.65 | cadence_detection=0.31 | tension_resolution=0.23 | rhythm_analysis=0.66 | dynamic_shaping=0.36",
+        "key_adherence=-0.32 | interval_quality=0.51 | melodic_contour=0.61 | cadence_detection=0.57 | tension_resolution=0.59 | rhythm_analysis=0.56 | dynamic_shaping=0.40",
+        "key_adherence=-0.39 | interval_quality=0.42 | melodic_contour=0.64 | cadence_detection=0.55 | tension_resolution=0.21 | rhythm_analysis=0.63 | dynamic_shaping=0.23",
+        "key_adherence=-0.36 | interval_quality=0.42 | melodic_contour=0.67 | cadence_detection=0.60 | tension_resolution=0.27 | rhythm_analysis=0.62 | dynamic_shaping=0.26"
+      ],
+      "judge_scores": [
+        2.590803623199463,
+        2.7722246646881104,
+        2.1087207794189453,
+        2.3284006118774414
+      ]
+    },
+    {
+      "step": 98,
+      "mean_judge": 2.6419496536254883,
+      "mean_physics": 5.206066131591797,
+      "mean_reward": 3.1625564098358154,
+      "loss": -4.062922954559326,
+      "elapsed_sec": 3.9,
+      "critiques": [
+        "key_adherence=-0.36 | interval_quality=0.67 | melodic_contour=0.79 | cadence_detection=0.31 | tension_resolution=0.38 | rhythm_analysis=0.48 | dynamic_shaping=0.35",
+        "key_adherence=-0.31 | interval_quality=0.58 | melodic_contour=0.66 | cadence_detection=0.51 | tension_resolution=0.35 | rhythm_analysis=0.52 | dynamic_shaping=0.44",
+        "key_adherence=-0.32 | interval_quality=0.65 | melodic_contour=0.75 | cadence_detection=0.49 | tension_resolution=0.29 | rhythm_analysis=0.56 | dynamic_shaping=0.29",
+        "key_adherence=-0.40 | interval_quality=0.42 | melodic_contour=0.68 | cadence_detection=0.35 | tension_resolution=0.58 | rhythm_analysis=0.55 | dynamic_shaping=0.36"
+      ],
+      "judge_scores": [
+        2.7064831256866455,
+        2.736274480819702,
+        2.925325632095337,
+        2.1997158527374268
+      ]
+    },
+    {
+      "step": 99,
+      "mean_judge": 2.7281534671783447,
+      "mean_physics": 4.511631011962891,
+      "mean_reward": 3.179316520690918,
+      "loss": -1.3583059310913086,
+      "elapsed_sec": 4.0,
+      "critiques": [
+        "key_adherence=-0.30 | interval_quality=0.47 | melodic_contour=0.79 | cadence_detection=0.44 | tension_resolution=0.27 | rhythm_analysis=0.56 | dynamic_shaping=0.37",
+        "key_adherence=-0.35 | interval_quality=0.65 | melodic_contour=0.68 | cadence_detection=0.54 | tension_resolution=0.38 | rhythm_analysis=0.57 | dynamic_shaping=0.38",
+        "key_adherence=-0.29 | interval_quality=0.61 | melodic_contour=0.72 | cadence_detection=0.41 | tension_resolution=0.40 | rhythm_analysis=0.57 | dynamic_shaping=0.30",
+        "key_adherence=-0.33 | interval_quality=0.56 | melodic_contour=0.63 | cadence_detection=0.26 | tension_resolution=0.61 | rhythm_analysis=0.55 | dynamic_shaping=0.28"
+      ],
+      "judge_scores": [
+        2.625377655029297,
+        2.8700413703918457,
+        2.895367383956909,
+        2.521827459335327
+      ]
+    }
+  ]
+}

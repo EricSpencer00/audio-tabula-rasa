@@ -55,8 +55,8 @@ class MelodicRhythmGenerator(nn.Module):
         pitch_dist = torch.distributions.Normal(log_pitch_mean, pitch_std)
         ioi_dist = torch.distributions.Normal(ioi_mean_raw, ioi_std)
 
-        log_pitch = pitch_dist.rsample().clamp(min=self._log_lo, max=self._log_hi)
-        ioi_raw = ioi_dist.rsample()
+        log_pitch = pitch_dist.rsample().detach().clamp(min=self._log_lo, max=self._log_hi)
+        ioi_raw = ioi_dist.rsample().detach()
         freqs = torch.exp(log_pitch)
 
         # Phase-4 onset construction

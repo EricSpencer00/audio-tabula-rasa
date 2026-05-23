@@ -49,7 +49,7 @@ class RhythmGenerator(nn.Module):
         z = torch.randn(batch_size, self.latent_dim, device=device)
         mean_raw, std = self.forward(z)
         dist = torch.distributions.Normal(mean_raw, std)
-        raw = dist.rsample()
+        raw = dist.rsample().detach()
         log_prob = dist.log_prob(raw).sum(dim=-1)
 
         # Soft-positive IOI scale: softplus keeps gradients smooth and

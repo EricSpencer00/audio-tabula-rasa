@@ -44,7 +44,7 @@ class TriadGenerator(nn.Module):
         z = torch.randn(batch_size, self.latent_dim, device=device)
         mean, std = self.forward(z)
         dist = torch.distributions.Normal(mean, std)
-        freqs = dist.rsample()
+        freqs = dist.rsample().detach()
         freqs = freqs.clamp(min=self.F_MIN, max=self.F_MAX)
         log_prob = dist.log_prob(freqs).sum(dim=-1)
         return freqs, log_prob
@@ -92,7 +92,7 @@ class ChordProgressionGenerator(nn.Module):
         z = torch.randn(batch_size, self.latent_dim, device=device)
         mean, std = self.forward(z)
         dist = torch.distributions.Normal(mean, std)
-        freqs = dist.rsample()
+        freqs = dist.rsample().detach()
         freqs = freqs.clamp(min=self.F_MIN, max=self.F_MAX)
         log_prob = dist.log_prob(freqs).sum(dim=-1)
         freqs = freqs.view(batch_size, self.n_chords, self.n_voices)

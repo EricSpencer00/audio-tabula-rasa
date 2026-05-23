@@ -1,0 +1,6 @@
+loaded init weights from results/rlaif/melody_qwen/rlaif_generator_best.pt
+building judge: qwen on mps
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 13617.87it/s]
+Loading weights:   0%|          | 0/2447 [00:00<?, ?it/s]Loading weights:  21%|██        | 510/2447 [00:00<00:00, 5073.56it/s]Loading weights:  42%|████▏     | 1018/2447 [00:00<00:00, 4769.36it/s]Loading weights:  71%|███████   | 1728/2447 [00:00<00:00, 5791.68it/s]Loading weights: 100%|██████████| 2447/2447 [00:00<00:00, 7103.64it/s]
+/opt/homebrew/Cellar/python@3.14/3.14.4/Frameworks/Python.framework/Versions/3.14/lib/python3.14/multiprocessing/resource_tracker.py:396: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/loky-58107-2l_694fe'}
+  warnings.warn(

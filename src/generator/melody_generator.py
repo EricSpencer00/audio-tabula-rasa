@@ -87,7 +87,7 @@ class MelodyGenerator(nn.Module):
         z = torch.randn(batch_size, self.latent_dim, device=device)
         log_mean, std = self.forward(z)
         dist = torch.distributions.Normal(log_mean, std)
-        log_freqs = dist.rsample()
+        log_freqs = dist.rsample().detach()
         log_freqs = log_freqs.clamp(min=self._log_lo, max=self._log_hi)
         log_prob = dist.log_prob(log_freqs).sum(dim=-1)
         freqs = torch.exp(log_freqs)
@@ -156,14 +156,14 @@ class ExpressiveMelodyGenerator(nn.Module):
         freq_mean, freq_std, dur_mean, dur_std, vel = self.forward(z)
 
         fd = torch.distributions.Normal(freq_mean, freq_std)
-        log_freqs = fd.rsample().clamp(self._log_lo, self._log_hi)
+        log_freqs = fd.rsample().detach().clamp(self._log_lo, self._log_hi)
 
         if self.scale_snap > 0:
             snapped = _snap_to_scale(log_freqs, self._scale_table)
             log_freqs = (1 - self.scale_snap) * log_freqs + self.scale_snap * snapped
 
         dd = torch.distributions.Normal(dur_mean, dur_std)
-        log_durs = dd.rsample().clamp(self._log_dur_lo, self._log_dur_hi)
+        log_durs = dd.rsample().detach().clamp(self._log_dur_lo, self._log_dur_hi)
 
         freq_lp = fd.log_prob(log_freqs)   # (B, N)
         dur_lp = dd.log_prob(log_durs)     # (B, N)
