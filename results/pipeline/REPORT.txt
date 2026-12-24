@@ -2,13 +2,10 @@
 ============================================================
 Phase 1 — intervals (harmonic timbre)
 ============================================================
-  median ratio: 1.680
-  top labels:
-      35  tritone
-      32  major_seventh
-      32  major_sixth
-      32  minor_seventh
-      29  minor_sixth
+  closer than 1.5 semitones: 0.0%
+  within 10 cents of a roughness minimum, by timbre: harmonic 98.3%, odd 37.9%, inharmonic 12.4%
+  best-matching timbre: harmonic (trained on harmonic)
+  minima up to the octave that some latent settled on, over 24 lower notes: 120/120
 
 ============================================================
 Phase 2 — triads (harmonic timbre)
@@ -59,13 +56,10 @@ Phase 7 — counterpoint
 ============================================================
 Phase 8 — intervals (ODD-partial timbre)
 ============================================================
-  median ratio: 1.004
-  top BP-style labels:
-     502  1:1
-       1  other (r=1.066)
-       1  other (r=1.048)
-       1  other (r=1.112)
-       1  other (r=1.053)
+  closer than 1.5 semitones: 0.0%
+  within 10 cents of a roughness minimum, by timbre: harmonic 32.7%, odd 100.0%, inharmonic 14.4%
+  best-matching timbre: odd (trained on odd)
+  minima up to the octave that some latent settled on, over 24 lower notes: 135/135
 
 ============================================================
 Phase 8b — triads (ODD-partial timbre)
@@ -76,15 +70,12 @@ Phase 8b — triads (ODD-partial timbre)
   median r1: 1.551,  median r2: 2.073
 
 ============================================================
-Phase 8c — intervals (INHARMONIC partials, negative control)
+Phase 8c — intervals (INHARMONIC partials)
 ============================================================
-  median ratio: 3.159
-  top labels (under Western tuning):
-       8  major_seventh
-       5  octave
-       3  non-musical (ratio=2.480)
-       2  non-musical (ratio=2.597)
-       2  non-musical (ratio=2.900)
+  closer than 1.5 semitones: 0.0%
+  within 10 cents of a roughness minimum, by timbre: harmonic 12.3%, odd 6.1%, inharmonic 98.3%
+  best-matching timbre: inharmonic (trained on inharmonic)
+  minima up to the octave that some latent settled on, over 24 lower notes: 96/96
 
 ============================================================
 Phase 11 — autoregressive melody (with motif autocorrelation)

@@ -128,6 +128,22 @@ def consonance_reward(f1: float, f2: float, n_harmonics: int = 6,
     return -total_dissonance(f1, f2, n_harmonics, partials=partials)
 
 
+def interval_reward(low, high, n_harmonics: int = 6, partials="harmonic",
+                    spread_weight: float = 2.0,
+                    min_semitones: float = 1.5) -> np.ndarray:
+    """Vectorised Phase 1 / 8 reward: negative roughness, minus the same
+    minimum-spacing penalty Phase 2 uses (see `voice_spread_penalty`).
+
+    Without the penalty, unison is the best "interval" there is.
+    """
+    low = np.asarray(low, dtype=np.float64)
+    high = np.asarray(high, dtype=np.float64)
+    gap = 12.0 * np.abs(np.log2(high / low))
+    deficit = np.clip(min_semitones - gap, 0.0, None)
+    return (-pairwise_dissonance(low, high, n_harmonics, partials)
+            - spread_weight * deficit ** 2)
+
+
 def chord_dissonance(freqs, n_harmonics: int = 6,
                      partials: str = "harmonic") -> float:
     """

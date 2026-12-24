@@ -1,400 +1,1730 @@
 [
   {
     "step": 0,
-    "mean_reward": -0.1797420084476471,
-    "median_ratio": 1.0579729080200195,
+    "mean_reward": -0.10552268477336102,
+    "median_ratio": 2.061323606191289,
     "top_intervals": [
       [
-        "minor_second",
-        125
+        "wider than an octave",
+        529
       ],
       [
-        "major_second",
-        29
+        "major_seventh",
+        47
       ],
       [
-        "unison",
-        22
-      ]
-    ]
-  },
-  {
-    "step": 50,
-    "mean_reward": -0.15467581152915955,
-    "median_ratio": 1.032401204109192,
-    "top_intervals": [
-      [
-        "unison",
-        95
-      ],
-      [
-        "minor_second",
-        75
-      ],
-      [
-        "major_second",
-        11
+        "major_third",
+        37
       ]
     ]
   },
   {
     "step": 100,
-    "mean_reward": -0.14679783582687378,
-    "median_ratio": 1.0302388668060303,
+    "mean_reward": -0.09244792325898663,
+    "median_ratio": 2.05128579610247,
     "top_intervals": [
       [
-        "unison",
-        84
+        "wider than an octave",
+        515
       ],
       [
-        "minor_second",
-        52
+        "major_seventh",
+        61
       ],
       [
-        "major_second",
-        21
-      ]
-    ]
-  },
-  {
-    "step": 150,
-    "mean_reward": -0.1336991786956787,
-    "median_ratio": 1.0338311195373535,
-    "top_intervals": [
-      [
-        "unison",
-        93
-      ],
-      [
-        "minor_second",
-        42
-      ],
-      [
-        "major_second",
-        21
+        "octave",
+        51
       ]
     ]
   },
   {
     "step": 200,
-    "mean_reward": -0.1310705542564392,
-    "median_ratio": 1.022094964981079,
+    "mean_reward": -0.07300293884530222,
+    "median_ratio": 2.0314085354122504,
     "top_intervals": [
       [
-        "unison",
-        121
+        "wider than an octave",
+        510
       ],
       [
-        "minor_second",
-        36
+        "octave",
+        76
       ],
       [
-        "major_second",
-        12
-      ]
-    ]
-  },
-  {
-    "step": 250,
-    "mean_reward": -0.13325458765029907,
-    "median_ratio": 1.024695634841919,
-    "top_intervals": [
-      [
-        "unison",
-        107
-      ],
-      [
-        "minor_second",
-        45
-      ],
-      [
-        "major_second",
-        17
+        "major_sixth",
+        52
       ]
     ]
   },
   {
     "step": 300,
-    "mean_reward": -0.13813693821430206,
-    "median_ratio": 1.0211913585662842,
+    "mean_reward": -0.06565768914059572,
+    "median_ratio": 2.0010115340945562,
     "top_intervals": [
       [
-        "unison",
-        121
+        "wider than an octave",
+        485
       ],
       [
-        "minor_second",
-        39
+        "octave",
+        70
       ],
       [
-        "major_second",
-        9
-      ]
-    ]
-  },
-  {
-    "step": 350,
-    "mean_reward": -0.12396914511919022,
-    "median_ratio": 1.0206987857818604,
-    "top_intervals": [
-      [
-        "unison",
-        126
-      ],
-      [
-        "minor_second",
-        34
-      ],
-      [
-        "major_second",
-        16
+        "perfect_fifth",
+        50
       ]
     ]
   },
   {
     "step": 400,
-    "mean_reward": -0.11674655973911285,
-    "median_ratio": 1.0176804065704346,
+    "mean_reward": -0.04857089245993179,
+    "median_ratio": 1.995463720201176,
     "top_intervals": [
       [
-        "unison",
-        147
+        "wider than an octave",
+        449
       ],
       [
-        "minor_second",
-        24
+        "octave",
+        71
       ],
       [
-        "major_second",
-        14
-      ]
-    ]
-  },
-  {
-    "step": 450,
-    "mean_reward": -0.11281676590442657,
-    "median_ratio": 1.0128370523452759,
-    "top_intervals": [
-      [
-        "unison",
-        174
-      ],
-      [
-        "minor_second",
-        12
-      ],
-      [
-        "major_second",
-        8
+        "major_sixth",
+        53
       ]
     ]
   },
   {
     "step": 500,
-    "mean_reward": -0.10817147046327591,
-    "median_ratio": 1.012900948524475,
+    "mean_reward": -0.03727006111020818,
+    "median_ratio": 1.9962112270775392,
     "top_intervals": [
       [
-        "unison",
-        169
+        "wider than an octave",
+        473
       ],
       [
-        "minor_second",
-        20
+        "octave",
+        93
       ],
       [
-        "major_second",
-        8
-      ]
-    ]
-  },
-  {
-    "step": 550,
-    "mean_reward": -0.10194438695907593,
-    "median_ratio": 1.0105359554290771,
-    "top_intervals": [
-      [
-        "unison",
-        164
-      ],
-      [
-        "minor_second",
-        27
-      ],
-      [
-        "major_second",
-        14
+        "perfect_fifth",
+        53
       ]
     ]
   },
   {
     "step": 600,
-    "mean_reward": -0.09554817527532578,
-    "median_ratio": 1.0093133449554443,
+    "mean_reward": -0.03399958288273139,
+    "median_ratio": 1.99658051939616,
     "top_intervals": [
       [
-        "unison",
-        181
+        "wider than an octave",
+        466
       ],
       [
-        "minor_second",
-        30
+        "octave",
+        98
       ],
       [
-        "major_second",
-        9
-      ]
-    ]
-  },
-  {
-    "step": 650,
-    "mean_reward": -0.08385686576366425,
-    "median_ratio": 1.006341576576233,
-    "top_intervals": [
-      [
-        "unison",
-        185
-      ],
-      [
-        "minor_second",
-        25
-      ],
-      [
-        "major_second",
-        13
+        "major_sixth",
+        54
       ]
     ]
   },
   {
     "step": 700,
-    "mean_reward": -0.0828772634267807,
-    "median_ratio": 1.007317066192627,
+    "mean_reward": -0.025063429755943414,
+    "median_ratio": 1.9976916159961775,
     "top_intervals": [
       [
-        "unison",
-        189
+        "wider than an octave",
+        475
       ],
       [
-        "minor_second",
-        21
+        "octave",
+        124
       ],
       [
-        "major_second",
-        16
-      ]
-    ]
-  },
-  {
-    "step": 750,
-    "mean_reward": -0.07498878240585327,
-    "median_ratio": 1.0069055557250977,
-    "top_intervals": [
-      [
-        "unison",
-        181
-      ],
-      [
-        "minor_second",
-        23
-      ],
-      [
-        "major_third",
-        8
+        "tritone",
+        60
       ]
     ]
   },
   {
     "step": 800,
-    "mean_reward": -0.0691055953502655,
-    "median_ratio": 1.0063209533691406,
+    "mean_reward": -0.023652531935396633,
+    "median_ratio": 1.9976863890789343,
     "top_intervals": [
       [
-        "unison",
-        188
+        "wider than an octave",
+        484
       ],
       [
-        "minor_third",
-        10
+        "octave",
+        142
       ],
       [
-        "minor_second",
-        10
-      ]
-    ]
-  },
-  {
-    "step": 850,
-    "mean_reward": -0.0727788507938385,
-    "median_ratio": 1.0054337978363037,
-    "top_intervals": [
-      [
-        "unison",
-        208
-      ],
-      [
-        "minor_second",
-        13
-      ],
-      [
-        "non-musical (ratio=1.024)",
-        4
+        "tritone",
+        60
       ]
     ]
   },
   {
     "step": 900,
-    "mean_reward": -0.05312398448586464,
-    "median_ratio": 1.0040256977081299,
+    "mean_reward": -0.021956233066260152,
+    "median_ratio": 1.9966302880119784,
     "top_intervals": [
       [
-        "unison",
+        "wider than an octave",
+        474
+      ],
+      [
+        "octave",
+        126
+      ],
+      [
+        "minor_sixth",
+        56
+      ]
+    ]
+  },
+  {
+    "step": 1000,
+    "mean_reward": -0.020207455085245365,
+    "median_ratio": 1.9967699215500603,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        464
+      ],
+      [
+        "octave",
+        156
+      ],
+      [
+        "tritone",
+        66
+      ]
+    ]
+  },
+  {
+    "step": 1100,
+    "mean_reward": -0.019556149724732064,
+    "median_ratio": 1.9976940370130152,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        483
+      ],
+      [
+        "octave",
+        150
+      ],
+      [
+        "tritone",
+        59
+      ]
+    ]
+  },
+  {
+    "step": 1200,
+    "mean_reward": -0.021211140112476806,
+    "median_ratio": 1.9965171143973928,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        458
+      ],
+      [
+        "octave",
+        145
+      ],
+      [
+        "tritone",
+        86
+      ]
+    ]
+  },
+  {
+    "step": 1300,
+    "mean_reward": -0.019137413651244908,
+    "median_ratio": 1.9966585549297813,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        464
+      ],
+      [
+        "octave",
+        156
+      ],
+      [
+        "tritone",
+        90
+      ]
+    ]
+  },
+  {
+    "step": 1400,
+    "mean_reward": -0.018078529284276737,
+    "median_ratio": 1.9972638044693278,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        489
+      ],
+      [
+        "octave",
+        130
+      ],
+      [
+        "tritone",
+        111
+      ]
+    ]
+  },
+  {
+    "step": 1500,
+    "mean_reward": -0.016740055949107914,
+    "median_ratio": 1.9972543981636828,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        480
+      ],
+      [
+        "octave",
+        135
+      ],
+      [
+        "tritone",
+        96
+      ]
+    ]
+  },
+  {
+    "step": 1600,
+    "mean_reward": -0.015897804763476506,
+    "median_ratio": 1.997314085294943,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        471
+      ],
+      [
+        "octave",
+        151
+      ],
+      [
+        "tritone",
+        99
+      ]
+    ]
+  },
+  {
+    "step": 1700,
+    "mean_reward": -0.015228335757445057,
+    "median_ratio": 1.997075510631014,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        478
+      ],
+      [
+        "octave",
+        150
+      ],
+      [
+        "tritone",
+        130
+      ]
+    ]
+  },
+  {
+    "step": 1800,
+    "mean_reward": -0.015345614849504387,
+    "median_ratio": 1.997520997557194,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        484
+      ],
+      [
+        "octave",
+        153
+      ],
+      [
+        "tritone",
+        102
+      ]
+    ]
+  },
+  {
+    "step": 1900,
+    "mean_reward": -0.013927078433161752,
+    "median_ratio": 1.997640995728988,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        489
+      ],
+      [
+        "octave",
+        137
+      ],
+      [
+        "tritone",
+        125
+      ]
+    ]
+  },
+  {
+    "step": 2000,
+    "mean_reward": -0.014764501459860704,
+    "median_ratio": 1.9962485591528418,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        442
+      ],
+      [
+        "octave",
+        161
+      ],
+      [
+        "tritone",
+        131
+      ]
+    ]
+  },
+  {
+    "step": 2100,
+    "mean_reward": -0.013592461211791742,
+    "median_ratio": 1.9971662173937181,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        474
+      ],
+      [
+        "tritone",
+        135
+      ],
+      [
+        "octave",
+        132
+      ]
+    ]
+  },
+  {
+    "step": 2200,
+    "mean_reward": -0.012439727027756389,
+    "median_ratio": 1.9963209181092125,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        446
+      ],
+      [
+        "octave",
+        149
+      ],
+      [
+        "tritone",
+        129
+      ]
+    ]
+  },
+  {
+    "step": 2300,
+    "mean_reward": -0.012920360230127576,
+    "median_ratio": 1.9979345014797245,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        489
+      ],
+      [
+        "octave",
+        142
+      ],
+      [
+        "tritone",
+        114
+      ]
+    ]
+  },
+  {
+    "step": 2400,
+    "mean_reward": -0.012394868282372722,
+    "median_ratio": 1.9970608240863044,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        469
+      ],
+      [
+        "tritone",
+        155
+      ],
+      [
+        "octave",
+        147
+      ]
+    ]
+  },
+  {
+    "step": 2500,
+    "mean_reward": -0.01109921858135283,
+    "median_ratio": 1.9967005159927744,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        466
+      ],
+      [
+        "tritone",
+        161
+      ],
+      [
+        "octave",
+        156
+      ]
+    ]
+  },
+  {
+    "step": 2600,
+    "mean_reward": -0.012633308490600691,
+    "median_ratio": 1.9967811960363497,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        468
+      ],
+      [
+        "tritone",
+        178
+      ],
+      [
+        "octave",
+        132
+      ]
+    ]
+  },
+  {
+    "step": 2700,
+    "mean_reward": -0.011790595078488697,
+    "median_ratio": 1.9968619347785428,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        472
+      ],
+      [
+        "tritone",
+        150
+      ],
+      [
+        "octave",
+        132
+      ]
+    ]
+  },
+  {
+    "step": 2800,
+    "mean_reward": -0.010940199996820025,
+    "median_ratio": 1.996821729786788,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        467
+      ],
+      [
+        "tritone",
+        164
+      ],
+      [
+        "octave",
+        145
+      ]
+    ]
+  },
+  {
+    "step": 2900,
+    "mean_reward": -0.010705901349452778,
+    "median_ratio": 1.9971783191502688,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        476
+      ],
+      [
+        "tritone",
+        164
+      ],
+      [
+        "octave",
+        146
+      ]
+    ]
+  },
+  {
+    "step": 3000,
+    "mean_reward": -0.010589377193885509,
+    "median_ratio": 1.9976701022390286,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        480
+      ],
+      [
+        "tritone",
+        155
+      ],
+      [
+        "octave",
+        145
+      ]
+    ]
+  },
+  {
+    "step": 3100,
+    "mean_reward": -0.011188436974433637,
+    "median_ratio": 1.9969557115039378,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        473
+      ],
+      [
+        "tritone",
+        178
+      ],
+      [
+        "octave",
+        142
+      ]
+    ]
+  },
+  {
+    "step": 3200,
+    "mean_reward": -0.010538159509902095,
+    "median_ratio": 1.9963931147555258,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        456
+      ],
+      [
+        "tritone",
+        196
+      ],
+      [
+        "octave",
+        130
+      ]
+    ]
+  },
+  {
+    "step": 3300,
+    "mean_reward": -0.009821012136844307,
+    "median_ratio": 1.9968137000335875,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        469
+      ],
+      [
+        "tritone",
+        174
+      ],
+      [
+        "octave",
+        151
+      ]
+    ]
+  },
+  {
+    "step": 3400,
+    "mean_reward": -0.010091585303714366,
+    "median_ratio": 1.996314979757297,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        462
+      ],
+      [
+        "tritone",
+        174
+      ],
+      [
+        "octave",
+        138
+      ]
+    ]
+  },
+  {
+    "step": 3500,
+    "mean_reward": -0.009807584731200846,
+    "median_ratio": 1.996455581055645,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        454
+      ],
+      [
+        "tritone",
+        167
+      ],
+      [
+        "octave",
+        158
+      ]
+    ]
+  },
+  {
+    "step": 3600,
+    "mean_reward": -0.010120135914299389,
+    "median_ratio": 1.9971531255001354,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        490
+      ],
+      [
+        "tritone",
+        217
+      ],
+      [
+        "octave",
+        127
+      ]
+    ]
+  },
+  {
+    "step": 3700,
+    "mean_reward": -0.009630783378093843,
+    "median_ratio": 1.9967622220373542,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        460
+      ],
+      [
+        "tritone",
+        188
+      ],
+      [
+        "octave",
+        153
+      ]
+    ]
+  },
+  {
+    "step": 3800,
+    "mean_reward": -0.009975319352503849,
+    "median_ratio": 1.9963893756571054,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        450
+      ],
+      [
+        "tritone",
+        197
+      ],
+      [
+        "octave",
+        141
+      ]
+    ]
+  },
+  {
+    "step": 3900,
+    "mean_reward": -0.009233371077555919,
+    "median_ratio": 1.9979493598201543,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        490
+      ],
+      [
+        "tritone",
+        189
+      ],
+      [
+        "octave",
+        147
+      ]
+    ]
+  },
+  {
+    "step": 4000,
+    "mean_reward": -0.009413808368688902,
+    "median_ratio": 1.9968084202182905,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        471
+      ],
+      [
+        "tritone",
+        213
+      ],
+      [
+        "octave",
+        136
+      ]
+    ]
+  },
+  {
+    "step": 4100,
+    "mean_reward": -0.00907114394120204,
+    "median_ratio": 1.9965373509811024,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        456
+      ],
+      [
+        "tritone",
+        220
+      ],
+      [
+        "octave",
+        159
+      ]
+    ]
+  },
+  {
+    "step": 4200,
+    "mean_reward": -0.00981280111992457,
+    "median_ratio": 1.9964733974623792,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        468
+      ],
+      [
+        "tritone",
         243
       ],
       [
-        "minor_second",
-        3
-      ],
-      [
-        "non-musical (ratio=1.026)",
-        2
+        "octave",
+        125
       ]
     ]
   },
   {
-    "step": 950,
-    "mean_reward": -0.05463284254074097,
-    "median_ratio": 1.0049420595169067,
+    "step": 4300,
+    "mean_reward": -0.009265601048023207,
+    "median_ratio": 1.9975291402646342,
     "top_intervals": [
       [
-        "unison",
+        "wider than an octave",
+        489
+      ],
+      [
+        "tritone",
+        219
+      ],
+      [
+        "octave",
+        141
+      ]
+    ]
+  },
+  {
+    "step": 4400,
+    "mean_reward": -0.009072793120350798,
+    "median_ratio": 1.9971149502079584,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        459
+      ],
+      [
+        "tritone",
+        229
+      ],
+      [
+        "octave",
+        152
+      ]
+    ]
+  },
+  {
+    "step": 4500,
+    "mean_reward": -0.009454482021464247,
+    "median_ratio": 1.9967082704320585,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        462
+      ],
+      [
+        "tritone",
+        236
+      ],
+      [
+        "octave",
+        130
+      ]
+    ]
+  },
+  {
+    "step": 4600,
+    "mean_reward": -0.009280613309668586,
+    "median_ratio": 1.9962467447402739,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        456
+      ],
+      [
+        "tritone",
+        253
+      ],
+      [
+        "octave",
+        127
+      ]
+    ]
+  },
+  {
+    "step": 4700,
+    "mean_reward": -0.009284933744962854,
+    "median_ratio": 1.996589318209581,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        462
+      ],
+      [
+        "tritone",
+        253
+      ],
+      [
+        "octave",
+        134
+      ]
+    ]
+  },
+  {
+    "step": 4800,
+    "mean_reward": -0.009069551212900383,
+    "median_ratio": 1.9960697621429602,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        436
+      ],
+      [
+        "tritone",
+        261
+      ],
+      [
+        "octave",
+        145
+      ]
+    ]
+  },
+  {
+    "step": 4900,
+    "mean_reward": -0.00888323299801744,
+    "median_ratio": 1.9970987232509385,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        469
+      ],
+      [
+        "tritone",
+        243
+      ],
+      [
+        "octave",
+        145
+      ]
+    ]
+  },
+  {
+    "step": 5000,
+    "mean_reward": -0.009143678228723483,
+    "median_ratio": 1.9967075554325473,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        463
+      ],
+      [
+        "tritone",
+        256
+      ],
+      [
+        "octave",
+        142
+      ]
+    ]
+  },
+  {
+    "step": 5100,
+    "mean_reward": -0.008622234409563778,
+    "median_ratio": 1.9980079121534235,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        490
+      ],
+      [
+        "tritone",
+        240
+      ],
+      [
+        "octave",
+        138
+      ]
+    ]
+  },
+  {
+    "step": 5200,
+    "mean_reward": -0.0087436349172442,
+    "median_ratio": 1.9964770817553492,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        455
+      ],
+      [
+        "tritone",
+        238
+      ],
+      [
+        "octave",
+        153
+      ]
+    ]
+  },
+  {
+    "step": 5300,
+    "mean_reward": -0.009128825212043001,
+    "median_ratio": 1.996095327360386,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        428
+      ],
+      [
+        "tritone",
+        262
+      ],
+      [
+        "octave",
+        159
+      ]
+    ]
+  },
+  {
+    "step": 5400,
+    "mean_reward": -0.009119561610706114,
+    "median_ratio": 1.9967164648399605,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        458
+      ],
+      [
+        "tritone",
+        256
+      ],
+      [
+        "octave",
+        137
+      ]
+    ]
+  },
+  {
+    "step": 5500,
+    "mean_reward": -0.008785018659276207,
+    "median_ratio": 1.996300793670693,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        441
+      ],
+      [
+        "tritone",
+        234
+      ],
+      [
+        "octave",
+        154
+      ]
+    ]
+  },
+  {
+    "step": 5600,
+    "mean_reward": -0.008862911904336307,
+    "median_ratio": 1.9968697998684206,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        477
+      ],
+      [
+        "tritone",
+        236
+      ],
+      [
+        "octave",
+        129
+      ]
+    ]
+  },
+  {
+    "step": 5700,
+    "mean_reward": -0.00929231356554166,
+    "median_ratio": 1.9962500985830176,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        454
+      ],
+      [
+        "tritone",
+        266
+      ],
+      [
+        "octave",
+        138
+      ]
+    ]
+  },
+  {
+    "step": 5800,
+    "mean_reward": -0.008936392069421477,
+    "median_ratio": 1.9965518136739184,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        447
+      ],
+      [
+        "tritone",
+        250
+      ],
+      [
+        "octave",
+        160
+      ]
+    ]
+  },
+  {
+    "step": 5900,
+    "mean_reward": -0.009304623760411045,
+    "median_ratio": 1.9968349847213434,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        472
+      ],
+      [
+        "tritone",
+        256
+      ],
+      [
+        "octave",
+        133
+      ]
+    ]
+  },
+  {
+    "step": 6000,
+    "mean_reward": -0.009254434561016074,
+    "median_ratio": 1.9969204001493126,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        483
+      ],
+      [
+        "tritone",
+        270
+      ],
+      [
+        "octave",
+        129
+      ]
+    ]
+  },
+  {
+    "step": 6100,
+    "mean_reward": -0.008851710187129928,
+    "median_ratio": 1.997102188725226,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        465
+      ],
+      [
+        "tritone",
         249
       ],
       [
-        "minor_second",
-        3
-      ],
-      [
-        "non-musical (ratio=1.038)",
-        1
+        "octave",
+        143
       ]
     ]
   },
   {
-    "step": 999,
-    "mean_reward": -0.05078535154461861,
-    "median_ratio": 1.0038275718688965,
+    "step": 6200,
+    "mean_reward": -0.008760758560140431,
+    "median_ratio": 1.996571225970778,
     "top_intervals": [
       [
-        "unison",
-        246
+        "wider than an octave",
+        457
       ],
       [
-        "minor_second",
-        5
+        "tritone",
+        235
       ],
       [
-        "non-musical (ratio=1.034)",
-        1
+        "octave",
+        139
+      ]
+    ]
+  },
+  {
+    "step": 6300,
+    "mean_reward": -0.00889366972117641,
+    "median_ratio": 1.9971141250726283,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        476
+      ],
+      [
+        "tritone",
+        254
+      ],
+      [
+        "octave",
+        147
+      ]
+    ]
+  },
+  {
+    "step": 6400,
+    "mean_reward": -0.009225133465131277,
+    "median_ratio": 1.9963923999321191,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        446
+      ],
+      [
+        "tritone",
+        263
+      ],
+      [
+        "octave",
+        139
+      ]
+    ]
+  },
+  {
+    "step": 6500,
+    "mean_reward": -0.008998876072846503,
+    "median_ratio": 1.9963272414162099,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        450
+      ],
+      [
+        "tritone",
+        256
+      ],
+      [
+        "octave",
+        143
+      ]
+    ]
+  },
+  {
+    "step": 6600,
+    "mean_reward": -0.008446551998257331,
+    "median_ratio": 1.9966753832044124,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        472
+      ],
+      [
+        "tritone",
+        221
+      ],
+      [
+        "octave",
+        155
+      ]
+    ]
+  },
+  {
+    "step": 6700,
+    "mean_reward": -0.009037021592650268,
+    "median_ratio": 1.997246806135583,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        478
+      ],
+      [
+        "tritone",
+        252
+      ],
+      [
+        "octave",
+        139
+      ]
+    ]
+  },
+  {
+    "step": 6800,
+    "mean_reward": -0.008105518651936153,
+    "median_ratio": 1.9974510707907607,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        491
+      ],
+      [
+        "tritone",
+        207
+      ],
+      [
+        "octave",
+        142
+      ]
+    ]
+  },
+  {
+    "step": 6900,
+    "mean_reward": -0.009231178657816325,
+    "median_ratio": 1.9962333838145274,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        448
+      ],
+      [
+        "tritone",
+        249
+      ],
+      [
+        "octave",
+        148
+      ]
+    ]
+  },
+  {
+    "step": 7000,
+    "mean_reward": -0.008914142779070844,
+    "median_ratio": 1.9962789100633043,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        447
+      ],
+      [
+        "tritone",
+        254
+      ],
+      [
+        "octave",
+        154
+      ]
+    ]
+  },
+  {
+    "step": 7100,
+    "mean_reward": -0.00925257978349073,
+    "median_ratio": 1.9962031985412132,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        446
+      ],
+      [
+        "tritone",
+        273
+      ],
+      [
+        "octave",
+        144
+      ]
+    ]
+  },
+  {
+    "step": 7200,
+    "mean_reward": -0.008780026030209784,
+    "median_ratio": 1.996585248735772,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        458
+      ],
+      [
+        "tritone",
+        238
+      ],
+      [
+        "octave",
+        149
+      ]
+    ]
+  },
+  {
+    "step": 7300,
+    "mean_reward": -0.008340290209336888,
+    "median_ratio": 1.998205818103092,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        499
+      ],
+      [
+        "tritone",
+        218
+      ],
+      [
+        "octave",
+        143
+      ]
+    ]
+  },
+  {
+    "step": 7400,
+    "mean_reward": -0.008833436124849334,
+    "median_ratio": 1.9973317992507633,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        478
+      ],
+      [
+        "tritone",
+        256
+      ],
+      [
+        "octave",
+        138
+      ]
+    ]
+  },
+  {
+    "step": 7500,
+    "mean_reward": -0.009127889915125174,
+    "median_ratio": 1.99720890445367,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        476
+      ],
+      [
+        "tritone",
+        236
+      ],
+      [
+        "octave",
+        143
+      ]
+    ]
+  },
+  {
+    "step": 7600,
+    "mean_reward": -0.00847687188581061,
+    "median_ratio": 1.996489564374408,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        462
+      ],
+      [
+        "tritone",
+        233
+      ],
+      [
+        "octave",
+        164
+      ]
+    ]
+  },
+  {
+    "step": 7700,
+    "mean_reward": -0.008581941706831036,
+    "median_ratio": 1.9966110952956422,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        462
+      ],
+      [
+        "tritone",
+        226
+      ],
+      [
+        "octave",
+        153
+      ]
+    ]
+  },
+  {
+    "step": 7800,
+    "mean_reward": -0.009088782386104215,
+    "median_ratio": 1.9964085663439604,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        448
+      ],
+      [
+        "tritone",
+        259
+      ],
+      [
+        "octave",
+        148
+      ]
+    ]
+  },
+  {
+    "step": 7900,
+    "mean_reward": -0.00845770049745323,
+    "median_ratio": 1.9980439034636497,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        492
+      ],
+      [
+        "tritone",
+        225
+      ],
+      [
+        "octave",
+        143
+      ]
+    ]
+  },
+  {
+    "step": 8000,
+    "mean_reward": -0.008970008153137286,
+    "median_ratio": 1.9972995073270818,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        472
+      ],
+      [
+        "tritone",
+        256
+      ],
+      [
+        "octave",
+        123
+      ]
+    ]
+  },
+  {
+    "step": 8100,
+    "mean_reward": -0.008947419279896993,
+    "median_ratio": 1.996479501271095,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        456
+      ],
+      [
+        "tritone",
+        236
+      ],
+      [
+        "octave",
+        143
+      ]
+    ]
+  },
+  {
+    "step": 8200,
+    "mean_reward": -0.008928423709318303,
+    "median_ratio": 1.9975494432969891,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        483
+      ],
+      [
+        "tritone",
+        244
+      ],
+      [
+        "octave",
+        134
+      ]
+    ]
+  },
+  {
+    "step": 8300,
+    "mean_reward": -0.008834844960848527,
+    "median_ratio": 1.9969007647919488,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        466
+      ],
+      [
+        "tritone",
+        242
+      ],
+      [
+        "octave",
+        143
+      ]
+    ]
+  },
+  {
+    "step": 8400,
+    "mean_reward": -0.008760083019219395,
+    "median_ratio": 1.9967789413498167,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        466
+      ],
+      [
+        "tritone",
+        238
+      ],
+      [
+        "octave",
+        163
+      ]
+    ]
+  },
+  {
+    "step": 8500,
+    "mean_reward": -0.008538183661486145,
+    "median_ratio": 1.99800824309335,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        490
+      ],
+      [
+        "tritone",
+        238
+      ],
+      [
+        "octave",
+        141
+      ]
+    ]
+  },
+  {
+    "step": 8600,
+    "mean_reward": -0.008751034088214928,
+    "median_ratio": 1.9964808762185902,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        457
+      ],
+      [
+        "tritone",
+        215
+      ],
+      [
+        "octave",
+        147
+      ]
+    ]
+  },
+  {
+    "step": 8700,
+    "mean_reward": -0.009277680898034494,
+    "median_ratio": 1.9964417789115112,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        461
+      ],
+      [
+        "tritone",
+        263
+      ],
+      [
+        "octave",
+        127
+      ]
+    ]
+  },
+  {
+    "step": 8800,
+    "mean_reward": -0.008560888836062604,
+    "median_ratio": 1.9967913160233608,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        459
+      ],
+      [
+        "tritone",
+        236
+      ],
+      [
+        "octave",
+        174
+      ]
+    ]
+  },
+  {
+    "step": 8900,
+    "mean_reward": -0.008680957746563037,
+    "median_ratio": 1.9970754557378196,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        474
+      ],
+      [
+        "tritone",
+        243
+      ],
+      [
+        "octave",
+        146
+      ]
+    ]
+  },
+  {
+    "step": 8999,
+    "mean_reward": -0.008885840206429085,
+    "median_ratio": 1.9972376751725212,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        476
+      ],
+      [
+        "tritone",
+        251
+      ],
+      [
+        "octave",
+        140
       ]
     ]
   }

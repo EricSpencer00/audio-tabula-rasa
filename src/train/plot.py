@@ -6,6 +6,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from src.reward.psychoacoustic import consonance_reward
+from src.train.bohlen_pierce_plot import draw_learned_intervals
 
 
 def plot_results(results_dir: str = "results"):
@@ -15,7 +16,6 @@ def plot_results(results_dir: str = "results"):
 
     steps = [h["step"] for h in history]
     rewards = [h["mean_reward"] for h in history]
-    ratios = [h["median_ratio"] for h in history]
 
     fig, axes = plt.subplots(1, 3, figsize=(16, 4.5))
 
@@ -26,16 +26,10 @@ def plot_results(results_dir: str = "results"):
     axes[0].set_title("Reward over training")
     axes[0].grid(alpha=0.3)
 
-    # 2. Median ratio over time, with consonant interval reference lines
-    axes[1].plot(steps, ratios, lw=2, color="C1")
-    for ratio, name in [(1.0, "unison"), (1.25, "M3"), (1.333, "P4"),
-                        (1.5, "P5"), (1.667, "M6"), (2.0, "octave")]:
-        axes[1].axhline(ratio, color="gray", ls="--", alpha=0.4)
-        axes[1].text(steps[-1] * 1.01, ratio, name, fontsize=8, va="center")
-    axes[1].set_xlabel("Training step")
-    axes[1].set_ylabel("Median frequency ratio")
-    axes[1].set_title("Interval discovery trajectory")
-    axes[1].grid(alpha=0.3)
+    # 2. What each latent settled on
+    draw_learned_intervals(axes[1], p, "harmonic")
+    axes[1].set_title("Learned intervals")
+    axes[1].grid(alpha=0.3, axis="y")
 
     # 3. The Sethares dissonance landscape itself
     base = 220.0

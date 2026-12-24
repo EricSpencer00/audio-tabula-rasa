@@ -11,7 +11,7 @@ import numpy as np
 import torch
 
 from src.generator.autoregressive_melody import AutoregressiveMelodyGenerator
-from src.generator.toy_generator import ToyIntervalGenerator
+from src.generator.interval_generator import load_interval_checkpoint
 from src.generator.chord_generator import (
     ChordProgressionGenerator,
     TriadGenerator,
@@ -42,10 +42,10 @@ def _safe_load(model, weights_path):
 def render_phase1(out_dir: Path, seed: int = 0,
                   results_dir="results"):
     print("Phase 1: intervals")
-    gen = ToyIntervalGenerator()
-    if not _safe_load(gen, f"{results_dir}/toy_generator.pt"):
+    gen = load_interval_checkpoint(results_dir)
+    if gen is None:
+        print(f"  (skipped — no interval checkpoint in {results_dir})")
         return
-    gen.eval()
     torch.manual_seed(seed)
     with torch.no_grad():
         f, _ = gen.sample(8)
