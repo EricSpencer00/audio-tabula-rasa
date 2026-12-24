@@ -13,6 +13,8 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
+from src.generator.policy import sample_gaussian
+
 
 class MelodicRhythmGenerator(nn.Module):
     F_MIN = 110.0
@@ -52,11 +54,9 @@ class MelodicRhythmGenerator(nn.Module):
         z = torch.randn(batch_size, self.latent_dim, device=device)
         log_pitch_mean, pitch_std, ioi_mean_raw, ioi_std = self.forward(z)
 
-        pitch_dist = torch.distributions.Normal(log_pitch_mean, pitch_std)
-        ioi_dist = torch.distributions.Normal(ioi_mean_raw, ioi_std)
-
-        log_pitch = pitch_dist.rsample().detach().clamp(min=self._log_lo, max=self._log_hi)
-        ioi_raw = ioi_dist.rsample().detach()
+        log_pitch, pitch_lp, _ = sample_gaussian(
+            log_pitch_mean, pitch_std, self._log_lo, self._log_hi)
+        ioi_raw, ioi_lp, _ = sample_gaussian(ioi_mean_raw, ioi_std)
         freqs = torch.exp(log_pitch)
 
         # Phase-4 onset construction
@@ -66,10 +66,7 @@ class MelodicRhythmGenerator(nn.Module):
         iois = iois * scale
         onsets = torch.cumsum(iois, dim=-1)
 
-        log_prob = (
-            pitch_dist.log_prob(log_pitch).sum(dim=-1)
-            + ioi_dist.log_prob(ioi_raw).sum(dim=-1)
-        )
+        log_prob = pitch_lp.sum(dim=-1) + ioi_lp.sum(dim=-1)
         return freqs, onsets, log_prob
 
     def entropy_at(self, z: torch.Tensor):

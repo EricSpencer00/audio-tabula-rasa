@@ -40,14 +40,6 @@ def _entropy_coef(step: int, n_steps: int,
     return start + (end - start) * frac
 
 
-def _pitch_class_histogram(freqs, n_bins: int = 24) -> np.ndarray:
-    """24-bin (50-cent) pitch-class histogram aggregated over melodies."""
-    pc = (np.log2(freqs) * 12.0) % 12.0
-    edges = np.linspace(0, 12, n_bins + 1)
-    h, _ = np.histogram(pc.flatten(), bins=edges)
-    return h
-
-
 def train_melodies(n_steps=3000, batch_size=64, lr=3e-4, log_every=50,
                    seed=0, n_notes=8,
                    tonal_weight=5.0, contour_weight=0.05,
@@ -72,14 +64,8 @@ def train_melodies(n_steps=3000, batch_size=64, lr=3e-4, log_every=50,
               min_unique=min_unique)
 
     for step in range(n_steps):
-        z = torch.randn(batch_size, gen.latent_dim)
-        log_mean, std = gen(z)
-        dist = torch.distributions.Normal(log_mean, std)
-        log_freqs_raw = dist.rsample()
-        log_freqs = log_freqs_raw.clamp(min=gen._log_lo, max=gen._log_hi)
-        freqs = torch.exp(log_freqs)
-        log_prob = dist.log_prob(log_freqs).sum(dim=-1)
-        entropy = dist.entropy().sum(dim=-1).mean()
+        freqs, log_prob = gen.sample(batch_size)
+        entropy = gen._last_entropy.mean()
 
         rewards = torch.tensor(_score_melodies(freqs, **kw))
 

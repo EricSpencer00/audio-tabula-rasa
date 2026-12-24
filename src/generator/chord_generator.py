@@ -11,6 +11,8 @@ musical structure must come from the reward.
 import torch
 import torch.nn as nn
 
+from src.generator.policy import sample_gaussian
+
 
 class TriadGenerator(nn.Module):
     """
@@ -43,10 +45,10 @@ class TriadGenerator(nn.Module):
     def sample(self, batch_size: int, device: str = "cpu"):
         z = torch.randn(batch_size, self.latent_dim, device=device)
         mean, std = self.forward(z)
-        dist = torch.distributions.Normal(mean, std)
-        freqs = dist.rsample().detach()
-        freqs = freqs.clamp(min=self.F_MIN, max=self.F_MAX)
-        log_prob = dist.log_prob(freqs).sum(dim=-1)
+        freqs, log_prob, entropy = sample_gaussian(
+            mean, std, self.F_MIN, self.F_MAX)
+        self._last_entropy = entropy.sum(dim=-1)
+        log_prob = log_prob.sum(dim=-1)
         return freqs, log_prob
 
 
@@ -91,9 +93,9 @@ class ChordProgressionGenerator(nn.Module):
     def sample(self, batch_size: int, device: str = "cpu"):
         z = torch.randn(batch_size, self.latent_dim, device=device)
         mean, std = self.forward(z)
-        dist = torch.distributions.Normal(mean, std)
-        freqs = dist.rsample().detach()
-        freqs = freqs.clamp(min=self.F_MIN, max=self.F_MAX)
-        log_prob = dist.log_prob(freqs).sum(dim=-1)
+        freqs, log_prob, entropy = sample_gaussian(
+            mean, std, self.F_MIN, self.F_MAX)
+        self._last_entropy = entropy.sum(dim=-1)
+        log_prob = log_prob.sum(dim=-1)
         freqs = freqs.view(batch_size, self.n_chords, self.n_voices)
         return freqs, log_prob

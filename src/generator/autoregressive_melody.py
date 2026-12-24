@@ -15,6 +15,7 @@ import torch
 import torch.nn as nn
 
 from src.generator.melody_generator import _build_scale_table, _snap_to_scale
+from src.generator.policy import sample_gaussian
 
 
 class AutoregressiveMelodyGenerator(nn.Module):
@@ -73,8 +74,8 @@ class AutoregressiveMelodyGenerator(nn.Module):
                     * (self._log_hi - self._log_lo)
                     + self._log_lo)
             std = torch.exp(log_std)
-            dist = torch.distributions.Normal(mean, std)
-            sample_log = dist.rsample().detach().clamp(min=self._log_lo, max=self._log_hi)
+            sample_log, step_lp, _ = sample_gaussian(
+                mean, std, self._log_lo, self._log_hi)
             if self.scale_snap > 0:
                 # Snap unsqueezed to (B, 1, ...) to match _snap_to_scale's
                 # expected shape (operates on last dim).
@@ -82,7 +83,7 @@ class AutoregressiveMelodyGenerator(nn.Module):
                                          self._scale_table).squeeze(0)
                 sample_log = ((1 - self.scale_snap) * sample_log
                               + self.scale_snap * snapped)
-            log_probs.append(dist.log_prob(sample_log))
+            log_probs.append(step_lp)
             # Feed the normalized log-freq as the next input
             prev_log = ((sample_log - self._log_lo)
                         / (self._log_hi - self._log_lo)).unsqueeze(-1)
@@ -106,7 +107,7 @@ class AutoregressiveMelodyGenerator(nn.Module):
             h = self.gru(inp, h)
             params = self.out_proj(h)
             mean_raw = params[:, 0]
-            log_std = params[:, 1].clamp(min=-4.0, max=1.0)
+            log_std = params[:, 1].clamp(min=-4.0, max=self._freq_std_clamp)
             mean = (torch.sigmoid(mean_raw)
                     * (self._log_hi - self._log_lo)
                     + self._log_lo)
@@ -189,25 +190,25 @@ class ExpressiveAutoregressiveMelodyGenerator(nn.Module):
             freq_mean = (torch.sigmoid(fp[:, 0])
                          * (self._log_hi - self._log_lo) + self._log_lo)
             freq_std = torch.exp(fp[:, 1].clamp(-4.0, self._freq_std_clamp))
-            fd = torch.distributions.Normal(freq_mean, freq_std)
-            log_freq = fd.rsample().detach().clamp(self._log_lo, self._log_hi)
+            log_freq, freq_step_lp, freq_ent = sample_gaussian(
+                freq_mean, freq_std, self._log_lo, self._log_hi)
             if self.scale_snap > 0:
                 snapped = _snap_to_scale(log_freq.unsqueeze(0),
                                          self._scale_table).squeeze(0)
                 log_freq = ((1 - self.scale_snap) * log_freq
                             + self.scale_snap * snapped)
-            freq_lps.append(fd.log_prob(log_freq))
-            freq_ents.append(fd.entropy())
+            freq_lps.append(freq_step_lp)
+            freq_ents.append(freq_ent)
 
             dp = self.dur_head(h)
             dur_mean = (torch.sigmoid(dp[:, 0])
                         * (self._log_dur_hi - self._log_dur_lo)
                         + self._log_dur_lo)
             dur_std = torch.exp(dp[:, 1].clamp(-4.0, 0.0))
-            dd = torch.distributions.Normal(dur_mean, dur_std)
-            log_dur = dd.rsample().detach().clamp(self._log_dur_lo, self._log_dur_hi)
-            dur_lps.append(dd.log_prob(log_dur))
-            dur_ents.append(dd.entropy())
+            log_dur, dur_step_lp, dur_ent = sample_gaussian(
+                dur_mean, dur_std, self._log_dur_lo, self._log_dur_hi)
+            dur_lps.append(dur_step_lp)
+            dur_ents.append(dur_ent)
 
             vel = (torch.sigmoid(self.vel_head(h).squeeze(-1))
                    * (self.VEL_MAX - self.VEL_MIN) + self.VEL_MIN)

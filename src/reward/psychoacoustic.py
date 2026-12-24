@@ -28,6 +28,62 @@ def _sethares_pair(f1: float, f2: float, a1: float = 1.0, a2: float = 1.0) -> fl
     return a1 * a2 * (np.exp(-3.5 * s * fdif) - np.exp(-5.75 * s * fdif))
 
 
+def partial_layout(n_harmonics: int = 6, partials="harmonic"):
+    """Return ``(ks, amps)`` for a timbre; see ``total_dissonance``."""
+    if isinstance(partials, str):
+        if partials == "harmonic":
+            ks = np.arange(1, n_harmonics + 1, dtype=np.float64)
+            amps = 1.0 / ks
+        elif partials == "odd":
+            ks = np.arange(1, 2 * n_harmonics, 2, dtype=np.float64)
+            amps = 1.0 / ks
+        elif partials == "inharmonic":
+            ks = 2.0 ** (np.arange(n_harmonics, dtype=np.float64) / 2.0)
+            amps = 1.0 / ks
+        else:
+            raise ValueError(f"unknown partials={partials!r}")
+    elif isinstance(partials, (int, float)):
+        alpha = float(partials)
+        if not (0.0 <= alpha <= 1.0):
+            raise ValueError(f"alpha mix must be in [0, 1], got {alpha}")
+        # Keep the total partial *count* constant as α slides. The
+        # natural-harmonic side carries the even harmonics k=2,4,6 at
+        # weight α; the odd-only side substitutes additional odd
+        # partials k = 7,9,11 at weight (1-α). At α=1 we recover the
+        # harmonic series 1..n; at α=0 we recover the first n odd
+        # partials. Amplitude rolloff is 1/k as usual.
+        nh = n_harmonics
+        n_even = nh // 2
+        n_odd = nh - n_even
+        odd_ks = np.arange(1, 2 * nh, 2, dtype=np.float64)
+        even_ks = np.arange(2, 2 * n_even + 1, 2, dtype=np.float64)
+        odd_low_ks = odd_ks[:n_odd]
+        odd_high_ks = odd_ks[n_odd:]
+        ks = np.concatenate([odd_low_ks, even_ks, odd_high_ks])
+        # amplitudes
+        amps_odd_low = 1.0 / odd_low_ks
+        amps_even = alpha / even_ks
+        amps_odd_high = (1.0 - alpha) / odd_high_ks
+        amps = np.concatenate([amps_odd_low, amps_even, amps_odd_high])
+    else:
+        ks, amps = partials
+        ks = np.asarray(ks, dtype=np.float64)
+        amps = np.asarray(amps, dtype=np.float64)
+    return ks, amps
+
+
+def pairwise_dissonance(f1, f2, n_harmonics: int = 6,
+                        partials="harmonic") -> np.ndarray:
+    """Vectorised Sethares roughness: element i is the total roughness
+    between complex tones ``f1[i]`` and ``f2[i]`` (broadcasting)."""
+    ks, amps = partial_layout(n_harmonics, partials)
+    p1 = np.asarray(f1, dtype=np.float64)[..., None, None] * ks[:, None]
+    p2 = np.asarray(f2, dtype=np.float64)[..., None, None] * ks[None, :]
+    x = np.abs(p1 - p2) * 0.24 / (0.0207 * np.minimum(p1, p2) + 18.96)
+    rough = np.exp(-3.5 * x) - np.exp(-5.75 * x)
+    return (rough * (amps[:, None] * amps[None, :])).sum(axis=(-2, -1))
+
+
 def total_dissonance(f1: float, f2: float, n_harmonics: int = 6,
                      partials="harmonic") -> float:
     """
@@ -59,51 +115,7 @@ def total_dissonance(f1: float, f2: float, n_harmonics: int = 6,
                    is the array of partial frequency multipliers and
                    amps the corresponding amplitudes.
     """
-    if isinstance(partials, str):
-        if partials == "harmonic":
-            ks = np.arange(1, n_harmonics + 1, dtype=np.float64)
-            amps = 1.0 / ks
-        elif partials == "odd":
-            ks = np.arange(1, 2 * n_harmonics, 2, dtype=np.float64)
-            amps = 1.0 / ks
-        elif partials == "inharmonic":
-            ks = 2.0 ** (np.arange(n_harmonics, dtype=np.float64) / 2.0)
-            amps = 1.0 / ks
-        else:
-            raise ValueError(f"unknown partials={partials!r}")
-    elif isinstance(partials, (int, float)):
-        alpha = float(partials)
-        if not (0.0 <= alpha <= 1.0):
-            raise ValueError(f"alpha mix must be in [0, 1], got {alpha}")
-        # Keep the total partial *count* constant as α slides. The
-        # natural-harmonic side carries the even harmonics k=2,4,6 at
-        # weight α; the odd-only side substitutes additional odd
-        # partials k = 7,9,11 at weight (1-α). At α=1 we recover the
-        # harmonic series 1..n; at α=0 we recover the first 2n−1 odd
-        # partials. Amplitude rolloff is 1/k as usual.
-        nh = n_harmonics
-        even_ks = np.arange(2, 2 * nh, 2, dtype=np.float64)[: nh - (nh // 2)]
-        odd_low_ks = np.arange(1, 2 * nh, 2, dtype=np.float64)[: (nh + 1) // 2]
-        odd_high_ks = np.arange(2 * (nh // 2) + 1, 4 * nh,
-                                 2, dtype=np.float64)[: nh - (nh // 2)]
-        ks = np.concatenate([odd_low_ks, even_ks, odd_high_ks])
-        # amplitudes
-        amps_odd_low = 1.0 / odd_low_ks
-        amps_even = alpha / even_ks
-        amps_odd_high = (1.0 - alpha) / odd_high_ks
-        amps = np.concatenate([amps_odd_low, amps_even, amps_odd_high])
-    else:
-        ks, amps = partials
-        ks = np.asarray(ks, dtype=np.float64)
-        amps = np.asarray(amps, dtype=np.float64)
-
-    diss = 0.0
-    for i, ki in enumerate(ks):
-        for j, kj in enumerate(ks):
-            if amps[i] == 0 or amps[j] == 0:
-                continue
-            diss += _sethares_pair(ki * f1, kj * f2, amps[i], amps[j])
-    return diss
+    return float(pairwise_dissonance(f1, f2, n_harmonics, partials))
 
 
 def consonance_reward(f1: float, f2: float, n_harmonics: int = 6,
@@ -129,13 +141,9 @@ def chord_dissonance(freqs, n_harmonics: int = 6,
     consonant (see Phase 8 — Bohlen-Pierce).
     """
     freqs = np.asarray(freqs, dtype=np.float64)
-    n = len(freqs)
-    diss = 0.0
-    for i in range(n):
-        for j in range(i + 1, n):
-            diss += total_dissonance(float(freqs[i]), float(freqs[j]),
-                                     n_harmonics, partials=partials)
-    return diss
+    i, j = np.triu_indices(len(freqs), k=1)
+    return float(pairwise_dissonance(freqs[i], freqs[j], n_harmonics,
+                                     partials).sum())
 
 
 def voice_spread_penalty(freqs, min_semitones: float = 1.5) -> float:
@@ -176,12 +184,8 @@ def voice_leading_cost(chord_a, chord_b) -> float:
     b = np.log2(np.asarray(chord_b, dtype=np.float64))
     if len(a) != len(b):
         raise ValueError("chord_a and chord_b must have the same number of voices")
-    best = float("inf")
-    for perm in permutations(range(len(b))):
-        cost = float(np.sum((a - b[list(perm)]) ** 2))
-        if cost < best:
-            best = cost
-    return best
+    perms = np.array(list(permutations(range(len(b)))))
+    return float(((a - b[perms]) ** 2).sum(axis=1).min())
 
 
 def chord_reward(freqs, n_harmonics: int = 6, spread_weight: float = 1.0,
@@ -233,10 +237,7 @@ def sequential_consonance(freqs, n_harmonics: int = 6) -> float:
     is a reasonable physics-grounded proxy for melodic smoothness.
     """
     freqs = np.asarray(freqs, dtype=np.float64)
-    diss = 0.0
-    for i in range(len(freqs) - 1):
-        diss += total_dissonance(float(freqs[i]), float(freqs[i + 1]), n_harmonics)
-    return diss
+    return float(pairwise_dissonance(freqs[:-1], freqs[1:], n_harmonics).sum())
 
 
 def implied_fundamental_salience(freqs, n_roots: int = 200,
@@ -286,10 +287,8 @@ def implied_fundamental_salience(freqs, n_roots: int = 200,
 def melody_step_smoothness(freqs, soft_cap_semitones: float = 12.0) -> float:
     """
     Soft contour cost: zero for any step at or below `soft_cap_semitones`
-    (a perfect fifth), quadratic above. Linear absolute value beyond a
-    semitone is musically natural — small leaps are fine, just not huge
-    ones — and avoiding a target keeps the model from being forced to
-    always step in a specific interval.
+    (default: one octave), quadratic above. Leaps within the cap are free,
+    so the model is not pushed toward any specific interval size.
 
     We rely on `sequential_consonance` (Sethares between consecutive
     notes) to do most of the "smoothness" work; this term is just a
