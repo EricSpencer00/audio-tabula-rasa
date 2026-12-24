@@ -6,10 +6,10 @@
     {
       "phase": "phase1",
       "title": "1: intervals, harmonic timbre",
-      "steps": 1000,
-      "random": -0.09920012950897217,
-      "untrained": -0.2214748114347458,
-      "trained": -0.07014813274145126
+      "steps": 9000,
+      "random": -0.1777268105050052,
+      "untrained": -0.1760527742197853,
+      "trained": -0.03138734622300893
     },
     {
       "phase": "phase2_triads",
@@ -62,10 +62,10 @@
     {
       "phase": "phase8",
       "title": "8: intervals, odd partials",
-      "steps": 1000,
-      "random": -0.05084069073200226,
-      "untrained": -0.17836715281009674,
-      "trained": -0.050052039325237274
+      "steps": 9000,
+      "random": -0.13841246821737752,
+      "untrained": -0.1389251750145092,
+      "trained": -0.008494790829052287
     },
     {
       "phase": "phase8b",
@@ -78,10 +78,10 @@
     {
       "phase": "phase8c",
       "title": "8c: intervals, inharmonic partials",
-      "steps": 1000,
-      "random": -0.1800742745399475,
-      "untrained": -0.3002200424671173,
-      "trained": -0.06612804532051086
+      "steps": 9000,
+      "random": -0.23927727957138029,
+      "untrained": -0.23534757209061766,
+      "trained": -0.07167000230157672
     },
     {
       "phase": "phase11",

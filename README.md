@@ -4,7 +4,7 @@
 
 Small neural networks emit pitches, chords, rhythms and counterpoint. They are trained by REINFORCE against hand-written formulas from hearing research: sensory roughness, virtual pitch, and phase coherence. No recordings, MIDI or scores are used.
 
-The short answer so far: the networks optimise these rewards well, but the result is only loosely musical. The reward formulas and task constraints decide most of what comes out. [What the models learned](#what-the-models-learned) covers this in detail.
+The short answer so far: the networks optimise these rewards well, but most of the output is only loosely musical. The clearest positive result is about timbre: change the overtones, and the generator reliably learns a different set of intervals. [What the models learned](#what-the-models-learned) covers this in detail.
 
 🔊 Listen: [`results/pipeline/audio/`](results/pipeline/audio), or the [preview page](https://ericspencer00.github.io/audio-tabula-rasa/), which CI rebuilds on every push to `main`.
 
@@ -18,7 +18,7 @@ cd audio-tabula-rasa
 pip install -r requirements.txt
 
 python -m src.pipeline --preset smoke --out-dir /tmp/smoke   # ~20 s, checks that everything runs
-python -m src.pipeline --preset small                        # ~1.5 min on 4 cores, the committed results
+python -m src.pipeline --preset small                        # ~3 min on 4 cores, the committed results
 ```
 
 The pipeline trains 14 generators in parallel, scores each on fresh samples, and writes plots, WAVs and a report to `results/pipeline/`. `--preset full` uses larger step counts; `--seed`, `--out-dir` and `--workers` do what they say. Results depend on the seed, not on the number of workers.
@@ -33,7 +33,7 @@ python -m pytest tests/
 ## How it works
 
 ```
-latent noise → small MLP or GRU → Gaussian over log-pitch / timing → sample
+latent noise → small network → Gaussian over log-pitch / timing → sample
                       ↑                                                 │
                       └──────── REINFORCE ← psychoacoustic reward ──────┘
 ```
@@ -65,15 +65,31 @@ Mean reward over 512 fresh samples, `small` preset. "Random" means log-uniform p
 | 13: counterpoint, 3 voices | −2.68 | +6.76 | +6.76 to +6.98 |
 | 13: counterpoint, 4 voices | −8.90 | +6.56 | +6.56 to +8.12 |
 
-Rewards are on a different scale in each phase, so compare along a row only. Phases 1, 8 and 8c (single intervals) are covered below. The full table is in [`SUMMARY.md`](results/pipeline/SUMMARY.md) and descriptive statistics are in [`REPORT.txt`](results/pipeline/REPORT.txt).
+Rewards are on a different scale in each phase, so compare along a row only. Phases 1, 8 and 8c (single intervals) have their own test below. The full table is in [`SUMMARY.md`](results/pipeline/SUMMARY.md) and descriptive statistics are in [`REPORT.txt`](results/pipeline/REPORT.txt).
 
 ### What the models learned
 
-**Timbre moves the consonant intervals, in the reward itself.** With harmonic partials, roughness has local minima at 5:4, 4:3, 3:2, 5:3 and 2:1. With odd partials only, the sharp minima move to 7:5, 5:3, 9:5, 7:3 and 3:1, and the one at 2:1 becomes broad and shallow. This is Sethares' result, reproduced by the reward code (top row).
+**Timbre decides which intervals are learned** (phases 1, 8 and 8c). The generator gets a random lower note and learns the interval above it. Its reward is roughness plus a minimum spacing that rules out unison. No interval is ever named.
 
-![Roughness curves and learned intervals for three timbres](results/pipeline/phase8_bohlen_pierce/bohlen_pierce_summary.png)
+![Roughness curves, and learned intervals over the true minima, for three timbres](results/pipeline/phase8_bohlen_pierce/bohlen_pierce_summary.png)
 
-**The interval generators do not reliably find those minima** (bottom row). Across 8 seeds per timbre, the learned interval depended mostly on the seed, and 5 of 24 runs collapsed to unison. Unison has almost no roughness, and phases 1 and 8 do not forbid it. The committed odd-partial run is one of those collapses.
+Top: the reward for each set of overtones. Bottom: what was learned (blue) over the true minima of the curve (grey), which training never sees. Harmonic overtones give 5:4, 4:3, 3:2, 5:3 and 2:1. Odd overtones give 7:5, 5:3, 9:5, 7:3 and 3:1 among others, as Sethares' theory predicts.
+
+This was tested with four conditions that every run had to pass, on 8 seeds per timbre that were never used for tuning:
+
+| Condition | Runs passing | Measured | Before training |
+|---|---:|---|---|
+| No unison | 24 / 24 | 0 samples | |
+| ≥ 95% of samples within 10 cents of a minimum | 24 / 24 | 97.9–100% | 4–14% |
+| Every minimum up to the octave found, within 5 cents | 24 / 24 | 2808 / 2808 | 19% |
+| Timbre identifiable from the intervals alone | 24 / 24 | best wrong timbre matches 38% | |
+
+Reproduce it with `python scripts/timbre_experiment.py` (about 15 minutes on 4 cores). What to keep in mind:
+
+- This was the second attempt. The first recipe passed 21 of 24 runs, and each failure missed the same one-cent-wide 5:4 minimum. Both rounds are in [`results/timbre_experiment/`](results/timbre_experiment).
+- The policy is close to a lookup table: 64 latent values × 24 bins of the lower note, starting evenly spread over two octaves. Each entry climbs to a nearby minimum. Covering many intervals is therefore partly by design; *where* they end up is not.
+- Minima are checked at the centre of each lower-note bin. One very shallow odd-timbre minimum near 4.4 semitones exists only above about 435 Hz, past the last centre, and is not learned.
+- An earlier version chose both notes freely. Forbidding unison there only made it jump to the widest gap available, 110 Hz against 880 Hz, whatever the timbre.
 
 **Triads are smooth, not canonical.** Low roughness favours widely spaced voices. In the three seeds, 0%, 30% and 0.2% of triads matched a named type such as major, sus4 or augmented.
 
@@ -128,6 +144,7 @@ src/train/          one trainer and one plot module per phase
 src/render/         synthesis, instruments, song arrangement
 src/analysis/       report, audio features, external judges
 results/pipeline/   current results
+results/timbre_experiment/   the held-out timbre test
 results/ (others)   earlier runs, see below
 ```
 
@@ -135,7 +152,7 @@ Each phase also runs alone, for example `python -m src.train.melody_train --step
 
 ### Earlier results
 
-Everything under `results/` except `results/pipeline/` comes from older code and is kept for reference. Those runs used a policy gradient that was wrong in two ways:
+Everything under `results/` except `results/pipeline/` and `results/timbre_experiment/` comes from older code and is kept for reference. Those runs used a policy gradient that was wrong in two ways:
 
 - The triad, progression, melody and cadence trainers gave the policy mean no gradient, except on samples that hit the frequency limits.
 - All pitch generators scored clamped samples as if the policy had drawn them.
@@ -144,7 +161,7 @@ Fixing this raised the best reward from +2.45 to +3.16 for melodies (1500 steps)
 
 ## Open problems
 
-- Forbid unison in phases 1 and 8, so the timbre comparison tests the generators and not only the reward curve.
+- Carry the phase 1 approach over to chords, where triads still depend on the seed.
 - Let the rhythm model choose its number of onsets, so that tempo is actually learned.
 - Reward variety across samples, not only within one.
 - Generate audio directly rather than note parameters.

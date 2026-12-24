@@ -1,400 +1,1730 @@
 [
   {
     "step": 0,
-    "mean_reward": -0.30243155360221863,
-    "median_ratio": 1.0568923950195312,
+    "mean_reward": -0.202569028378156,
+    "median_ratio": 2.061323606191289,
     "top_intervals": [
       [
-        "minor_second",
-        124
+        "wider than an octave",
+        529
       ],
       [
-        "major_second",
-        30
+        "major_seventh",
+        46
       ],
       [
-        "unison",
-        24
-      ]
-    ]
-  },
-  {
-    "step": 50,
-    "mean_reward": -0.2648909091949463,
-    "median_ratio": 1.0354208946228027,
-    "top_intervals": [
-      [
-        "unison",
-        87
-      ],
-      [
-        "minor_second",
-        70
-      ],
-      [
-        "major_second",
-        13
+        "major_third",
+        37
       ]
     ]
   },
   {
     "step": 100,
-    "mean_reward": -0.2725347876548767,
-    "median_ratio": 1.0518832206726074,
+    "mean_reward": -0.17821568864348586,
+    "median_ratio": 2.0513318439990122,
     "top_intervals": [
       [
-        "minor_second",
-        82
+        "wider than an octave",
+        515
       ],
       [
-        "unison",
+        "octave",
+        51
+      ],
+      [
+        "minor_seventh",
         49
-      ],
-      [
-        "major_second",
-        32
-      ]
-    ]
-  },
-  {
-    "step": 150,
-    "mean_reward": -0.22951173782348633,
-    "median_ratio": 1.1076507568359375,
-    "top_intervals": [
-      [
-        "major_second",
-        58
-      ],
-      [
-        "minor_second",
-        52
-      ],
-      [
-        "minor_third",
-        28
       ]
     ]
   },
   {
     "step": 200,
-    "mean_reward": -0.20569053292274475,
-    "median_ratio": 1.156651496887207,
+    "mean_reward": -0.15341885528757734,
+    "median_ratio": 2.031526596604544,
     "top_intervals": [
       [
-        "minor_third",
-        38
+        "wider than an octave",
+        510
       ],
       [
-        "major_second",
-        36
+        "octave",
+        76
       ],
-      [
-        "major_third",
-        31
-      ]
-    ]
-  },
-  {
-    "step": 250,
-    "mean_reward": -0.19622880220413208,
-    "median_ratio": 1.2259382009506226,
-    "top_intervals": [
       [
         "minor_third",
-        39
-      ],
-      [
-        "major_third",
-        35
-      ],
-      [
-        "perfect_fourth",
-        32
+        54
       ]
     ]
   },
   {
     "step": 300,
-    "mean_reward": -0.21714946627616882,
-    "median_ratio": 1.1216778755187988,
+    "mean_reward": -0.14057072756435823,
+    "median_ratio": 2.0011977188123757,
     "top_intervals": [
       [
-        "minor_second",
-        48
+        "wider than an octave",
+        485
       ],
       [
-        "major_second",
-        36
+        "octave",
+        70
       ],
       [
-        "minor_third",
-        32
-      ]
-    ]
-  },
-  {
-    "step": 350,
-    "mean_reward": -0.2102748304605484,
-    "median_ratio": 1.1642818450927734,
-    "top_intervals": [
-      [
-        "major_second",
-        37
-      ],
-      [
-        "minor_third",
-        34
-      ],
-      [
-        "minor_second",
-        31
+        "tritone",
+        57
       ]
     ]
   },
   {
     "step": 400,
-    "mean_reward": -0.1992182731628418,
-    "median_ratio": 1.2454239130020142,
+    "mean_reward": -0.12053357162318121,
+    "median_ratio": 1.9995604038508177,
     "top_intervals": [
       [
-        "major_third",
-        38
+        "wider than an octave",
+        457
       ],
       [
-        "perfect_fourth",
-        32
+        "tritone",
+        73
       ],
       [
-        "minor_third",
-        31
-      ]
-    ]
-  },
-  {
-    "step": 450,
-    "mean_reward": -0.2022859901189804,
-    "median_ratio": 1.2361973524093628,
-    "top_intervals": [
-      [
-        "major_third",
-        30
-      ],
-      [
-        "minor_second",
-        27
-      ],
-      [
-        "minor_third",
-        23
+        "octave",
+        65
       ]
     ]
   },
   {
     "step": 500,
-    "mean_reward": -0.20301292836666107,
-    "median_ratio": 1.1801754236221313,
+    "mean_reward": -0.10763534444925812,
+    "median_ratio": 2.000085330704094,
     "top_intervals": [
       [
-        "minor_third",
-        35
-      ],
-      [
-        "major_second",
-        29
-      ],
-      [
-        "major_third",
-        26
-      ]
-    ]
-  },
-  {
-    "step": 550,
-    "mean_reward": -0.20562800765037537,
-    "median_ratio": 1.220597743988037,
-    "top_intervals": [
-      [
-        "major_third",
-        45
+        "wider than an octave",
+        490
       ],
       [
         "minor_third",
-        38
+        65
       ],
       [
-        "perfect_fourth",
-        28
+        "major_third",
+        63
       ]
     ]
   },
   {
     "step": 600,
-    "mean_reward": -0.1959277242422104,
-    "median_ratio": 1.2546314001083374,
+    "mean_reward": -0.10167149148411489,
+    "median_ratio": 2.0001224607914123,
     "top_intervals": [
       [
-        "major_third",
-        50
-      ],
-      [
-        "perfect_fourth",
-        37
+        "wider than an octave",
+        487
       ],
       [
         "minor_third",
-        35
-      ]
-    ]
-  },
-  {
-    "step": 650,
-    "mean_reward": -0.1980934888124466,
-    "median_ratio": 1.277315378189087,
-    "top_intervals": [
-      [
-        "major_third",
-        37
+        75
       ],
       [
-        "perfect_fourth",
-        35
-      ],
-      [
-        "minor_third",
-        35
+        "octave",
+        66
       ]
     ]
   },
   {
     "step": 700,
-    "mean_reward": -0.17476661503314972,
-    "median_ratio": 1.4369231462478638,
+    "mean_reward": -0.0839325342103083,
+    "median_ratio": 2.0005370542109726,
     "top_intervals": [
       [
-        "tritone",
-        32
+        "wider than an octave",
+        510
       ],
-      [
-        "perfect_fourth",
-        23
-      ],
-      [
-        "perfect_fifth",
-        20
-      ]
-    ]
-  },
-  {
-    "step": 750,
-    "mean_reward": -0.1491224467754364,
-    "median_ratio": 1.7124677896499634,
-    "top_intervals": [
       [
         "octave",
-        19
-      ],
-      [
-        "minor_sixth",
-        18
+        71
       ],
       [
         "tritone",
-        15
+        69
       ]
     ]
   },
   {
     "step": 800,
-    "mean_reward": -0.1422128975391388,
-    "median_ratio": 1.8029839992523193,
+    "mean_reward": -0.08413072886030284,
+    "median_ratio": 2.267123013754339,
     "top_intervals": [
       [
-        "minor_sixth",
-        22
+        "wider than an octave",
+        519
       ],
       [
-        "major_sixth",
-        19
+        "minor_third",
+        72
       ],
       [
-        "perfect_fifth",
-        19
-      ]
-    ]
-  },
-  {
-    "step": 850,
-    "mean_reward": -0.10263605415821075,
-    "median_ratio": 2.3259825706481934,
-    "top_intervals": [
-      [
-        "major_seventh",
-        15
-      ],
-      [
-        "minor_seventh",
-        13
-      ],
-      [
-        "minor_sixth",
-        12
+        "octave",
+        63
       ]
     ]
   },
   {
     "step": 900,
-    "mean_reward": -0.07904232293367386,
-    "median_ratio": 2.7042455673217773,
+    "mean_reward": -0.08249567704222979,
+    "median_ratio": 2.000242119333836,
     "top_intervals": [
       [
+        "wider than an octave",
+        496
+      ],
+      [
+        "minor_third",
+        84
+      ],
+      [
         "octave",
-        11
-      ],
-      [
-        "major_seventh",
-        8
-      ],
-      [
-        "minor_seventh",
-        6
+        68
       ]
     ]
   },
   {
-    "step": 950,
-    "mean_reward": -0.07689131796360016,
-    "median_ratio": 2.982379198074341,
+    "step": 1000,
+    "mean_reward": -0.08211606380489407,
+    "median_ratio": 2.0002893897343457,
     "top_intervals": [
       [
-        "major_seventh",
-        5
+        "wider than an octave",
+        501
       ],
       [
-        "octave",
-        3
+        "minor_third",
+        67
       ],
       [
-        "non-musical (ratio=3.349)",
-        3
+        "major_third",
+        64
       ]
     ]
   },
   {
-    "step": 999,
-    "mean_reward": -0.06377527117729187,
-    "median_ratio": 3.347010374069214,
+    "step": 1100,
+    "mean_reward": -0.07814593943166293,
+    "median_ratio": 2.313180521908297,
     "top_intervals": [
       [
+        "wider than an octave",
+        515
+      ],
+      [
+        "minor_third",
+        81
+      ],
+      [
         "octave",
-        6
+        74
+      ]
+    ]
+  },
+  {
+    "step": 1200,
+    "mean_reward": -0.08273468978844337,
+    "median_ratio": 2.0000809786309333,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        488
       ],
       [
-        "non-musical (ratio=3.616)",
-        2
+        "minor_third",
+        112
       ],
       [
-        "non-musical (ratio=3.297)",
-        2
+        "tritone",
+        74
+      ]
+    ]
+  },
+  {
+    "step": 1300,
+    "mean_reward": -0.08055284985741733,
+    "median_ratio": 2.0001260416337487,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        490
+      ],
+      [
+        "minor_third",
+        90
+      ],
+      [
+        "octave",
+        68
+      ]
+    ]
+  },
+  {
+    "step": 1400,
+    "mean_reward": -0.07694880813008495,
+    "median_ratio": 2.3691900714974703,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        516
+      ],
+      [
+        "minor_third",
+        95
+      ],
+      [
+        "tritone",
+        73
+      ]
+    ]
+  },
+  {
+    "step": 1500,
+    "mean_reward": -0.07647175187823285,
+    "median_ratio": 2.0002445437041705,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        510
+      ],
+      [
+        "minor_third",
+        112
+      ],
+      [
+        "tritone",
+        64
+      ]
+    ]
+  },
+  {
+    "step": 1600,
+    "mean_reward": -0.076476022395928,
+    "median_ratio": 2.0002130304095624,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        498
+      ],
+      [
+        "minor_third",
+        134
+      ],
+      [
+        "octave",
+        84
+      ]
+    ]
+  },
+  {
+    "step": 1700,
+    "mean_reward": -0.07753831354008636,
+    "median_ratio": 2.000327735814138,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        507
+      ],
+      [
+        "minor_third",
+        102
+      ],
+      [
+        "major_third",
+        80
+      ]
+    ]
+  },
+  {
+    "step": 1800,
+    "mean_reward": -0.07673196380036522,
+    "median_ratio": 2.4127739386543157,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        513
+      ],
+      [
+        "minor_third",
+        105
+      ],
+      [
+        "octave",
+        73
+      ]
+    ]
+  },
+  {
+    "step": 1900,
+    "mean_reward": -0.07627831170114273,
+    "median_ratio": 2.413858861139171,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        518
+      ],
+      [
+        "minor_third",
+        131
+      ],
+      [
+        "octave",
+        65
+      ]
+    ]
+  },
+  {
+    "step": 2000,
+    "mean_reward": -0.07923628569650275,
+    "median_ratio": 2.000106815361968,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        488
+      ],
+      [
+        "minor_third",
+        116
+      ],
+      [
+        "major_third",
+        87
+      ]
+    ]
+  },
+  {
+    "step": 2100,
+    "mean_reward": -0.07678426789858216,
+    "median_ratio": 2.0002425600959883,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        501
+      ],
+      [
+        "minor_third",
+        124
+      ],
+      [
+        "major_third",
+        78
+      ]
+    ]
+  },
+  {
+    "step": 2200,
+    "mean_reward": -0.07576639596435134,
+    "median_ratio": 1.9999999449137404,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        482
+      ],
+      [
+        "minor_third",
+        116
+      ],
+      [
+        "tritone",
+        70
+      ]
+    ]
+  },
+  {
+    "step": 2300,
+    "mean_reward": -0.07701392631203494,
+    "median_ratio": 2.4139030079566908,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        524
+      ],
+      [
+        "minor_third",
+        116
+      ],
+      [
+        "major_third",
+        75
+      ]
+    ]
+  },
+  {
+    "step": 2400,
+    "mean_reward": -0.07980172523218948,
+    "median_ratio": 2.000106539953336,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        497
+      ],
+      [
+        "minor_third",
+        116
+      ],
+      [
+        "major_third",
+        86
+      ]
+    ]
+  },
+  {
+    "step": 2500,
+    "mean_reward": -0.07778997063889877,
+    "median_ratio": 2.000135627289848,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        499
+      ],
+      [
+        "minor_third",
+        115
+      ],
+      [
+        "major_third",
+        87
+      ]
+    ]
+  },
+  {
+    "step": 2600,
+    "mean_reward": -0.08047325654969581,
+    "median_ratio": 2.00010378545225,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        492
+      ],
+      [
+        "minor_third",
+        123
+      ],
+      [
+        "major_third",
+        100
+      ]
+    ]
+  },
+  {
+    "step": 2700,
+    "mean_reward": -0.07853213698872166,
+    "median_ratio": 2.000230219274445,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        501
+      ],
+      [
+        "minor_third",
+        102
+      ],
+      [
+        "major_third",
+        93
+      ]
+    ]
+  },
+  {
+    "step": 2800,
+    "mean_reward": -0.07810535629552197,
+    "median_ratio": 2.0001755129378465,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        498
+      ],
+      [
+        "minor_third",
+        113
+      ],
+      [
+        "major_third",
+        93
+      ]
+    ]
+  },
+  {
+    "step": 2900,
+    "mean_reward": -0.07695161705157426,
+    "median_ratio": 2.000292695423773,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        503
+      ],
+      [
+        "minor_third",
+        103
+      ],
+      [
+        "major_third",
+        90
+      ]
+    ]
+  },
+  {
+    "step": 3000,
+    "mean_reward": -0.07626910453908284,
+    "median_ratio": 2.413369179570153,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        516
+      ],
+      [
+        "minor_third",
+        110
+      ],
+      [
+        "major_third",
+        84
+      ]
+    ]
+  },
+  {
+    "step": 3100,
+    "mean_reward": -0.07852927710353257,
+    "median_ratio": 2.000177110582566,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        499
+      ],
+      [
+        "minor_third",
+        106
+      ],
+      [
+        "major_third",
+        99
+      ]
+    ]
+  },
+  {
+    "step": 3200,
+    "mean_reward": -0.08051235895811562,
+    "median_ratio": 1.99998507164567,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        479
+      ],
+      [
+        "minor_third",
+        118
+      ],
+      [
+        "major_third",
+        101
+      ]
+    ]
+  },
+  {
+    "step": 3300,
+    "mean_reward": -0.07668838770258593,
+    "median_ratio": 2.0002362794954447,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        502
+      ],
+      [
+        "minor_third",
+        118
+      ],
+      [
+        "major_third",
+        82
+      ]
+    ]
+  },
+  {
+    "step": 3400,
+    "mean_reward": -0.07808232067345645,
+    "median_ratio": 2.0001511076726666,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        496
+      ],
+      [
+        "minor_third",
+        112
+      ],
+      [
+        "major_third",
+        89
+      ]
+    ]
+  },
+  {
+    "step": 3500,
+    "mean_reward": -0.07648490775024847,
+    "median_ratio": 2.000103014205778,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        486
+      ],
+      [
+        "major_third",
+        94
+      ],
+      [
+        "minor_third",
+        86
+      ]
+    ]
+  },
+  {
+    "step": 3600,
+    "mean_reward": -0.08154310258437467,
+    "median_ratio": 2.413910653794627,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        521
+      ],
+      [
+        "minor_third",
+        123
+      ],
+      [
+        "major_third",
+        107
+      ]
+    ]
+  },
+  {
+    "step": 3700,
+    "mean_reward": -0.07800778437812719,
+    "median_ratio": 2.000070897439305,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        491
+      ],
+      [
+        "minor_third",
+        109
+      ],
+      [
+        "major_third",
+        92
+      ]
+    ]
+  },
+  {
+    "step": 3800,
+    "mean_reward": -0.08129369774408057,
+    "median_ratio": 1.9999626517782172,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        482
+      ],
+      [
+        "minor_third",
+        111
+      ],
+      [
+        "major_third",
+        102
+      ]
+    ]
+  },
+  {
+    "step": 3900,
+    "mean_reward": -0.07310426551929403,
+    "median_ratio": 2.4143981843613265,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        525
+      ],
+      [
+        "minor_third",
+        98
+      ],
+      [
+        "major_third",
+        80
+      ]
+    ]
+  },
+  {
+    "step": 4000,
+    "mean_reward": -0.07824680260885415,
+    "median_ratio": 2.000099323241292,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        495
+      ],
+      [
+        "minor_third",
+        115
+      ],
+      [
+        "major_third",
+        89
+      ]
+    ]
+  },
+  {
+    "step": 4100,
+    "mean_reward": -0.07705284579099615,
+    "median_ratio": 2.000075690133911,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        488
+      ],
+      [
+        "minor_third",
+        105
+      ],
+      [
+        "major_third",
+        90
+      ]
+    ]
+  },
+  {
+    "step": 4200,
+    "mean_reward": -0.08332971526487018,
+    "median_ratio": 2.000123727856633,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        493
+      ],
+      [
+        "major_third",
+        117
+      ],
+      [
+        "minor_third",
+        106
+      ]
+    ]
+  },
+  {
+    "step": 4300,
+    "mean_reward": -0.07654635074922411,
+    "median_ratio": 2.41373666455719,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        523
+      ],
+      [
+        "minor_third",
+        104
+      ],
+      [
+        "major_third",
+        88
+      ]
+    ]
+  },
+  {
+    "step": 4400,
+    "mean_reward": -0.07850819936778777,
+    "median_ratio": 2.0000990478466685,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        491
+      ],
+      [
+        "minor_third",
+        111
+      ],
+      [
+        "major_third",
+        92
+      ]
+    ]
+  },
+  {
+    "step": 4500,
+    "mean_reward": -0.08047416444742961,
+    "median_ratio": 2.000063185086164,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        494
+      ],
+      [
+        "minor_third",
+        117
+      ],
+      [
+        "major_third",
+        95
+      ]
+    ]
+  },
+  {
+    "step": 4600,
+    "mean_reward": -0.0797728758574728,
+    "median_ratio": 2.000047374856292,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        490
+      ],
+      [
+        "minor_third",
+        117
+      ],
+      [
+        "major_third",
+        103
+      ]
+    ]
+  },
+  {
+    "step": 4700,
+    "mean_reward": -0.07915889601638754,
+    "median_ratio": 2.0000733213272786,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        484
+      ],
+      [
+        "minor_third",
+        116
+      ],
+      [
+        "major_third",
+        96
+      ]
+    ]
+  },
+  {
+    "step": 4800,
+    "mean_reward": -0.08130612280422439,
+    "median_ratio": 1.9998818982719653,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        461
+      ],
+      [
+        "minor_third",
+        133
+      ],
+      [
+        "major_third",
+        93
+      ]
+    ]
+  },
+  {
+    "step": 4900,
+    "mean_reward": -0.07963909836844185,
+    "median_ratio": 2.000261457091292,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        504
+      ],
+      [
+        "minor_third",
+        118
+      ],
+      [
+        "major_third",
+        89
+      ]
+    ]
+  },
+  {
+    "step": 5000,
+    "mean_reward": -0.0807963974217708,
+    "median_ratio": 2.000172758398131,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        497
+      ],
+      [
+        "minor_third",
+        110
+      ],
+      [
+        "major_third",
+        105
+      ]
+    ]
+  },
+  {
+    "step": 5100,
+    "mean_reward": -0.07347810003997579,
+    "median_ratio": 2.4137701158381315,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        518
+      ],
+      [
+        "minor_third",
+        111
+      ],
+      [
+        "major_third",
+        81
+      ]
+    ]
+  },
+  {
+    "step": 5200,
+    "mean_reward": -0.07599148287611376,
+    "median_ratio": 2.000101471702413,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        486
+      ],
+      [
+        "major_third",
+        97
+      ],
+      [
+        "minor_third",
+        95
+      ]
+    ]
+  },
+  {
+    "step": 5300,
+    "mean_reward": -0.0810739506602583,
+    "median_ratio": 1.9998872964254844,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        460
+      ],
+      [
+        "major_third",
+        105
+      ],
+      [
+        "minor_third",
+        101
+      ]
+    ]
+  },
+  {
+    "step": 5400,
+    "mean_reward": -0.07863580508005791,
+    "median_ratio": 2.0000352005132553,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        490
+      ],
+      [
+        "minor_third",
+        102
+      ],
+      [
+        "major_third",
+        97
+      ]
+    ]
+  },
+  {
+    "step": 5500,
+    "mean_reward": -0.07530813785871451,
+    "median_ratio": 2.0000409846933764,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        475
+      ],
+      [
+        "minor_third",
+        119
+      ],
+      [
+        "octave",
+        84
+      ]
+    ]
+  },
+  {
+    "step": 5600,
+    "mean_reward": -0.07906400175256098,
+    "median_ratio": 2.000112159056631,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        500
+      ],
+      [
+        "minor_third",
+        99
+      ],
+      [
+        "major_third",
+        98
+      ]
+    ]
+  },
+  {
+    "step": 5700,
+    "mean_reward": -0.08187966016352091,
+    "median_ratio": 2.0000405990815264,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        480
+      ],
+      [
+        "minor_third",
+        124
+      ],
+      [
+        "major_third",
+        94
+      ]
+    ]
+  },
+  {
+    "step": 5800,
+    "mean_reward": -0.07965532574034674,
+    "median_ratio": 2.0000782792994656,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        492
+      ],
+      [
+        "major_third",
+        102
+      ],
+      [
+        "minor_third",
+        102
+      ]
+    ]
+  },
+  {
+    "step": 5900,
+    "mean_reward": -0.07764211709466178,
+    "median_ratio": 2.413273860738903,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        513
+      ],
+      [
+        "major_third",
+        112
+      ],
+      [
+        "minor_third",
+        95
+      ]
+    ]
+  },
+  {
+    "step": 6000,
+    "mean_reward": -0.07981940953156635,
+    "median_ratio": 2.000236444804389,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        510
+      ],
+      [
+        "minor_third",
+        124
+      ],
+      [
+        "major_third",
+        100
+      ]
+    ]
+  },
+  {
+    "step": 6100,
+    "mean_reward": -0.08116809017223592,
+    "median_ratio": 2.0001727032856937,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        506
+      ],
+      [
+        "minor_third",
+        114
+      ],
+      [
+        "major_third",
+        103
+      ]
+    ]
+  },
+  {
+    "step": 6200,
+    "mean_reward": -0.07760395509354914,
+    "median_ratio": 2.0000531039836646,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        489
+      ],
+      [
+        "minor_third",
+        98
+      ],
+      [
+        "major_third",
+        95
+      ]
+    ]
+  },
+  {
+    "step": 6300,
+    "mean_reward": -0.0784329632336401,
+    "median_ratio": 2.00018410720984,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        509
+      ],
+      [
+        "minor_third",
+        117
+      ],
+      [
+        "major_third",
+        98
+      ]
+    ]
+  },
+  {
+    "step": 6400,
+    "mean_reward": -0.0811131590633665,
+    "median_ratio": 2.000022916077481,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        482
+      ],
+      [
+        "minor_third",
+        121
+      ],
+      [
+        "major_third",
+        92
+      ]
+    ]
+  },
+  {
+    "step": 6500,
+    "mean_reward": -0.07945723679125546,
+    "median_ratio": 2.0000580619104302,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        486
+      ],
+      [
+        "minor_third",
+        113
+      ],
+      [
+        "major_third",
+        96
+      ]
+    ]
+  },
+  {
+    "step": 6600,
+    "mean_reward": -0.07231039633777056,
+    "median_ratio": 2.2067446448016157,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        512
+      ],
+      [
+        "minor_third",
+        96
+      ],
+      [
+        "major_third",
+        79
+      ]
+    ]
+  },
+  {
+    "step": 6700,
+    "mean_reward": -0.07828217355482082,
+    "median_ratio": 2.0001738601990375,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        504
+      ],
+      [
+        "minor_third",
+        112
+      ],
+      [
+        "major_third",
+        90
+      ]
+    ]
+  },
+  {
+    "step": 6800,
+    "mean_reward": -0.0698792248045772,
+    "median_ratio": 2.4137454397329763,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        518
+      ],
+      [
+        "minor_third",
+        103
+      ],
+      [
+        "major_third",
+        69
+      ]
+    ]
+  },
+  {
+    "step": 6900,
+    "mean_reward": -0.08040089638353026,
+    "median_ratio": 1.9999940506810883,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        477
+      ],
+      [
+        "minor_third",
+        114
+      ],
+      [
+        "major_third",
+        93
+      ]
+    ]
+  },
+  {
+    "step": 7000,
+    "mean_reward": -0.08037711927339927,
+    "median_ratio": 2.000062909645398,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        481
+      ],
+      [
+        "minor_third",
+        115
+      ],
+      [
+        "major_third",
+        94
+      ]
+    ]
+  },
+  {
+    "step": 7100,
+    "mean_reward": -0.0819154099678108,
+    "median_ratio": 1.999977800308923,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        475
+      ],
+      [
+        "minor_third",
+        125
+      ],
+      [
+        "major_third",
+        99
+      ]
+    ]
+  },
+  {
+    "step": 7200,
+    "mean_reward": -0.07610842874781157,
+    "median_ratio": 2.0000892419406657,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        491
+      ],
+      [
+        "minor_third",
+        107
+      ],
+      [
+        "major_third",
+        78
+      ]
+    ]
+  },
+  {
+    "step": 7300,
+    "mean_reward": -0.07313001467473298,
+    "median_ratio": 2.4148005443197613,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        532
+      ],
+      [
+        "minor_third",
+        95
+      ],
+      [
+        "major_third",
+        85
+      ]
+    ]
+  },
+  {
+    "step": 7400,
+    "mean_reward": -0.08164856927591715,
+    "median_ratio": 2.413843901976848,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        525
+      ],
+      [
+        "minor_third",
+        128
+      ],
+      [
+        "major_third",
+        100
+      ]
+    ]
+  },
+  {
+    "step": 7500,
+    "mean_reward": -0.0791899102655846,
+    "median_ratio": 2.0002135262623373,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        511
+      ],
+      [
+        "major_third",
+        96
+      ],
+      [
+        "minor_third",
+        93
+      ]
+    ]
+  },
+  {
+    "step": 7600,
+    "mean_reward": -0.07528421235537079,
+    "median_ratio": 2.4134013520786763,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        517
+      ],
+      [
+        "minor_third",
+        97
+      ],
+      [
+        "major_third",
+        92
+      ]
+    ]
+  },
+  {
+    "step": 7700,
+    "mean_reward": -0.0782646460379448,
+    "median_ratio": 2.000140695586361,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        503
+      ],
+      [
+        "minor_third",
+        114
+      ],
+      [
+        "major_third",
+        82
+      ]
+    ]
+  },
+  {
+    "step": 7800,
+    "mean_reward": -0.08073760908643113,
+    "median_ratio": 2.000000000004855,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        482
+      ],
+      [
+        "minor_third",
+        116
+      ],
+      [
+        "major_third",
+        97
+      ]
+    ]
+  },
+  {
+    "step": 7900,
+    "mean_reward": -0.07343692869793024,
+    "median_ratio": 2.4147240574793982,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        529
+      ],
+      [
+        "minor_third",
+        112
+      ],
+      [
+        "major_third",
+        74
+      ]
+    ]
+  },
+  {
+    "step": 8000,
+    "mean_reward": -0.07897634318759182,
+    "median_ratio": 2.000113371002827,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        502
+      ],
+      [
+        "minor_third",
+        124
+      ],
+      [
+        "major_third",
+        95
+      ]
+    ]
+  },
+  {
+    "step": 8100,
+    "mean_reward": -0.07866525481034478,
+    "median_ratio": 2.000073156062327,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        496
+      ],
+      [
+        "minor_third",
+        114
+      ],
+      [
+        "major_third",
+        89
+      ]
+    ]
+  },
+  {
+    "step": 8200,
+    "mean_reward": -0.07922627130638635,
+    "median_ratio": 2.4133130778451193,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        514
+      ],
+      [
+        "minor_third",
+        114
+      ],
+      [
+        "major_third",
+        95
+      ]
+    ]
+  },
+  {
+    "step": 8300,
+    "mean_reward": -0.07803288994127175,
+    "median_ratio": 2.000044014509,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        491
+      ],
+      [
+        "minor_third",
+        102
+      ],
+      [
+        "major_third",
+        96
+      ]
+    ]
+  },
+  {
+    "step": 8400,
+    "mean_reward": -0.07797537146123004,
+    "median_ratio": 2.000072439913076,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        489
+      ],
+      [
+        "minor_third",
+        109
+      ],
+      [
+        "major_third",
+        94
+      ]
+    ]
+  },
+  {
+    "step": 8500,
+    "mean_reward": -0.07397913791831812,
+    "median_ratio": 2.4146717818152013,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        529
+      ],
+      [
+        "minor_third",
+        114
+      ],
+      [
+        "major_third",
+        81
+      ]
+    ]
+  },
+  {
+    "step": 8600,
+    "mean_reward": -0.07443312602123828,
+    "median_ratio": 2.0000679226705493,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        488
+      ],
+      [
+        "minor_third",
+        89
+      ],
+      [
+        "major_third",
+        84
+      ]
+    ]
+  },
+  {
+    "step": 8700,
+    "mean_reward": -0.08294733107649861,
+    "median_ratio": 1.9999721815696734,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        488
+      ],
+      [
+        "minor_third",
+        114
+      ],
+      [
+        "major_third",
+        105
+      ]
+    ]
+  },
+  {
+    "step": 8800,
+    "mean_reward": -0.07777476342831532,
+    "median_ratio": 2.0000370734838855,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        490
+      ],
+      [
+        "minor_third",
+        108
+      ],
+      [
+        "major_third",
+        89
+      ]
+    ]
+  },
+  {
+    "step": 8900,
+    "mean_reward": -0.07604111782541399,
+    "median_ratio": 2.000112599760743,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        502
+      ],
+      [
+        "minor_third",
+        103
+      ],
+      [
+        "major_third",
+        97
+      ]
+    ]
+  },
+  {
+    "step": 8999,
+    "mean_reward": -0.07590832473250221,
+    "median_ratio": 2.0001950704147076,
+    "top_intervals": [
+      [
+        "wider than an octave",
+        505
+      ],
+      [
+        "minor_third",
+        123
+      ],
+      [
+        "major_third",
+        84
       ]
     ]
   }
