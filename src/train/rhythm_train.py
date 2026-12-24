@@ -2,7 +2,7 @@
 REINFORCE training loop for Phase 4 — rhythm.
 
 A rhythm generator outputs N onset times via cumulative-sum of a soft-
-positive IOI policy. The reward is autocorrelation-peak entrainment in
+positive IOI policy. The reward is phase coherence over candidate periods in
 the musical tempo lag window (Large–Kolen-inspired) plus a sparsity /
 min-IOI guard. The model is expected to converge on a roughly periodic
 pulse train.

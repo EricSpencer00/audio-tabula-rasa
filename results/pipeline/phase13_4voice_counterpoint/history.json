@@ -1,0 +1,121 @@
+[
+  {
+    "step": 0,
+    "mean_reward": -16.686126708984375,
+    "mean_vert_diss": 2.5139984574004455,
+    "mean_voice_crossings": 4.8203125,
+    "mean_shared_tonal": 0.5079465152869214
+  },
+  {
+    "step": 50,
+    "mean_reward": -15.333337783813477,
+    "mean_vert_diss": 2.609808971896437,
+    "mean_voice_crossings": 4.7734375,
+    "mean_shared_tonal": 0.4728691199108246
+  },
+  {
+    "step": 100,
+    "mean_reward": -10.643228530883789,
+    "mean_vert_diss": 2.6502219737452983,
+    "mean_voice_crossings": 4.078125,
+    "mean_shared_tonal": 0.3996643978491133
+  },
+  {
+    "step": 150,
+    "mean_reward": -3.1471571922302246,
+    "mean_vert_diss": 2.3297371543662133,
+    "mean_voice_crossings": 2.3828125,
+    "mean_shared_tonal": 0.3681839188825785
+  },
+  {
+    "step": 200,
+    "mean_reward": 3.3005213737487793,
+    "mean_vert_diss": 1.9367457810299273,
+    "mean_voice_crossings": 0.453125,
+    "mean_shared_tonal": 0.380824207708237
+  },
+  {
+    "step": 250,
+    "mean_reward": 5.444225311279297,
+    "mean_vert_diss": 1.6910863957372926,
+    "mean_voice_crossings": 0.0859375,
+    "mean_shared_tonal": 0.39573206072477307
+  },
+  {
+    "step": 300,
+    "mean_reward": 5.850619316101074,
+    "mean_vert_diss": 1.6677105817908067,
+    "mean_voice_crossings": 0.046875,
+    "mean_shared_tonal": 0.3986286588954171
+  },
+  {
+    "step": 350,
+    "mean_reward": 5.898311614990234,
+    "mean_vert_diss": 1.652732983022203,
+    "mean_voice_crossings": 0.015625,
+    "mean_shared_tonal": 0.40423896657281627
+  },
+  {
+    "step": 400,
+    "mean_reward": 6.301569938659668,
+    "mean_vert_diss": 1.626464721303725,
+    "mean_voice_crossings": 0.0078125,
+    "mean_shared_tonal": 0.40578125267625
+  },
+  {
+    "step": 450,
+    "mean_reward": 6.287873268127441,
+    "mean_vert_diss": 1.6397735356311693,
+    "mean_voice_crossings": 0.0390625,
+    "mean_shared_tonal": 0.4085567965230958
+  },
+  {
+    "step": 500,
+    "mean_reward": 6.460174560546875,
+    "mean_vert_diss": 1.61071694885498,
+    "mean_voice_crossings": 0.0234375,
+    "mean_shared_tonal": 0.41520962456206834
+  },
+  {
+    "step": 550,
+    "mean_reward": 6.40686559677124,
+    "mean_vert_diss": 1.5977008649933286,
+    "mean_voice_crossings": 0.0078125,
+    "mean_shared_tonal": 0.4206755255339003
+  },
+  {
+    "step": 600,
+    "mean_reward": 6.685563087463379,
+    "mean_vert_diss": 1.6364074264000528,
+    "mean_voice_crossings": 0.015625,
+    "mean_shared_tonal": 0.4066064339861437
+  },
+  {
+    "step": 650,
+    "mean_reward": 6.633844375610352,
+    "mean_vert_diss": 1.5767040167263513,
+    "mean_voice_crossings": 0.0234375,
+    "mean_shared_tonal": 0.4096626811564214
+  },
+  {
+    "step": 700,
+    "mean_reward": 6.420367240905762,
+    "mean_vert_diss": 1.5362310839877287,
+    "mean_voice_crossings": 0.015625,
+    "mean_shared_tonal": 0.41454262973399697
+  },
+  {
+    "step": 750,
+    "mean_reward": 6.9393630027771,
+    "mean_vert_diss": 1.5044362060784997,
+    "mean_voice_crossings": 0.0,
+    "mean_shared_tonal": 0.40888677691203745
+  },
+  {
+    "step": 799,
+    "mean_reward": 6.188267707824707,
+    "mean_vert_diss": 1.5382599268801722,
+    "mean_voice_crossings": 0.0703125,
+    "mean_shared_tonal": 0.4003970165390779
+  }
+]

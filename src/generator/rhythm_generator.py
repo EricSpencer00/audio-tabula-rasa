@@ -14,6 +14,8 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
+from src.generator.policy import sample_gaussian
+
 
 class RhythmGenerator(nn.Module):
     def __init__(self, latent_dim: int = 16, hidden: int = 128,
@@ -48,9 +50,8 @@ class RhythmGenerator(nn.Module):
         """
         z = torch.randn(batch_size, self.latent_dim, device=device)
         mean_raw, std = self.forward(z)
-        dist = torch.distributions.Normal(mean_raw, std)
-        raw = dist.rsample().detach()
-        log_prob = dist.log_prob(raw).sum(dim=-1)
+        raw, log_prob, _ = sample_gaussian(mean_raw, std)
+        log_prob = log_prob.sum(dim=-1)
 
         # Soft-positive IOI scale: softplus keeps gradients smooth and
         # avoids the heavy-tailed behavior of exp. We also add a small

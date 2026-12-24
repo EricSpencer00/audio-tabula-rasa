@@ -6,6 +6,8 @@ from the psychoacoustic reward model.
 import torch
 import torch.nn as nn
 
+from src.generator.policy import sample_gaussian
+
 
 class ToyIntervalGenerator(nn.Module):
     """
@@ -38,11 +40,5 @@ class ToyIntervalGenerator(nn.Module):
     def sample(self, batch_size: int, device: str = "cpu"):
         z = torch.randn(batch_size, self.latent_dim, device=device)
         mean, std = self.forward(z)
-        dist = torch.distributions.Normal(mean, std)
-        # rsample().detach(): without detach, sample = mean + std*eps keeps
-        # grad through mean, making d(log_prob)/d(mean) = 0. Score-function
-        # REINFORCE requires the action to be a constant w.r.t. policy params.
-        freqs = dist.rsample().detach()
-        freqs = freqs.clamp(min=self.F_MIN, max=self.F_MAX)
-        log_prob = dist.log_prob(freqs).sum(dim=-1)
-        return freqs, log_prob
+        freqs, log_prob, _ = sample_gaussian(mean, std, self.F_MIN, self.F_MAX)
+        return freqs, log_prob.sum(dim=-1)

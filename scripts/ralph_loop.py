@@ -1,8 +1,7 @@
 """
 Overnight "ralph loop": iterate RLAIF passes over every available
 generator, replace the in-tree weights when the new model scores
-higher than the old one on the audio judge, re-render the preview,
-and push.
+higher than the old one on the audio judge, and re-render the preview.
 
 Usage:
     nohup python scripts/ralph_loop.py \
@@ -22,7 +21,8 @@ Per round (per generator):
   2. Run RLAIF on a fresh copy of those weights (`steps_per_round`).
   3. Sample 32 clips from the new weights, score, average.
   4. If new average > old average, replace results/<phase>/<...>.pt.
-  5. Re-render the preview audio and commit + push.
+  5. Re-render the preview audio. With --push-every N, also commit and
+     push the whole working tree every N rounds (off by default).
 
 The loop is robust to per-generator failures: if one generator's
 RLAIF crashes, the next one in the rotation still runs.
@@ -48,9 +48,10 @@ import numpy as np
 import torch
 
 from src.train.rlaif_train import (
-    GENERATOR_FACTORIES, JUDGE_FACTORIES,
-    PHYSICS_REWARDS, RENDERERS, train_rlaif,
+    _ADAPTERS, _build_judge, _render_and_score, train,
 )
+
+JUDGES = ("mock", "theory", "stub", "qwen")
 
 
 # (generator_name, in_tree_weight_path) — the weight file we replace
@@ -64,27 +65,20 @@ GENERATORS = [
 
 def _eval_avg_score(generator_name: str, judge_name: str,
                     weight_path: str, n: int = 32) -> float:
-    factory = GENERATOR_FACTORIES[generator_name]
-    gen = factory()
+    adapter = _ADAPTERS[generator_name]
+    gen = adapter.build()
     if Path(weight_path).exists():
         gen.load_state_dict(torch.load(weight_path, map_location="cpu"))
     gen.eval()
-    judge = JUDGE_FACTORIES[judge_name](None, "auto")
-    render = RENDERERS[generator_name]
-    scores = []
+    judge = _build_judge(judge_name, "Qwen/Qwen2.5-Omni-7B",
+                         os.environ.get("QWEN_DEVICE", "mps"))
     torch.manual_seed(0)
     with torch.no_grad():
-        out = gen.sample(n)
-    samples = out[0].detach().cpu().numpy()
-    for sample in samples:
-        try:
-            audio, sr = render(sample)
-            r = judge.score(audio, sr)
-            if r.score is not None:
-                scores.append(float(r.score))
-        except Exception:    # noqa: BLE001
-            continue
-    return float(np.mean(scores)) if scores else 0.0
+        samples = gen.sample(n)[0].cpu().numpy()
+    scores = _render_and_score(samples, adapter, judge)[0]
+    if np.isnan(scores).all():
+        raise RuntimeError(f"judge {judge_name!r} scored none of {n} clips")
+    return float(np.nanmean(scores))
 
 
 def _git_commit_and_push(message: str) -> None:
@@ -105,11 +99,11 @@ def _git_commit_and_push(message: str) -> None:
 def _rerender_preview() -> None:
     try:
         subprocess.run(
-            ["python3", "-m", "src.render.render_phases"],
+            [sys.executable, "-m", "src.render.render_phases"],
             check=True, capture_output=True,
         )
         subprocess.run(
-            ["python3", "-m", "src.render.render_song"],
+            [sys.executable, "-m", "src.render.render_song"],
             check=True, capture_output=True,
         )
     except subprocess.CalledProcessError as e:
@@ -119,7 +113,7 @@ def _rerender_preview() -> None:
 def run_ralph(rounds: int = 24, steps_per_round: int = 60,
               batch_size: int = 4, judge: str = "mock",
               n_eval: int = 32, log_path: str = "results/ralph_loop.log",
-              push_every: int = 1):
+              push_every: int = 0):
     Path("results").mkdir(exist_ok=True)
     log = []
     log_path = Path(log_path)
@@ -139,15 +133,15 @@ def run_ralph(rounds: int = 24, steps_per_round: int = 60,
                 tmp_dir = (Path("results/ralph_runs") /
                            f"round{round_idx:03d}_{gen_name}")
                 tmp_dir.mkdir(parents=True, exist_ok=True)
-                train_rlaif(
-                    generator_name=gen_name,
+                train(
+                    generator=gen_name,
                     n_steps=steps_per_round,
                     batch_size=batch_size,
                     judge=judge,
                     out_dir=str(tmp_dir),
                     seed=round_idx,
                 )
-                cand_path = tmp_dir / "rlaif_generator.pt"
+                cand_path = tmp_dir / "rlaif_generator_best.pt"
                 if not cand_path.exists():
                     print("  no candidate produced, skipping")
                     continue
@@ -191,7 +185,7 @@ def run_ralph(rounds: int = 24, steps_per_round: int = 60,
             _rerender_preview()
         except Exception as e:    # noqa: BLE001
             print(f"[ralph] re-render error: {e}")
-        if (round_idx + 1) % push_every == 0:
+        if push_every and (round_idx + 1) % push_every == 0:
             _git_commit_and_push(
                 f"ralph loop: round {round_idx + 1}/{rounds}\n\n"
                 f"Iterative RLAIF over {len(GENERATORS)} generators "
@@ -209,9 +203,11 @@ if __name__ == "__main__":
     parser.add_argument("--steps-per-round", type=int, default=60)
     parser.add_argument("--batch-size", type=int, default=4)
     parser.add_argument("--judge", default="mock",
-                        choices=list(JUDGE_FACTORIES))
+                        choices=JUDGES)
     parser.add_argument("--n-eval", type=int, default=32)
-    parser.add_argument("--push-every", type=int, default=1)
+    parser.add_argument("--push-every", type=int, default=0,
+                        help="commit and push all changes every N rounds "
+                             "(default 0: never touch git)")
     args = parser.parse_args()
     run_ralph(
         rounds=args.rounds,

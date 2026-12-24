@@ -4,10 +4,9 @@ Additive-synthesis renderer with ADSR envelopes and velocity dynamics.
 Sine-bank synthesis — the pitches come entirely from the learned
 generators; this module just renders them to audio.
 """
-import struct
 import wave
 from pathlib import Path
-from typing import Iterable, Sequence
+from typing import Sequence
 
 import numpy as np
 
@@ -16,13 +15,32 @@ SAMPLE_RATE = 44100
 
 def _envelope(n_samples: int, attack_ms: float = 12.0,
               release_ms: float = 80.0) -> np.ndarray:
+    """Attack/release ramp. Notes shorter than attack + release get both
+    ramps scaled down, so every note starts and ends at silence."""
     env = np.ones(n_samples)
+    if n_samples < 3:
+        return np.zeros(n_samples)
     a = max(1, int(attack_ms * SAMPLE_RATE / 1000))
     r = max(1, int(release_ms * SAMPLE_RATE / 1000))
+    if a + r > n_samples:
+        a = max(1, int(n_samples * a / (a + r)))
+        r = max(2, n_samples - a)
     env[:a] = np.linspace(0.0, 1.0, a)
-    if r < n_samples:
-        env[-r:] = np.linspace(1.0, 0.0, r)
+    env[-r:] = np.linspace(1.0, 0.0, r)
     return env
+
+
+def _vibrato_phase(freq: float, n: int, sample_rate: int,
+                   rate_hz: float = 5.0, depth: float = 0.003) -> np.ndarray:
+    """Phase (radians) of a tone whose *frequency* wobbles by ±depth.
+
+    The phase is the integral of the instantaneous frequency. Writing
+    ``sin(2*pi*f*vibrato(t)*t)`` instead makes the pitch deviation grow
+    with t, reaching about two semitones after 1.4 s.
+    """
+    t = np.arange(n) / sample_rate
+    w = 2 * np.pi * rate_hz
+    return 2 * np.pi * freq * (t + depth * (1.0 - np.cos(w * t)) / w)
 
 
 def render_harmonic_tone(freq: float, duration: float,
@@ -33,14 +51,13 @@ def render_harmonic_tone(freq: float, duration: float,
     t = np.arange(n) / sample_rate
     out = np.zeros(n)
     # Vibrato: ~5 Hz, ±0.3% pitch (subtle, humanizing)
-    vibrato = 1.0 + 0.003 * np.sin(2 * np.pi * 5.0 * t)
+    phase = _vibrato_phase(freq, n, sample_rate)
     for h in range(1, n_harmonics + 1):
         # Slight per-harmonic detuning (chorus effect, ~0.1% spread)
         detune = 1.0 + 0.001 * (h - 1) * (1 if h % 2 == 0 else -1)
         # Higher harmonics decay faster over time (spectral roll-off)
         decay = np.exp(-0.5 * (h - 1) * t / max(duration, 0.01))
-        out += (velocity / h) * decay * np.sin(
-            2 * np.pi * h * freq * detune * vibrato * t)
+        out += (velocity / h) * decay * np.sin(h * detune * phase)
     return out * _envelope(n)
 
 
@@ -50,14 +67,14 @@ def render_fm_tone(freq: float, duration: float,
     """Gentle FM + additive blend: warm electric-piano-like timbre."""
     n = int(duration * sample_rate)
     t = np.arange(n) / sample_rate
-    vibrato = 1.0 + 0.003 * np.sin(2 * np.pi * 5.0 * t)
+    phase = _vibrato_phase(freq, n, sample_rate)
     # Gentle FM: mod_index 0.4, ratio 2 (octave), decaying modulation
     mod_idx = 0.4 * (0.2 + 0.8 * np.exp(-4.0 * t / max(duration, 0.01)))
-    mod = mod_idx * np.sin(2 * np.pi * 2.0 * freq * vibrato * t)
-    fm_part = np.sin(2 * np.pi * freq * vibrato * t + mod)
+    mod = mod_idx * np.sin(2.0 * phase)
+    fm_part = np.sin(phase + mod)
     # Blend with 2 additive harmonics for body
-    h2 = 0.3 * np.sin(2 * np.pi * 2 * freq * vibrato * t)
-    h3 = 0.1 * np.sin(2 * np.pi * 3 * freq * vibrato * t)
+    h2 = 0.3 * np.sin(2 * phase)
+    h3 = 0.1 * np.sin(3 * phase)
     out = velocity * (0.7 * fm_part + 0.2 * h2 + 0.1 * h3)
     return out * _envelope(n)
 

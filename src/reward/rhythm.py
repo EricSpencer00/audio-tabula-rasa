@@ -7,8 +7,13 @@ onset train: oscillators with natural frequencies at and around the
 period of the input phase-lock to it, and a hierarchy of harmonic /
 subharmonic oscillators also entrain (giving rise to perceived meter).
 
-For a tabula-rasa reward we use a tractable *linear* approximation:
-a bank of damped harmonic oscillators
+The training reward (`rhythm_reward`) uses `phase_coherence`: the largest
+|mean(exp(2πi·t/T))| of the onset times over candidate periods T. It keeps
+the central qualitative property (periodicity in the tempo range scores
+high) and is smooth in the onset times.
+
+`entrainment_energy` and `entrainment_peak_ratio` are diagnostics built on
+a *linear* approximation of the oscillator bank: damped harmonic oscillators
 
     ẍ + 2 ζ ω₀ ẋ + ω₀² x = s(t)
 
@@ -254,19 +259,17 @@ def rhythm_reward(onsets: Sequence[float],
     """
     Composite Phase-4 reward:
 
-      λ_entrain · autocorr_peak(onsets)
+      λ_entrain · phase_coherence(onsets)
       − λ_diversity · max(0, min_onsets − N)
       − λ_sparsity · #(IOIs below min_ioi)
 
-    `autocorr_peak` is the normalized autocorrelation maximum of the
-    onset impulse train within the musical-tempo lag window
-    [min_lag_sec, max_lag_sec]. It approaches 1 for a regular pulse
-    train and is much smaller for random or clustered patterns. The
+    `phase_coherence` is maximised over candidate periods in
+    [min_lag_sec, max_lag_sec]. It is 1 for a regular pulse train and
+    about 1/√N for a random one. The
     sparsity / min-IOI term forbids the model from collapsing onsets
     onto the same time, and the diversity term enforces a minimum
     number of beats inside the window. Otherwise the model has no
-    music prior — only periodicity in the tempo range, which is the
-    qualitative property captured by the Large–Kolen oscillator model.
+    music prior — only periodicity in the tempo range.
     """
     e = phase_coherence(onsets,
                         period_min_sec=min_lag_sec,

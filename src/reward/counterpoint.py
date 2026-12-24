@@ -27,7 +27,7 @@ import numpy as np
 from src.reward.psychoacoustic import (
     implied_fundamental_salience,
     melody_reward,
-    total_dissonance,
+    pairwise_dissonance,
 )
 
 
@@ -39,14 +39,8 @@ def vertical_dissonance(voices, n_harmonics: int = 6) -> float:
     `voices` is shape (V, N).
     """
     v = np.asarray(voices, dtype=np.float64)
-    V, N = v.shape
-    total = 0.0
-    for t in range(N):
-        for i in range(V):
-            for j in range(i + 1, V):
-                total += total_dissonance(float(v[i, t]), float(v[j, t]),
-                                          n_harmonics=n_harmonics)
-    return total
+    i, j = np.triu_indices(v.shape[0], k=1)
+    return float(pairwise_dissonance(v[i], v[j], n_harmonics).sum())
 
 
 def voice_crossings(voices) -> int:

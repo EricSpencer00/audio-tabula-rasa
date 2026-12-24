@@ -485,9 +485,21 @@ class _StubJudge:
     """Stand-in judge that returns ``5`` for everything — used by tests
     so we can exercise the loop without needing a 14 GB model."""
 
-    def score_audio(self, audio, sample_rate=SAMPLE_RATE):
+    def score_audio(self, audio, sample_rate=SAMPLE_RATE, max_retries=0):
         return type("R", (), {"score": 5,
                               "critique": "(stub judge)"})()
+
+
+class _MockJudge:
+    """Feature-based audio judge: runs on CPU, no model download."""
+
+    def __init__(self):
+        from src.analysis.mock_audio_judge import MockAudioJudge
+        self._judge = MockAudioJudge()
+
+    def score_audio(self, audio, sample_rate=SAMPLE_RATE, max_retries=0):
+        r = self._judge.score(audio, sample_rate)
+        return type("R", (), {"score": r.score, "critique": r.response})()
 
 
 class _TheoryJudge:
@@ -569,6 +581,8 @@ def _build_judge(name: str, qwen_model: str, qwen_device: str,
                  pn_weights: Optional[dict] = None):
     if name == "stub":
         return _StubJudge()
+    if name == "mock":
+        return _MockJudge()
     if name == "theory":
         return _TheoryJudge(pn_weights=pn_weights)
     if name == "chorale":
@@ -581,25 +595,6 @@ def _build_judge(name: str, qwen_model: str, qwen_device: str,
 
 
 # ---------- training --------------------------------------------------
-
-
-def _score_batch(audios: List[np.ndarray], adapter: _Adapter,
-                 judge) -> Tuple[np.ndarray, np.ndarray, List[str]]:
-    """Return (qwen_score_per_sample, physics_reward_per_sample, critiques)."""
-    n = len(audios)
-    qwen = np.full(n, np.nan, dtype=np.float32)
-    phys = np.zeros(n, dtype=np.float32)
-    crits: List[str] = []
-    for i, a in enumerate(audios):
-        try:
-            r = judge.score_audio(a, sample_rate=SAMPLE_RATE)
-            qwen[i] = float(r.score) if r.score is not None else np.nan
-            crits.append(r.critique[:600])
-        except Exception as e:    # noqa: BLE001
-            crits.append(f"(judge failed: {e!r})")
-        # Physics reward operates on the (already-detached) freqs, but
-        # we don't have them here — caller will fill phys via param.
-    return qwen, phys, crits
 
 
 def _render_and_score(freqs_np: np.ndarray, adapter: _Adapter,
@@ -681,10 +676,13 @@ def train(generator: str,
         parts = scale_key.split("_", 1)
         root_name = parts[0][0].upper() + parts[0][1:]
         scale_name = parts[1] if len(parts) > 1 else "major"
-        if root_name in _ROOTS and scale_name in _SCALES:
-            gen._scale_table = _build_scale_table(
-                _SCALES[scale_name], _ROOTS[root_name])
-            print(f"scale set to {root_name} {scale_name}", flush=True)
+        if root_name not in _ROOTS or scale_name not in _SCALES:
+            raise ValueError(
+                f"unknown scale_key {scale_key!r}: expected ROOT_SCALE with "
+                f"ROOT in {sorted(_ROOTS)} and SCALE in {sorted(_SCALES)}")
+        gen._scale_table = _build_scale_table(
+            _SCALES[scale_name], _ROOTS[root_name])
+        print(f"scale set to {root_name} {scale_name}", flush=True)
 
     src_weights = init_from or adapter.init_weights
     if src_weights and Path(src_weights).is_file():
@@ -792,7 +790,9 @@ def train(generator: str,
         torch.nn.utils.clip_grad_norm_(gen.parameters(), max_norm=1.0)
         opt.step()
 
-        mean_judge = float(judge_scores.mean())
+        # NaN marks a refused / failed judgement: average the valid ones.
+        valid = judge_scores[~np.isnan(judge_scores)]
+        mean_judge = float(valid.mean()) if len(valid) else None
         mean_phys = float(phys_rewards.mean())
         mean_total = float(rewards.mean())
         elapsed = time.time() - t_start
@@ -804,11 +804,12 @@ def train(generator: str,
             "loss": float(loss.item()),
             "elapsed_sec": round(elapsed, 1),
             "critiques": critiques,
-            "judge_scores": [float(s) for s in judge_scores.tolist()],
+            "judge_scores": [None if np.isnan(s) else float(s)
+                             for s in judge_scores],
         }
         history.append(entry)
-        label = "theory" if is_theory else "qwen"
-        print(f"[{step:3d}/{n_steps}] {label}={mean_judge:.2f} "
+        shown = "n/a" if mean_judge is None else f"{mean_judge:.2f}"
+        print(f"[{step:3d}/{n_steps}] {judge}={shown} "
               f"phys={mean_phys:+.3f} reward={mean_total:+.3f} "
               f"loss={loss.item():+.3f}  ({elapsed:.0f}s)", flush=True)
 
@@ -847,7 +848,7 @@ def main():
     p.add_argument("--generator", required=True,
                    choices=list(_ADAPTERS.keys()))
     p.add_argument("--judge", default="qwen",
-                   choices=["qwen", "theory", "chorale", "stub"])
+                   choices=["qwen", "theory", "chorale", "mock", "stub"])
     p.add_argument("--steps", type=int, default=200)
     p.add_argument("--batch-size", type=int, default=4)
     p.add_argument("--lr", type=float, default=3e-5)

@@ -17,6 +17,8 @@ import math
 import torch
 import torch.nn as nn
 
+from src.generator.policy import sample_gaussian
+
 
 class CounterpointGenerator(nn.Module):
     """
@@ -84,12 +86,9 @@ class CounterpointGenerator(nn.Module):
     def sample(self, batch_size: int, device: str = "cpu"):
         z = torch.randn(batch_size, self.latent_dim, device=device)
         log_mean, std = self.forward(z)
-        dist = torch.distributions.Normal(log_mean, std)
-        log_freqs = dist.rsample().detach()
-        log_freqs = torch.clamp(log_freqs,
-                                min=self.log_lo_per_head,
-                                max=self.log_hi_per_head)
-        log_prob = dist.log_prob(log_freqs).sum(dim=-1)
+        log_freqs, log_prob, _ = sample_gaussian(
+            log_mean, std, self.log_lo_per_head, self.log_hi_per_head)
+        log_prob = log_prob.sum(dim=-1)
         freqs = torch.exp(log_freqs)
         freqs = freqs.view(batch_size, self.n_voices, self.n_notes)
         return freqs, log_prob

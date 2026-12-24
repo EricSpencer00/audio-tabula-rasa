@@ -9,12 +9,15 @@ tempo / vertical-interval distributions.
 This is a *post hoc* analysis — nothing here feeds back into training.
 It's how we describe the result for the README and PR body.
 """
-import json
+import argparse
 from collections import Counter
 from pathlib import Path
 from typing import Optional
 
 import numpy as np
+
+
+_NOTE_NAMES = ("A", "A#", "B", "C", "C#", "D", "D#", "E", "F", "F#", "G", "G#")
 
 
 # ---------- helpers ---------------------------------------------------
@@ -49,8 +52,12 @@ def phase1_intervals(results_root="results"):
     print("=" * 60)
     import torch
     from src.generator.toy_generator import ToyIntervalGenerator
+    p = Path(results_root) / "toy_generator.pt"
+    if not p.exists():
+        print(f"  missing {p}")
+        return
     gen = ToyIntervalGenerator()
-    gen.load_state_dict(torch.load(Path(results_root) / "toy_generator.pt"))
+    gen.load_state_dict(torch.load(p))
     gen.eval()
     torch.manual_seed(0)
     with torch.no_grad():
@@ -72,8 +79,12 @@ def phase8_intervals_odd(results_root="results/phase8_bohlen_pierce"):
     print("=" * 60)
     import torch
     from src.generator.toy_generator import ToyIntervalGenerator
+    p = Path(results_root) / "toy_generator.pt"
+    if not p.exists():
+        print(f"  missing {p}")
+        return
     gen = ToyIntervalGenerator()
-    gen.load_state_dict(torch.load(Path(results_root) / "toy_generator.pt"))
+    gen.load_state_dict(torch.load(p))
     gen.eval()
     torch.manual_seed(0)
     with torch.no_grad():
@@ -175,9 +186,9 @@ def phase3_melodies(results_root="results/phase3_melodies"):
     # Scale identification (Western tuning baseline)
     counter = melody_scale_distribution(melodies)
     top = counter.most_common(5)
-    print("  closest Western scale matches:")
+    print("  closest Western scale (every note rounded to 12-TET first):")
     for (name, root), n in top:
-        print(f"    {n:4d}  {name:18s} root={root}")
+        print(f"    {n:4d}  {name:18s} root={_NOTE_NAMES[root]}")
     print()
 
 
@@ -314,9 +325,9 @@ def phase11_autoregressive_melody(results_root="results/phase11_autoregressive_m
           f"{dict(Counter(pcs.tolist()).most_common())}")
     print(f"  mean motif autocorrelation: {motifs.mean():.3f}")
     counter = melody_scale_distribution(melodies)
-    print("  closest Western scale matches:")
+    print("  closest Western scale (every note rounded to 12-TET first):")
     for (name, root), n in counter.most_common(3):
-        print(f"    {n:4d}  {name:18s} root={root}")
+        print(f"    {n:4d}  {name:18s} root={_NOTE_NAMES[root]}")
     print()
 
 
@@ -344,21 +355,24 @@ def phase12_cadence(results_root="results/phase12_cadence_progressions"):
     print()
 
 
-def run_all():
+def run_all(results_dir="results"):
+    root = Path(results_dir)
     print()
-    phase1_intervals()
-    phase2_triads()
-    phase3_melodies()
-    phase4_rhythms()
-    phase7_counterpoint()
-    phase8_intervals_odd()
-    phase8b_triads_odd()
-    phase8c_intervals_inharmonic()
-    phase11_autoregressive_melody()
-    phase12_cadence()
-    phase13_n_voice("results/phase13_3voice_counterpoint", "3")
-    phase13_n_voice("results/phase13_4voice_counterpoint", "4")
+    phase1_intervals(root)
+    phase2_triads(root / "phase2_triads")
+    phase3_melodies(root / "phase3_melodies")
+    phase4_rhythms(root / "phase4_rhythms")
+    phase7_counterpoint(root / "phase7_counterpoint")
+    phase8_intervals_odd(root / "phase8_bohlen_pierce")
+    phase8b_triads_odd(root / "phase8b_bp_triads")
+    phase8c_intervals_inharmonic(root / "phase8c_inharmonic")
+    phase11_autoregressive_melody(root / "phase11_autoregressive_melody")
+    phase12_cadence(root / "phase12_cadence_progressions")
+    phase13_n_voice(root / "phase13_3voice_counterpoint", "3")
+    phase13_n_voice(root / "phase13_4voice_counterpoint", "4")
 
 
 if __name__ == "__main__":
-    run_all()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--results-dir", default="results")
+    run_all(parser.parse_args().results_dir)

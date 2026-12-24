@@ -1,0 +1,191 @@
+[
+  {
+    "step": 0,
+    "mean_reward": 0.16915985941886902,
+    "mean_tonal": 0.538236886130069,
+    "mean_seq_diss": 0.6232657094869168,
+    "mean_pitch_classes": 5.359375,
+    "mean_phase_coherence": 0.6402965420408018,
+    "mean_period": 0.3676036432160804
+  },
+  {
+    "step": 50,
+    "mean_reward": 3.5602164268493652,
+    "mean_tonal": 0.5532123535953674,
+    "mean_seq_diss": 0.7555227377839864,
+    "mean_pitch_classes": 5.828125,
+    "mean_phase_coherence": 0.6369262215218124,
+    "mean_period": 0.4256320665829146
+  },
+  {
+    "step": 100,
+    "mean_reward": 4.817629814147949,
+    "mean_tonal": 0.6400200535662034,
+    "mean_seq_diss": 0.8082502651602123,
+    "mean_pitch_classes": 5.8671875,
+    "mean_phase_coherence": 0.6423448085392174,
+    "mean_period": 0.37153344849246234
+  },
+  {
+    "step": 150,
+    "mean_reward": 5.025671005249023,
+    "mean_tonal": 0.6401444420020233,
+    "mean_seq_diss": 0.6729499471318423,
+    "mean_pitch_classes": 6.015625,
+    "mean_phase_coherence": 0.6537101902907952,
+    "mean_period": 0.35897848618090455
+  },
+  {
+    "step": 200,
+    "mean_reward": 5.5560808181762695,
+    "mean_tonal": 0.6617842691739773,
+    "mean_seq_diss": 0.5034283960105085,
+    "mean_pitch_classes": 5.9609375,
+    "mean_phase_coherence": 0.6998177117477196,
+    "mean_period": 0.3984296482412061
+  },
+  {
+    "step": 250,
+    "mean_reward": 6.088764190673828,
+    "mean_tonal": 0.6628574643631422,
+    "mean_seq_diss": 0.4379711881719843,
+    "mean_pitch_classes": 5.9921875,
+    "mean_phase_coherence": 0.8130567909078042,
+    "mean_period": 0.4778933731155779
+  },
+  {
+    "step": 300,
+    "mean_reward": 6.6681718826293945,
+    "mean_tonal": 0.6725686904360662,
+    "mean_seq_diss": 0.38476756883022467,
+    "mean_pitch_classes": 6.203125,
+    "mean_phase_coherence": 0.9258006073477718,
+    "mean_period": 0.5164258793969849
+  },
+  {
+    "step": 350,
+    "mean_reward": 6.7320637702941895,
+    "mean_tonal": 0.6741185600886834,
+    "mean_seq_diss": 0.35856278435170774,
+    "mean_pitch_classes": 5.6484375,
+    "mean_phase_coherence": 0.9393195095809852,
+    "mean_period": 0.5164258793969849
+  },
+  {
+    "step": 400,
+    "mean_reward": 6.806591033935547,
+    "mean_tonal": 0.6652501498348778,
+    "mean_seq_diss": 0.32537137791551424,
+    "mean_pitch_classes": 6.171875,
+    "mean_phase_coherence": 0.9561713904264655,
+    "mean_period": 0.5181100816582914
+  },
+  {
+    "step": 450,
+    "mean_reward": 6.843685626983643,
+    "mean_tonal": 0.6732700129782104,
+    "mean_seq_diss": 0.3093581218339565,
+    "mean_pitch_classes": 5.9140625,
+    "mean_phase_coherence": 0.9490778635999204,
+    "mean_period": 0.520815012562814
+  },
+  {
+    "step": 500,
+    "mean_reward": 6.81880521774292,
+    "mean_tonal": 0.6691718734614887,
+    "mean_seq_diss": 0.3193387308660447,
+    "mean_pitch_classes": 6.0234375,
+    "mean_phase_coherence": 0.9501188376441421,
+    "mean_period": 0.5331658291457286
+  },
+  {
+    "step": 550,
+    "mean_reward": 6.886449337005615,
+    "mean_tonal": 0.6750262320320739,
+    "mean_seq_diss": 0.3123448121610912,
+    "mean_pitch_classes": 5.5859375,
+    "mean_phase_coherence": 0.9584101428052119,
+    "mean_period": 0.533318938442211
+  },
+  {
+    "step": 600,
+    "mean_reward": 6.739199161529541,
+    "mean_tonal": 0.6648366578648657,
+    "mean_seq_diss": 0.29522967959633895,
+    "mean_pitch_classes": 5.8203125,
+    "mean_phase_coherence": 0.9385710302085863,
+    "mean_period": 0.5405661118090452
+  },
+  {
+    "step": 650,
+    "mean_reward": 6.876708030700684,
+    "mean_tonal": 0.6766829756534927,
+    "mean_seq_diss": 0.29134738030685836,
+    "mean_pitch_classes": 6.2265625,
+    "mean_phase_coherence": 0.9471948341134143,
+    "mean_period": 0.5345948492462311
+  },
+  {
+    "step": 700,
+    "mean_reward": 6.933140754699707,
+    "mean_tonal": 0.6741536103387387,
+    "mean_seq_diss": 0.2962822347822233,
+    "mean_pitch_classes": 6.1171875,
+    "mean_phase_coherence": 0.9624718187701105,
+    "mean_period": 0.5409744032663317
+  },
+  {
+    "step": 750,
+    "mean_reward": 6.901462554931641,
+    "mean_tonal": 0.6698395106390338,
+    "mean_seq_diss": 0.3078105182384605,
+    "mean_pitch_classes": 6.6640625,
+    "mean_phase_coherence": 0.9627502289799905,
+    "mean_period": 0.5399536746231155
+  },
+  {
+    "step": 800,
+    "mean_reward": 6.880824089050293,
+    "mean_tonal": 0.6629590977058776,
+    "mean_seq_diss": 0.29527110005833157,
+    "mean_pitch_classes": 6.421875,
+    "mean_phase_coherence": 0.9640757083666376,
+    "mean_period": 0.5431179334170855
+  },
+  {
+    "step": 850,
+    "mean_reward": 6.9909491539001465,
+    "mean_tonal": 0.6770414455727258,
+    "mean_seq_diss": 0.2963097301418809,
+    "mean_pitch_classes": 6.25,
+    "mean_phase_coherence": 0.9696234092029372,
+    "mean_period": 0.540617148241206
+  },
+  {
+    "step": 900,
+    "mean_reward": 6.911978244781494,
+    "mean_tonal": 0.6749314659657264,
+    "mean_seq_diss": 0.2915171701211221,
+    "mean_pitch_classes": 6.328125,
+    "mean_phase_coherence": 0.9567981389832556,
+    "mean_period": 0.5436282977386935
+  },
+  {
+    "step": 950,
+    "mean_reward": 6.902277946472168,
+    "mean_tonal": 0.6726584978181401,
+    "mean_seq_diss": 0.28742257856445375,
+    "mean_pitch_classes": 5.5859375,
+    "mean_phase_coherence": 0.9507862064964012,
+    "mean_period": 0.540617148241206
+  },
+  {
+    "step": 999,
+    "mean_reward": 6.950138092041016,
+    "mean_tonal": 0.6810084778728539,
+    "mean_seq_diss": 0.30555750365373807,
+    "mean_pitch_classes": 5.7578125,
+    "mean_phase_coherence": 0.9559896912355207,
+    "mean_period": 0.5395453831658291
+  }
+]

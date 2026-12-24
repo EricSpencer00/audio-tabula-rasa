@@ -57,10 +57,10 @@ def plot_counterpoint(results_dir="results/phase7_counterpoint"):
     for k, i in enumerate(idx[:2]):
         ax = flat_axes[k]
         for vi, voice in enumerate(voices[i]):
-            ax.plot(np.log2(voice) * 12, marker="o", lw=2,
+            ax.plot(np.log2(voice / 440.0) * 12, marker="o", lw=2,
                     color=colors_per_voice[vi], label=f"voice {vi}")
         ax.set_xlabel("Note position")
-        ax.set_ylabel("Pitch (semitones above A0)")
+        ax.set_ylabel("Pitch (semitones from A4)")
         ax.set_title(f"Sample counterpoint {i}")
         ax.legend(fontsize=9)
         ax.grid(alpha=0.3)

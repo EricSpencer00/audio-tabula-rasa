@@ -80,15 +80,8 @@ def train_triads(n_steps=2000, batch_size=64, lr=1e-3, log_every=50,
     best_state = None
 
     for step in range(n_steps):
-        # We need the distribution for entropy as well as log_prob,
-        # so rebuild it here rather than calling sample() directly.
-        z = torch.randn(batch_size, gen.latent_dim)
-        mean, std = gen(z)
-        dist = torch.distributions.Normal(mean, std)
-        freqs_raw = dist.rsample()
-        freqs = freqs_raw.clamp(min=gen.F_MIN, max=gen.F_MAX)
-        log_prob = dist.log_prob(freqs).sum(dim=-1)
-        entropy = dist.entropy().sum(dim=-1).mean()
+        freqs, log_prob = gen.sample(batch_size)
+        entropy = gen._last_entropy.mean()
 
         rewards = torch.tensor(_score_triads(freqs, spread_weight, min_semitones,
                                               partials=partials))
@@ -164,14 +157,8 @@ def train_progressions(n_steps=2500, batch_size=64, lr=1e-3, log_every=50,
     best_state = None
 
     for step in range(n_steps):
-        z = torch.randn(batch_size, gen.latent_dim)
-        mean, std = gen(z)
-        dist = torch.distributions.Normal(mean, std)
-        freqs_raw = dist.rsample()
-        freqs_flat = freqs_raw.clamp(min=gen.F_MIN, max=gen.F_MAX)
-        log_prob = dist.log_prob(freqs_flat).sum(dim=-1)
-        entropy = dist.entropy().sum(dim=-1).mean()
-        freqs = freqs_flat.view(batch_size, gen.n_chords, gen.n_voices)
+        freqs, log_prob = gen.sample(batch_size)
+        entropy = gen._last_entropy.mean()
 
         rewards = torch.tensor(
             _score_progressions(freqs, spread_weight, vl_weight, min_semitones))
