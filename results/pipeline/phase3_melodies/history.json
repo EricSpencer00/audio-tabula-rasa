@@ -1,0 +1,170 @@
+[
+  {
+    "step": 0,
+    "mean_reward": -2.598855972290039,
+    "mean_tonal_salience": 0.5474288716418262,
+    "mean_dissonance": 0.5975950213066796,
+    "mean_contour": 91.95561165255828,
+    "mean_pitch_classes": 5.25
+  },
+  {
+    "step": 50,
+    "mean_reward": 0.28103286027908325,
+    "mean_tonal_salience": 0.5313014027091546,
+    "mean_dissonance": 0.6838343930834861,
+    "mean_contour": 32.66091992015065,
+    "mean_pitch_classes": 5.7734375
+  },
+  {
+    "step": 100,
+    "mean_reward": 2.1320104598999023,
+    "mean_tonal_salience": 0.611526396614203,
+    "mean_dissonance": 0.7901316938430347,
+    "mean_contour": 2.4754225184367455,
+    "mean_pitch_classes": 6.0
+  },
+  {
+    "step": 150,
+    "mean_reward": 2.444469451904297,
+    "mean_tonal_salience": 0.6399062378429154,
+    "mean_dissonance": 0.72246263830315,
+    "mean_contour": 0.6519855371746192,
+    "mean_pitch_classes": 5.90625
+  },
+  {
+    "step": 200,
+    "mean_reward": 2.491192579269409,
+    "mean_tonal_salience": 0.6305489524489772,
+    "mean_dissonance": 0.6445216550615305,
+    "mean_contour": 0.34061168329354236,
+    "mean_pitch_classes": 5.96875
+  },
+  {
+    "step": 250,
+    "mean_reward": 2.7659997940063477,
+    "mean_tonal_salience": 0.6551577170214368,
+    "mean_dissonance": 0.49287201063985897,
+    "mean_contour": 0.1039637688823553,
+    "mean_pitch_classes": 5.9375
+  },
+  {
+    "step": 300,
+    "mean_reward": 2.9059677124023438,
+    "mean_tonal_salience": 0.6555940935187659,
+    "mean_dissonance": 0.371941903754747,
+    "mean_contour": 0.0012158949776074556,
+    "mean_pitch_classes": 6.2109375
+  },
+  {
+    "step": 350,
+    "mean_reward": 2.9481964111328125,
+    "mean_tonal_salience": 0.6628674036971529,
+    "mean_dissonance": 0.34218943284686754,
+    "mean_contour": 0.010274341408846723,
+    "mean_pitch_classes": 6.03125
+  },
+  {
+    "step": 400,
+    "mean_reward": 3.0354156494140625,
+    "mean_tonal_salience": 0.6674525807744622,
+    "mean_dissonance": 0.3018081806293589,
+    "mean_contour": 0.000783798332570749,
+    "mean_pitch_classes": 5.96875
+  },
+  {
+    "step": 450,
+    "mean_reward": 3.036623954772949,
+    "mean_tonal_salience": 0.6662245676523254,
+    "mean_dissonance": 0.2944979930179281,
+    "mean_contour": 1.3308435986036843e-05,
+    "mean_pitch_classes": 6.0625
+  },
+  {
+    "step": 500,
+    "mean_reward": 3.1016435623168945,
+    "mean_tonal_salience": 0.6791167373119991,
+    "mean_dissonance": 0.29394018242464326,
+    "mean_contour": 0.0,
+    "mean_pitch_classes": 5.6953125
+  },
+  {
+    "step": 550,
+    "mean_reward": 3.122838020324707,
+    "mean_tonal_salience": 0.6830638014498107,
+    "mean_dissonance": 0.29248099163288155,
+    "mean_contour": 0.0,
+    "mean_pitch_classes": 5.453125
+  },
+  {
+    "step": 600,
+    "mean_reward": 3.139127731323242,
+    "mean_tonal_salience": 0.6997744290002281,
+    "mean_dissonance": 0.3480258610706961,
+    "mean_contour": 0.0,
+    "mean_pitch_classes": 5.1953125
+  },
+  {
+    "step": 650,
+    "mean_reward": 3.1740407943725586,
+    "mean_tonal_salience": 0.69112524985783,
+    "mean_dissonance": 0.28158525816257063,
+    "mean_contour": 0.0,
+    "mean_pitch_classes": 5.109375
+  },
+  {
+    "step": 700,
+    "mean_reward": 3.190957546234131,
+    "mean_tonal_salience": 0.6967594029422703,
+    "mean_dissonance": 0.281120774255184,
+    "mean_contour": 0.0,
+    "mean_pitch_classes": 4.9921875
+  },
+  {
+    "step": 750,
+    "mean_reward": 3.17435622215271,
+    "mean_tonal_salience": 0.6930288908043989,
+    "mean_dissonance": 0.26735069627604524,
+    "mean_contour": 0.0,
+    "mean_pitch_classes": 4.8046875
+  },
+  {
+    "step": 800,
+    "mean_reward": 3.2110342979431152,
+    "mean_tonal_salience": 0.6956374046589429,
+    "mean_dissonance": 0.26715264613023776,
+    "mean_contour": 0.0,
+    "mean_pitch_classes": 4.9375
+  },
+  {
+    "step": 850,
+    "mean_reward": 3.1593284606933594,
+    "mean_tonal_salience": 0.6991605841174022,
+    "mean_dissonance": 0.3013184078244782,
+    "mean_contour": 0.0,
+    "mean_pitch_classes": 4.71875
+  },
+  {
+    "step": 900,
+    "mean_reward": 3.20831036567688,
+    "mean_tonal_salience": 0.6947925996042983,
+    "mean_dissonance": 0.26565275989558934,
+    "mean_contour": 0.0,
+    "mean_pitch_classes": 4.8359375
+  },
+  {
+    "step": 950,
+    "mean_reward": 3.177562952041626,
+    "mean_tonal_salience": 0.6976977175329762,
+    "mean_dissonance": 0.27576930219416507,
+    "mean_contour": 0.0,
+    "mean_pitch_classes": 4.8515625
+  },
+  {
+    "step": 999,
+    "mean_reward": 3.2498838901519775,
+    "mean_tonal_salience": 0.7053729681015282,
+    "mean_dissonance": 0.27698103633563365,
+    "mean_contour": 0.0,
+    "mean_pitch_classes": 4.7734375
+  }
+]

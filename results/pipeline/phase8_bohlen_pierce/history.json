@@ -1,0 +1,401 @@
+[
+  {
+    "step": 0,
+    "mean_reward": -0.1797420084476471,
+    "median_ratio": 1.0579729080200195,
+    "top_intervals": [
+      [
+        "minor_second",
+        125
+      ],
+      [
+        "major_second",
+        29
+      ],
+      [
+        "unison",
+        22
+      ]
+    ]
+  },
+  {
+    "step": 50,
+    "mean_reward": -0.15467581152915955,
+    "median_ratio": 1.032401204109192,
+    "top_intervals": [
+      [
+        "unison",
+        95
+      ],
+      [
+        "minor_second",
+        75
+      ],
+      [
+        "major_second",
+        11
+      ]
+    ]
+  },
+  {
+    "step": 100,
+    "mean_reward": -0.14679783582687378,
+    "median_ratio": 1.0302388668060303,
+    "top_intervals": [
+      [
+        "unison",
+        84
+      ],
+      [
+        "minor_second",
+        52
+      ],
+      [
+        "major_second",
+        21
+      ]
+    ]
+  },
+  {
+    "step": 150,
+    "mean_reward": -0.1336991786956787,
+    "median_ratio": 1.0338311195373535,
+    "top_intervals": [
+      [
+        "unison",
+        93
+      ],
+      [
+        "minor_second",
+        42
+      ],
+      [
+        "major_second",
+        21
+      ]
+    ]
+  },
+  {
+    "step": 200,
+    "mean_reward": -0.1310705542564392,
+    "median_ratio": 1.022094964981079,
+    "top_intervals": [
+      [
+        "unison",
+        121
+      ],
+      [
+        "minor_second",
+        36
+      ],
+      [
+        "major_second",
+        12
+      ]
+    ]
+  },
+  {
+    "step": 250,
+    "mean_reward": -0.13325458765029907,
+    "median_ratio": 1.024695634841919,
+    "top_intervals": [
+      [
+        "unison",
+        107
+      ],
+      [
+        "minor_second",
+        45
+      ],
+      [
+        "major_second",
+        17
+      ]
+    ]
+  },
+  {
+    "step": 300,
+    "mean_reward": -0.13813693821430206,
+    "median_ratio": 1.0211913585662842,
+    "top_intervals": [
+      [
+        "unison",
+        121
+      ],
+      [
+        "minor_second",
+        39
+      ],
+      [
+        "major_second",
+        9
+      ]
+    ]
+  },
+  {
+    "step": 350,
+    "mean_reward": -0.12396914511919022,
+    "median_ratio": 1.0206987857818604,
+    "top_intervals": [
+      [
+        "unison",
+        126
+      ],
+      [
+        "minor_second",
+        34
+      ],
+      [
+        "major_second",
+        16
+      ]
+    ]
+  },
+  {
+    "step": 400,
+    "mean_reward": -0.11674655973911285,
+    "median_ratio": 1.0176804065704346,
+    "top_intervals": [
+      [
+        "unison",
+        147
+      ],
+      [
+        "minor_second",
+        24
+      ],
+      [
+        "major_second",
+        14
+      ]
+    ]
+  },
+  {
+    "step": 450,
+    "mean_reward": -0.11281676590442657,
+    "median_ratio": 1.0128370523452759,
+    "top_intervals": [
+      [
+        "unison",
+        174
+      ],
+      [
+        "minor_second",
+        12
+      ],
+      [
+        "major_second",
+        8
+      ]
+    ]
+  },
+  {
+    "step": 500,
+    "mean_reward": -0.10817147046327591,
+    "median_ratio": 1.012900948524475,
+    "top_intervals": [
+      [
+        "unison",
+        169
+      ],
+      [
+        "minor_second",
+        20
+      ],
+      [
+        "major_second",
+        8
+      ]
+    ]
+  },
+  {
+    "step": 550,
+    "mean_reward": -0.10194438695907593,
+    "median_ratio": 1.0105359554290771,
+    "top_intervals": [
+      [
+        "unison",
+        164
+      ],
+      [
+        "minor_second",
+        27
+      ],
+      [
+        "major_second",
+        14
+      ]
+    ]
+  },
+  {
+    "step": 600,
+    "mean_reward": -0.09554817527532578,
+    "median_ratio": 1.0093133449554443,
+    "top_intervals": [
+      [
+        "unison",
+        181
+      ],
+      [
+        "minor_second",
+        30
+      ],
+      [
+        "major_second",
+        9
+      ]
+    ]
+  },
+  {
+    "step": 650,
+    "mean_reward": -0.08385686576366425,
+    "median_ratio": 1.006341576576233,
+    "top_intervals": [
+      [
+        "unison",
+        185
+      ],
+      [
+        "minor_second",
+        25
+      ],
+      [
+        "major_second",
+        13
+      ]
+    ]
+  },
+  {
+    "step": 700,
+    "mean_reward": -0.0828772634267807,
+    "median_ratio": 1.007317066192627,
+    "top_intervals": [
+      [
+        "unison",
+        189
+      ],
+      [
+        "minor_second",
+        21
+      ],
+      [
+        "major_second",
+        16
+      ]
+    ]
+  },
+  {
+    "step": 750,
+    "mean_reward": -0.07498878240585327,
+    "median_ratio": 1.0069055557250977,
+    "top_intervals": [
+      [
+        "unison",
+        181
+      ],
+      [
+        "minor_second",
+        23
+      ],
+      [
+        "major_third",
+        8
+      ]
+    ]
+  },
+  {
+    "step": 800,
+    "mean_reward": -0.0691055953502655,
+    "median_ratio": 1.0063209533691406,
+    "top_intervals": [
+      [
+        "unison",
+        188
+      ],
+      [
+        "minor_third",
+        10
+      ],
+      [
+        "minor_second",
+        10
+      ]
+    ]
+  },
+  {
+    "step": 850,
+    "mean_reward": -0.0727788507938385,
+    "median_ratio": 1.0054337978363037,
+    "top_intervals": [
+      [
+        "unison",
+        208
+      ],
+      [
+        "minor_second",
+        13
+      ],
+      [
+        "non-musical (ratio=1.024)",
+        4
+      ]
+    ]
+  },
+  {
+    "step": 900,
+    "mean_reward": -0.05312398448586464,
+    "median_ratio": 1.0040256977081299,
+    "top_intervals": [
+      [
+        "unison",
+        243
+      ],
+      [
+        "minor_second",
+        3
+      ],
+      [
+        "non-musical (ratio=1.026)",
+        2
+      ]
+    ]
+  },
+  {
+    "step": 950,
+    "mean_reward": -0.05463284254074097,
+    "median_ratio": 1.0049420595169067,
+    "top_intervals": [
+      [
+        "unison",
+        249
+      ],
+      [
+        "minor_second",
+        3
+      ],
+      [
+        "non-musical (ratio=1.038)",
+        1
+      ]
+    ]
+  },
+  {
+    "step": 999,
+    "mean_reward": -0.05078535154461861,
+    "median_ratio": 1.0038275718688965,
+    "top_intervals": [
+      [
+        "unison",
+        246
+      ],
+      [
+        "minor_second",
+        5
+      ],
+      [
+        "non-musical (ratio=1.034)",
+        1
+      ]
+    ]
+  }
+]

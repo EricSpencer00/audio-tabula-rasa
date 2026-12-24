@@ -1,0 +1,119 @@
+{
+  "preset": "small",
+  "seed": 0,
+  "eval_samples": 512,
+  "phases": [
+    {
+      "phase": "phase1",
+      "title": "1: intervals, harmonic timbre",
+      "steps": 1000,
+      "random": -0.09920012950897217,
+      "untrained": -0.2214748114347458,
+      "trained": -0.07014813274145126
+    },
+    {
+      "phase": "phase2_triads",
+      "title": "2: triads",
+      "steps": 1000,
+      "random": -0.6353082656860352,
+      "untrained": -4.602491855621338,
+      "trained": -0.15283936262130737
+    },
+    {
+      "phase": "phase2_progressions",
+      "title": "2: chord progressions",
+      "steps": 1000,
+      "random": -5.835844993591309,
+      "untrained": -17.113555908203125,
+      "trained": -1.1915249824523926
+    },
+    {
+      "phase": "phase3",
+      "title": "3: melodies",
+      "steps": 1000,
+      "random": -0.09173521399497986,
+      "untrained": -2.450983762741089,
+      "trained": 3.2147340774536133
+    },
+    {
+      "phase": "phase4",
+      "title": "4: rhythms",
+      "steps": 1000,
+      "random": 2.159348487854004,
+      "untrained": 2.427347183227539,
+      "trained": 3.9781880378723145
+    },
+    {
+      "phase": "phase4_5",
+      "title": "4.5: joint pitch + rhythm",
+      "steps": 1000,
+      "random": 2.0620079040527344,
+      "untrained": 0.2711828947067261,
+      "trained": 6.976502895355225
+    },
+    {
+      "phase": "phase7",
+      "title": "7: counterpoint, 2 voices",
+      "steps": 800,
+      "random": -0.018985234200954437,
+      "untrained": -4.337837219238281,
+      "trained": 6.155848503112793
+    },
+    {
+      "phase": "phase8",
+      "title": "8: intervals, odd partials",
+      "steps": 1000,
+      "random": -0.05084069073200226,
+      "untrained": -0.17836715281009674,
+      "trained": -0.050052039325237274
+    },
+    {
+      "phase": "phase8b",
+      "title": "8b: triads, odd partials",
+      "steps": 1000,
+      "random": -0.4947422742843628,
+      "untrained": -4.47845983505249,
+      "trained": -0.02725188247859478
+    },
+    {
+      "phase": "phase8c",
+      "title": "8c: intervals, inharmonic partials",
+      "steps": 1000,
+      "random": -0.1800742745399475,
+      "untrained": -0.3002200424671173,
+      "trained": -0.06612804532051086
+    },
+    {
+      "phase": "phase11",
+      "title": "11: autoregressive melodies",
+      "steps": 800,
+      "random": -1.0613137483596802,
+      "untrained": -3.0896403789520264,
+      "trained": 3.0966577529907227
+    },
+    {
+      "phase": "phase12",
+      "title": "12: cadence-aware progressions",
+      "steps": 1000,
+      "random": -5.826907157897949,
+      "untrained": -17.125701904296875,
+      "trained": -1.1428163051605225
+    },
+    {
+      "phase": "phase13_3v",
+      "title": "13: counterpoint, 3 voices",
+      "steps": 800,
+      "random": -2.677999973297119,
+      "untrained": -7.765664100646973,
+      "trained": 6.763982772827148
+    },
+    {
+      "phase": "phase13_4v",
+      "title": "13: counterpoint, 4 voices",
+      "steps": 800,
+      "random": -8.898941993713379,
+      "untrained": -16.910743713378906,
+      "trained": 6.561188697814941
+    }
+  ]
+}

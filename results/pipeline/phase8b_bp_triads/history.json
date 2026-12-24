@@ -1,0 +1,401 @@
+[
+  {
+    "step": 0,
+    "mean_reward": -4.419560432434082,
+    "mean_dissonance": 0.4976324918819583,
+    "top_triads": [
+      [
+        "non-musical (r=[1.057,1.082])",
+        2
+      ],
+      [
+        "non-musical (r=[1.042,1.078])",
+        2
+      ],
+      [
+        "non-musical (r=[1.036,1.068])",
+        2
+      ]
+    ]
+  },
+  {
+    "step": 50,
+    "mean_reward": -2.8353655338287354,
+    "mean_dissonance": 0.4529752175272639,
+    "top_triads": [
+      [
+        "non-musical (r=[1.039,1.110])",
+        1
+      ],
+      [
+        "non-musical (r=[1.075,1.126])",
+        1
+      ],
+      [
+        "non-musical (r=[1.093,1.156])",
+        1
+      ]
+    ]
+  },
+  {
+    "step": 100,
+    "mean_reward": -1.1559046506881714,
+    "mean_dissonance": 0.2957203199746682,
+    "top_triads": [
+      [
+        "diminished",
+        7
+      ],
+      [
+        "major_4_5_6",
+        5
+      ],
+      [
+        "minor_10_12_15",
+        2
+      ]
+    ]
+  },
+  {
+    "step": 150,
+    "mean_reward": -0.832411527633667,
+    "mean_dissonance": 0.2439289889622125,
+    "top_triads": [
+      [
+        "diminished",
+        21
+      ],
+      [
+        "sus4_6_8_9",
+        5
+      ],
+      [
+        "minor_10_12_15",
+        3
+      ]
+    ]
+  },
+  {
+    "step": 200,
+    "mean_reward": -0.7599266171455383,
+    "mean_dissonance": 0.21425145889880595,
+    "top_triads": [
+      [
+        "sus4_6_8_9",
+        11
+      ],
+      [
+        "diminished",
+        11
+      ],
+      [
+        "major_4_5_6",
+        9
+      ]
+    ]
+  },
+  {
+    "step": 250,
+    "mean_reward": -0.6446173191070557,
+    "mean_dissonance": 0.17494752725747487,
+    "top_triads": [
+      [
+        "diminished",
+        21
+      ],
+      [
+        "sus2_8_9_12",
+        15
+      ],
+      [
+        "augmented",
+        12
+      ]
+    ]
+  },
+  {
+    "step": 300,
+    "mean_reward": -0.7227312922477722,
+    "mean_dissonance": 0.1606561742292667,
+    "top_triads": [
+      [
+        "diminished",
+        16
+      ],
+      [
+        "sus2_8_9_12",
+        13
+      ],
+      [
+        "minor_10_12_15",
+        9
+      ]
+    ]
+  },
+  {
+    "step": 350,
+    "mean_reward": -0.6526532769203186,
+    "mean_dissonance": 0.1332762584351852,
+    "top_triads": [
+      [
+        "minor_10_12_15",
+        9
+      ],
+      [
+        "sus2_8_9_12",
+        5
+      ],
+      [
+        "diminished",
+        4
+      ]
+    ]
+  },
+  {
+    "step": 400,
+    "mean_reward": -0.5310695171356201,
+    "mean_dissonance": 0.1195023626826776,
+    "top_triads": [
+      [
+        "sus2_8_9_12",
+        8
+      ],
+      [
+        "major_4_5_6",
+        4
+      ],
+      [
+        "minor_10_12_15",
+        3
+      ]
+    ]
+  },
+  {
+    "step": 450,
+    "mean_reward": -0.18810337781906128,
+    "mean_dissonance": 0.09529188152776161,
+    "top_triads": [
+      [
+        "diminished",
+        4
+      ],
+      [
+        "sus2_8_9_12",
+        4
+      ],
+      [
+        "augmented",
+        3
+      ]
+    ]
+  },
+  {
+    "step": 500,
+    "mean_reward": -0.0569922998547554,
+    "mean_dissonance": 0.056992300978883484,
+    "top_triads": [
+      [
+        "non-musical (r=[1.490,3.442])",
+        1
+      ],
+      [
+        "non-musical (r=[1.572,2.670])",
+        1
+      ],
+      [
+        "non-musical (r=[1.719,2.310])",
+        1
+      ]
+    ]
+  },
+  {
+    "step": 550,
+    "mean_reward": -0.05213187262415886,
+    "mean_dissonance": 0.05213186976450703,
+    "top_triads": [
+      [
+        "non-musical (r=[2.162,3.708])",
+        1
+      ],
+      [
+        "non-musical (r=[1.845,3.050])",
+        1
+      ],
+      [
+        "non-musical (r=[1.863,2.917])",
+        1
+      ]
+    ]
+  },
+  {
+    "step": 600,
+    "mean_reward": -0.04878292232751846,
+    "mean_dissonance": 0.0487829238101631,
+    "top_triads": [
+      [
+        "non-musical (r=[1.881,2.627])",
+        1
+      ],
+      [
+        "non-musical (r=[2.274,3.302])",
+        1
+      ],
+      [
+        "non-musical (r=[1.360,2.139])",
+        1
+      ]
+    ]
+  },
+  {
+    "step": 650,
+    "mean_reward": -0.051068805158138275,
+    "mean_dissonance": 0.051068800885460695,
+    "top_triads": [
+      [
+        "augmented",
+        3
+      ],
+      [
+        "non-musical (r=[1.785,3.567])",
+        1
+      ],
+      [
+        "non-musical (r=[2.356,4.177])",
+        1
+      ]
+    ]
+  },
+  {
+    "step": 700,
+    "mean_reward": -0.044662103056907654,
+    "mean_dissonance": 0.04466210463149891,
+    "top_triads": [
+      [
+        "non-musical (r=[1.721,3.015])",
+        1
+      ],
+      [
+        "non-musical (r=[1.435,2.459])",
+        1
+      ],
+      [
+        "non-musical (r=[2.239,3.462])",
+        1
+      ]
+    ]
+  },
+  {
+    "step": 750,
+    "mean_reward": -0.04466923326253891,
+    "mean_dissonance": 0.0446692349841353,
+    "top_triads": [
+      [
+        "non-musical (r=[1.785,2.704])",
+        2
+      ],
+      [
+        "non-musical (r=[1.702,2.441])",
+        1
+      ],
+      [
+        "non-musical (r=[1.508,2.006])",
+        1
+      ]
+    ]
+  },
+  {
+    "step": 800,
+    "mean_reward": -0.037970349192619324,
+    "mean_dissonance": 0.03797034696757978,
+    "top_triads": [
+      [
+        "non-musical (r=[1.249,1.748])",
+        1
+      ],
+      [
+        "non-musical (r=[1.618,2.393])",
+        1
+      ],
+      [
+        "non-musical (r=[1.637,2.414])",
+        1
+      ]
+    ]
+  },
+  {
+    "step": 850,
+    "mean_reward": -0.031290650367736816,
+    "mean_dissonance": 0.03129065139502585,
+    "top_triads": [
+      [
+        "non-musical (r=[1.674,2.357])",
+        1
+      ],
+      [
+        "non-musical (r=[1.304,1.737])",
+        1
+      ],
+      [
+        "non-musical (r=[2.183,2.916])",
+        1
+      ]
+    ]
+  },
+  {
+    "step": 900,
+    "mean_reward": -0.03547363728284836,
+    "mean_dissonance": 0.0354736343288742,
+    "top_triads": [
+      [
+        "non-musical (r=[1.360,1.692])",
+        1
+      ],
+      [
+        "non-musical (r=[1.632,2.063])",
+        1
+      ],
+      [
+        "non-musical (r=[1.637,2.152])",
+        1
+      ]
+    ]
+  },
+  {
+    "step": 950,
+    "mean_reward": -0.03133700415492058,
+    "mean_dissonance": 0.03133700555835009,
+    "top_triads": [
+      [
+        "non-musical (r=[1.521,2.126])",
+        2
+      ],
+      [
+        "non-musical (r=[2.009,2.387])",
+        1
+      ],
+      [
+        "non-musical (r=[1.429,1.852])",
+        1
+      ]
+    ]
+  },
+  {
+    "step": 999,
+    "mean_reward": -0.0266285240650177,
+    "mean_dissonance": 0.026628524306849886,
+    "top_triads": [
+      [
+        "non-musical (r=[1.457,1.973])",
+        2
+      ],
+      [
+        "non-musical (r=[1.737,2.316])",
+        1
+      ],
+      [
+        "non-musical (r=[1.551,2.040])",
+        1
+      ]
+    ]
+  }
+]

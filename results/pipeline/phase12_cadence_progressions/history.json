@@ -1,0 +1,149 @@
+[
+  {
+    "step": 0,
+    "mean_reward": -15.55020523071289,
+    "mean_cadence_arc": 0.007231661654300044,
+    "mean_expectation_arc": -0.05821723072193531,
+    "mean_dissonance": 0.604305975760127
+  },
+  {
+    "step": 50,
+    "mean_reward": -8.153360366821289,
+    "mean_cadence_arc": 0.049029849039352244,
+    "mean_expectation_arc": -0.08281726267333062,
+    "mean_dissonance": 0.4398072200887434
+  },
+  {
+    "step": 100,
+    "mean_reward": -3.3024730682373047,
+    "mean_cadence_arc": 0.004599104780235877,
+    "mean_expectation_arc": -0.09113132112787807,
+    "mean_dissonance": 0.30031426941348893
+  },
+  {
+    "step": 150,
+    "mean_reward": -2.0958409309387207,
+    "mean_cadence_arc": 0.00014434162272137716,
+    "mean_expectation_arc": -0.10014529402613692,
+    "mean_dissonance": 0.23847524887220203
+  },
+  {
+    "step": 200,
+    "mean_reward": -1.1803863048553467,
+    "mean_cadence_arc": 0.00593163882625593,
+    "mean_expectation_arc": -0.1055883791704389,
+    "mean_dissonance": 0.21230115815625675
+  },
+  {
+    "step": 250,
+    "mean_reward": -1.9099985361099243,
+    "mean_cadence_arc": 0.008084377848675895,
+    "mean_expectation_arc": -0.11492278232790662,
+    "mean_dissonance": 0.24162988631416538
+  },
+  {
+    "step": 300,
+    "mean_reward": -1.7332082986831665,
+    "mean_cadence_arc": -0.062079686836676445,
+    "mean_expectation_arc": -0.11535944329412601,
+    "mean_dissonance": 0.21565801509175814
+  },
+  {
+    "step": 350,
+    "mean_reward": -1.617722749710083,
+    "mean_cadence_arc": -0.042984924556713947,
+    "mean_expectation_arc": -0.12114750140386729,
+    "mean_dissonance": 0.21307995356746645
+  },
+  {
+    "step": 400,
+    "mean_reward": -1.699360966682434,
+    "mean_cadence_arc": 0.00397917113786799,
+    "mean_expectation_arc": -0.1254951413484547,
+    "mean_dissonance": 0.21397574715737472
+  },
+  {
+    "step": 450,
+    "mean_reward": -1.9881258010864258,
+    "mean_cadence_arc": 0.009305177899184574,
+    "mean_expectation_arc": -0.10246050112900622,
+    "mean_dissonance": 0.22983958887596254
+  },
+  {
+    "step": 500,
+    "mean_reward": -2.523317813873291,
+    "mean_cadence_arc": 0.017313455668782698,
+    "mean_expectation_arc": -0.11630662451715082,
+    "mean_dissonance": 0.231972229591407
+  },
+  {
+    "step": 550,
+    "mean_reward": -2.2253873348236084,
+    "mean_cadence_arc": 0.02822821889091428,
+    "mean_expectation_arc": -0.11851528942139622,
+    "mean_dissonance": 0.22507097144415633
+  },
+  {
+    "step": 600,
+    "mean_reward": -1.9543352127075195,
+    "mean_cadence_arc": 0.03546249928191376,
+    "mean_expectation_arc": -0.10535770108381781,
+    "mean_dissonance": 0.22204205515831837
+  },
+  {
+    "step": 650,
+    "mean_reward": -1.3582950830459595,
+    "mean_cadence_arc": 0.0037788138421604184,
+    "mean_expectation_arc": -0.10505927283725011,
+    "mean_dissonance": 0.21321631510850447
+  },
+  {
+    "step": 700,
+    "mean_reward": -2.4043233394622803,
+    "mean_cadence_arc": -0.10130724156936519,
+    "mean_expectation_arc": -0.10939341258408403,
+    "mean_dissonance": 0.2516043947703841
+  },
+  {
+    "step": 750,
+    "mean_reward": -1.8627424240112305,
+    "mean_cadence_arc": -0.01967752409027503,
+    "mean_expectation_arc": -0.09763548736043491,
+    "mean_dissonance": 0.23865280097705727
+  },
+  {
+    "step": 800,
+    "mean_reward": -3.2341361045837402,
+    "mean_cadence_arc": 0.027311139874250358,
+    "mean_expectation_arc": -0.08874480670499715,
+    "mean_dissonance": 0.2615230648370199
+  },
+  {
+    "step": 850,
+    "mean_reward": -3.307736873626709,
+    "mean_cadence_arc": 0.03975473441939797,
+    "mean_expectation_arc": -0.10641409155705228,
+    "mean_dissonance": 0.26647871096472375
+  },
+  {
+    "step": 900,
+    "mean_reward": -2.952498197555542,
+    "mean_cadence_arc": 0.008050131725298023,
+    "mean_expectation_arc": -0.1066466160871572,
+    "mean_dissonance": 0.2682416124852861
+  },
+  {
+    "step": 950,
+    "mean_reward": -3.13966965675354,
+    "mean_cadence_arc": -0.023344664085619027,
+    "mean_expectation_arc": -0.10670843114636058,
+    "mean_dissonance": 0.2617953055809832
+  },
+  {
+    "step": 999,
+    "mean_reward": -3.1536805629730225,
+    "mean_cadence_arc": 0.02858868001259051,
+    "mean_expectation_arc": -0.09082340231947024,
+    "mean_dissonance": 0.255142620533076
+  }
+]
