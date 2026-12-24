@@ -69,11 +69,9 @@ def main():
                   f'{float(adv.std()):>7.3f} '
                   f'{grads["gru"]:>8.4f} {grads["pos"]:>8.4f} {grads["out"]:>8.4f}')
 
-    # Trace the snap-mixing log_prob to show why snap=0 produces zero
-    # gradients on means: rsample without detach makes
-    # d(log_prob)/d(mean) cancel out (sample - mean reduces to std*eps
-    # which has no mean dependence). Snap mixes in a non-differentiable
-    # value, restoring a non-zero gradient through mean.
+    # Snapping moves the note after it is drawn, so the snapped value can
+    # have a very different log_prob from the draw. sample() therefore
+    # scores the raw draw; this trace shows how large the gap would be.
     print("\n=== Snap-mixing log_prob trace (scale_snap=0.8) ===")
     gen = _ADAPTERS["autoregressive"].build()
     gen._freq_std_clamp = -2.0
@@ -89,7 +87,7 @@ def main():
     mean = torch.sigmoid(mean_raw) * (gen._log_hi - gen._log_lo) + gen._log_lo
     std = torch.exp(log_std)
     dist = torch.distributions.Normal(mean, std)
-    sample = dist.rsample().clamp(gen._log_lo, gen._log_hi)
+    sample = dist.sample().clamp(gen._log_lo, gen._log_hi)
     snapped = _snap_to_scale(sample.unsqueeze(0), gen._scale_table).squeeze(0)
     mixed = 0.2 * sample + 0.8 * snapped
     print(f"mean:   {mean.detach().tolist()}")

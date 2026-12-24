@@ -62,10 +62,10 @@ def plot_autoregressive_melody(results_dir="results/phase11_autoregressive_melod
     idx = rng.choice(len(melodies), size=6, replace=False)
     for k, i in enumerate(idx):
         m = melodies[i]
-        axes[1, 0].plot(np.log2(m) * 12, marker="o", markersize=4,
+        axes[1, 0].plot(np.log2(m / 440.0) * 12, marker="o", markersize=4,
                          lw=1.5, alpha=0.85)
     axes[1, 0].set_xlabel("Note position")
-    axes[1, 0].set_ylabel("Pitch (semitones above A0)")
+    axes[1, 0].set_ylabel("Pitch (semitones from A4)")
     axes[1, 0].set_title("6 sample melodies (full autoregressive run)")
     axes[1, 0].grid(alpha=0.3)
 
@@ -83,7 +83,7 @@ def plot_autoregressive_melody(results_dir="results/phase11_autoregressive_melod
     axes[1, 1].grid(alpha=0.3)
 
     # Pitch class histogram
-    pc_all = (np.log2(melodies.flatten()) * 12.0) % 12.0
+    pc_all = (np.log2(melodies.flatten() / 440.0) * 12.0) % 12.0
     axes[1, 2].hist(pc_all, bins=48, color="C0", alpha=0.85)
     axes[1, 2].set_xlim(0, 12)
     axes[1, 2].set_xlabel("Pitch class (semitones above A)")

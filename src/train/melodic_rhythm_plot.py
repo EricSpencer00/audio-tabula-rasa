@@ -65,13 +65,13 @@ def plot_melodic_rhythm(results_dir="results/phase4_5_melodic_rhythm"):
         f = freqs[i]
         o = onsets[i]
         # log2(f) in semitones for visualization
-        st = np.log2(f) * 12.0
+        st = np.log2(f / 440.0) * 12.0
         axes[1, 0].scatter(o, st + k * 0.5, s=40, color=colors[k], alpha=0.9)
         for ti, si in zip(o, st):
             axes[1, 0].plot([ti, ti], [si + k * 0.5 - 0.1, si + k * 0.5 + 0.1],
                             color=colors[k], lw=2)
     axes[1, 0].set_xlabel("Onset time (s)")
-    axes[1, 0].set_ylabel("Pitch (semitones above A0, ↑ offset per sample)")
+    axes[1, 0].set_ylabel("Pitch (semitones from A4, ↑ offset per sample)")
     axes[1, 0].set_title("Piano-roll view (6 sampled patterns)")
     axes[1, 0].grid(alpha=0.3)
 
@@ -85,7 +85,7 @@ def plot_melodic_rhythm(results_dir="results/phase4_5_melodic_rhythm"):
     axes[1, 1].grid(alpha=0.3, axis="y")
 
     # Pitch-class histogram
-    pc_all = (np.log2(freqs.flatten()) * 12.0) % 12.0
+    pc_all = (np.log2(freqs.flatten() / 440.0) * 12.0) % 12.0
     axes[1, 2].hist(pc_all, bins=48, color="C0", alpha=0.8)
     axes[1, 2].set_xlim(0, 12)
     axes[1, 2].set_xlabel("Pitch class (semitones above A)")

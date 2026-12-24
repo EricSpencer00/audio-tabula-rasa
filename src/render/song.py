@@ -188,14 +188,15 @@ def arrange_chord_track(song: Song, chord_seqs: np.ndarray,
 
 def arrange_bass_track(song: Song, chord_seqs: np.ndarray,
                        instrument: str = "bass_pluck",
-                       beats_per_bass: int = 2) -> Song:
+                       beats_per_bass: int = 2,
+                       bars_per_chord: int = 1) -> Song:
     """
     Walking-ish bass: play the lowest note of the current chord on
-    every `beats_per_bass`-th beat.
+    every `beats_per_bass`-th beat. `bars_per_chord` must match the value
+    given to `arrange_chord_track`, or the bass drifts off the harmony.
     """
     track = Track(instrument_name=instrument, gain=0.9)
     chords = chord_seqs.reshape(-1, chord_seqs.shape[-1])
-    bars_per_chord = max(1, song.n_bars // max(1, len(chords)))
     n_hits = int(song.total_beats / beats_per_bass)
     for k in range(n_hits):
         beat = k * beats_per_bass

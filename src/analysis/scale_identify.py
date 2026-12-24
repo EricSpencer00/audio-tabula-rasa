@@ -37,9 +37,9 @@ def _cluster_pitch_classes(pcs: Iterable[float],
     pcs = np.asarray(pcs, dtype=np.float64) % 12.0
     out = []
     for pc in pcs:
-        nearest = int(round(pc)) % 12
+        nearest = int(round(pc))          # 12 wraps to 0 below
         if abs(pc - nearest) * 100 <= tol_cents:
-            out.append(nearest)
+            out.append(nearest % 12)
     return np.unique(out)
 
 
@@ -100,11 +100,12 @@ def closest_bp_pattern(ratios: Iterable[float],
 
 def melody_scale_distribution(melodies, tol_cents: float = 50.0):
     """For a batch of melodies, identify each one's closest scale and
-    return a Counter of (scale_name, root) tuples."""
+    return a Counter of (scale_name, root) tuples. Roots are semitones
+    above A (A4 = 440 Hz)."""
     from collections import Counter
     out = Counter()
     for m in melodies:
-        pcs = (np.log2(m) * 12.0) % 12.0
+        pcs = (np.log2(np.asarray(m) / 440.0) * 12.0) % 12.0
         name, root, _ = closest_12tet_scale(pcs, tol_cents)
         out[(name, root)] += 1
     return out

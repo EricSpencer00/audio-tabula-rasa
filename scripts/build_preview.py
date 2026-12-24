@@ -1,15 +1,15 @@
 """
 Build the GitHub Pages audio-preview site.
 
-Reads the rendered WAVs in `results/audio/` and the per-phase plots
-in `results/phase*/`, then writes a single static `preview/index.html`
+Reads the WAVs, plots and report that `python -m src.pipeline` wrote, then writes a single static `preview/index.html`
 that plays every phase's audio in the browser and shows the matching
 training-summary plot beside it.
 
-Run this after `python -m src.render.render_phases`.
+    python -m src.pipeline --preset small
+    python scripts/build_preview.py
 """
+import argparse
 import html
-import json
 import os
 import shutil
 import subprocess
@@ -19,151 +19,54 @@ from textwrap import dedent
 
 ROOT = Path(__file__).resolve().parents[1]
 PREVIEW = ROOT / "preview"
-AUDIO_DIR = ROOT / "results" / "audio"
 
 
-# One entry per playable phase. order is the page layout.
+# One entry per playable phase, in page order. `plot` is relative to the
+# results directory. Blurbs say what the reward asks for; measured numbers
+# belong in the report at the bottom, which is regenerated with the audio.
 PHASES = [
-    {
-        "id": "rlaif_melody_mock",
-        "name": "RLAIF demo — melody trained vs mock judge",
-        "wav": "rlaif_melody_mock.wav",
-        "blurb": (
-            "8 sample melodies from the Phase-3 generator after a "
-            "REINFORCE pass that uses a feature-based mock judge as "
-            "reward. Same loop accepts Qwen2.5-Omni-7B as the judge "
-            "instead — see scripts/judge_with_ollama.py and "
-            "src/train/rlaif_train.py --judge qwen."
-        ),
-    },
-    {
-        "id": "song",
-        "name": "Phase 14 — First composed song (16 bars)",
-        "wav": "song_first.wav",
-        "blurb": (
-            "Multi-track arrangement of trained generators: Phase-2 "
-            "progressions on a pad, plucked bass on the chord roots, "
-            "Phase-3 melodies quantized to a major pentatonic on the "
-            "lead, and a 4/4 backbeat. Closer to listenable music than "
-            "the per-phase demos but still robotic — work in progress."
-        ),
-    },
-    {
-        "id": "phase1",
-        "name": "Phase 1 — Interval discovery",
-        "wav": "phase1_intervals.wav",
-        "plot": "results/training_summary.png",
-        "blurb": (
-            "Two-frequency generator + Sethares dissonance reward. "
-            "Consonant intervals (major sixth / octave region) emerge "
-            "with no music data."
-        ),
-    },
-    {
-        "id": "phase2_triads",
-        "name": "Phase 2 — Triads",
-        "wav": "phase2_triads.wav",
-        "plot": "results/phase2_triads/triad_summary.png",
-        "blurb": (
-            "3-voice generator + pairwise Sethares + voice spread. "
-            "Discovers sus4 (6:8:9), major (4:5:6), augmented, and "
-            "diminished chords; prefers the upper register."
-        ),
-    },
-    {
-        "id": "phase2_prog",
-        "name": "Phase 2 — Chord progressions",
-        "wav": "phase2_progressions.wav",
-        "plot": "results/phase2_progressions/progression_summary.png",
-        "blurb": (
-            "Adds Tymoczko-style voice-leading cost. Mixed canonical "
-            "triads with smooth voice movement."
-        ),
-    },
-    {
-        "id": "phase3",
-        "name": "Phase 3 — Monophonic melodies",
-        "wav": "phase3_melodies.wav",
-        "plot": "results/phase3_melodies/melody_summary.png",
-        "blurb": (
-            "Sequential Sethares + Terhardt virtual-pitch salience + "
-            "pitch-class diversity. 4–5-PC melodic gestures emerge — "
-            "the top Western-scale match is the blues scale."
-        ),
-    },
-    {
-        "id": "phase4",
-        "name": "Phase 4 — Rhythm",
-        "wav": "phase4_rhythms.wav",
-        "plot": "results/phase4_rhythms/rhythm_summary.png",
-        "blurb": (
-            "Phase-coherence-based entrainment reward (linear "
-            "approximation to Large–Kolen 1994). Discovered tempo "
-            "peaks at ~120 BPM — inside Fraisse's preferred-tempo window."
-        ),
-    },
-    {
-        "id": "phase34",
-        "name": "Phase 3+4 — Cross-paired melodic rhythm",
-        "wav": "phase34_melodic_rhythm.wav",
-        "blurb": (
-            "Phase-3 melody pitches placed at Phase-4 rhythm onsets — "
-            "no joint training, just synthesis composition."
-        ),
-    },
-    {
-        "id": "phase45",
-        "name": "Phase 4.5 — Joint melodic rhythm",
-        "wav": "phase45_melodic_rhythm.wav",
-        "plot": "results/phase4_5_melodic_rhythm/melodic_rhythm_summary.png",
-        "blurb": (
-            "Single MLP emits (pitch, IOI) pairs. Reward = melody + "
-            "rhythm, jointly optimized. Tonal salience reaches 0.73 "
-            "while phase coherence holds at 0.69."
-        ),
-    },
-    {
-        "id": "phase7",
-        "name": "Phase 7 — 2-voice counterpoint",
-        "wav": "phase7_counterpoint.wav",
-        "plot": "results/phase7_counterpoint/counterpoint_summary.png",
-        "blurb": (
-            "Banded per-voice generator + horizontal/vertical Sethares + "
-            "voice-crossing penalty. Zero crossings, P5–octave vertical "
-            "intervals."
-        ),
-    },
-    {
-        "id": "phase13_3v",
-        "name": "Phase 13 — 3-voice chorale",
-        "wav": "phase13_3voice_counterpoint.wav",
-        "plot": "results/phase13_3voice_counterpoint/counterpoint_summary.png",
-        "blurb": (
-            "Same architecture, n_voices=3. Best-checkpoint reward +5.33, "
-            "stratified voice lines with zero crossings."
-        ),
-    },
-    {
-        "id": "phase13_4v",
-        "name": "Phase 13 — 4-voice chorale",
-        "wav": "phase13_4voice_counterpoint.wav",
-        "plot": "results/phase13_4voice_counterpoint/counterpoint_summary.png",
-        "blurb": (
-            "n_voices=4. Six vertical pairs to satisfy — the limit of "
-            "banded-MLP + REINFORCE at this training budget."
-        ),
-    },
-    {
-        "id": "phase8b",
-        "name": "Phase 8b — Bohlen-Pierce triads (odd-partial timbre)",
-        "wav": "phase8b_bp_triads_odd_timbre.wav",
-        "plot": "results/phase8b_bp_triads/bp_triads_summary.png",
-        "blurb": (
-            "Same triad generator, partials=odd. Discovered chords "
-            "cluster on BP-style ratios (≈ 5:7:9). Rendered with "
-            "odd-only-harmonic synthesis so you hear the matching timbre."
-        ),
-    },
+    ("song", "Composed song (16 bars)", None,
+     "Hand-written arrangement of learned material: Phase 2 progressions on "
+     "a pad with plucked bass, Phase 3 melodies snapped to a pentatonic "
+     "scale, and a fixed 4/4 drum pattern. The drums, scale and layout are "
+     "not learned."),
+    ("phase1_intervals", "Phase 1: intervals", "training_summary.png",
+     "Two tones, rewarded for low Sethares roughness."),
+    ("phase2_triads", "Phase 2: triads", "phase2_triads/triad_summary.png",
+     "Three voices, pairwise roughness plus a minimum spacing."),
+    ("phase2_progressions", "Phase 2: chord progressions",
+     "phase2_progressions/progression_summary.png",
+     "Four chords, with a voice-leading cost between neighbours."),
+    ("phase3_melodies", "Phase 3: melodies",
+     "phase3_melodies/melody_summary.png",
+     "Eight notes: roughness between neighbours, virtual-pitch salience, "
+     "and a floor on distinct pitch classes."),
+    ("phase4_rhythms", "Phase 4: rhythms",
+     "phase4_rhythms/rhythm_summary.png",
+     "Eight onsets, rewarded for phase coherence at some tempo."),
+    ("phase34_melodic_rhythm", "Phases 3 + 4 combined", None,
+     "Phase 3 pitches played at Phase 4 onsets. No joint training."),
+    ("phase45_melodic_rhythm", "Phase 4.5: joint pitch and rhythm",
+     "phase4_5_melodic_rhythm/melodic_rhythm_summary.png",
+     "One network emits pitches and timing under both rewards."),
+    ("phase7_counterpoint", "Phase 7: two voices",
+     "phase7_counterpoint/counterpoint_summary.png",
+     "Melody reward per voice plus roughness between voices."),
+    ("phase13_3voice_counterpoint", "Phase 13: three voices",
+     "phase13_3voice_counterpoint/counterpoint_summary.png",
+     "The Phase 7 reward with three voices."),
+    ("phase13_4voice_counterpoint", "Phase 13: four voices",
+     "phase13_4voice_counterpoint/counterpoint_summary.png",
+     "The Phase 7 reward with four voices."),
+    ("phase8b_bp_triads_odd_timbre", "Phase 8b: triads, odd partials",
+     "phase8b_bp_triads/bp_triads_summary.png",
+     "Phase 2 triads trained and rendered with odd partials only."),
+    ("phase11_autoregressive_melody", "Phase 11: autoregressive melodies",
+     "phase11_autoregressive_melody/autoregressive_melody_summary.png",
+     "A GRU writes 16 notes in order, with a bonus for repetition."),
+    ("phase12_cadence_progressions", "Phase 12: tension and release",
+     "phase12_cadence_progressions/cadence_progression_summary.png",
+     "Progressions rewarded for rougher middle chords than end chords."),
 ]
 
 
@@ -187,6 +90,9 @@ def _git_subject():
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--results-dir", default="results/pipeline")
+    results = ROOT / parser.parse_args().results_dir
     PREVIEW.mkdir(parents=True, exist_ok=True)
     audio_out = PREVIEW / "audio"
     audio_out.mkdir(exist_ok=True)
@@ -194,43 +100,42 @@ def main():
     plot_out.mkdir(exist_ok=True)
 
     sections = []
-    for phase in PHASES:
-        wav_src = AUDIO_DIR / phase["wav"]
+    for name, title, plot, blurb in PHASES:
+        wav_src = results / "audio" / f"{name}.wav"
         if not wav_src.exists():
             print(f"[skip] missing {wav_src}", file=sys.stderr)
             continue
         shutil.copy2(wav_src, audio_out / wav_src.name)
 
         plot_html = ""
-        if "plot" in phase:
-            plot_src = ROOT / phase["plot"]
-            if plot_src.exists():
-                shutil.copy2(plot_src, plot_out / f"{phase['id']}.png")
-                plot_html = (
-                    f'<img class="plot" src="plots/{phase["id"]}.png" '
-                    f'alt="{html.escape(phase["name"])} plot">'
-                )
+        if plot and (results / plot).exists():
+            shutil.copy2(results / plot, plot_out / f"{name}.png")
+            plot_html = (f'<img class="plot" src="plots/{name}.png" '
+                         f'alt="{html.escape(title)} plot">')
 
         sections.append(
             dedent(f"""
-            <section id="{phase['id']}">
-              <h2>{html.escape(phase['name'])}</h2>
-              <p>{html.escape(phase['blurb'])}</p>
+            <section id="{name}">
+              <h2>{html.escape(title)}</h2>
+              <p>{html.escape(blurb)}</p>
               <audio controls preload="metadata"
-                     src="audio/{phase['wav']}"></audio>
+                     src="audio/{wav_src.name}"></audio>
               {plot_html}
             </section>
         """).strip()
         )
+    if not sections:
+        sys.exit(f"no audio under {results}/audio; run "
+                 "`python -m src.pipeline` first")
 
     sha = _git_short_sha()
     subject = _git_subject()
     body = "\n".join(sections)
 
     report = ""
-    rpt_path = ROOT / "results" / "QUANTITATIVE_REPORT.txt"
-    if rpt_path.exists():
-        report = html.escape(rpt_path.read_text())
+    for rpt_path in (results / "SUMMARY.md", results / "REPORT.txt"):
+        if rpt_path.exists():
+            report += html.escape(rpt_path.read_text()) + "\n"
 
     html_doc = dedent(f"""\
         <!DOCTYPE html>
@@ -263,10 +168,10 @@ def main():
           <h1>audio-tabula-rasa</h1>
           <p class="commit">commit <a href="https://github.com/EricSpencer00/audio-tabula-rasa/commit/{sha}">{sha}</a> — {html.escape(subject)}</p>
           <p>
-            A music generator trained against psychoacoustic physics rewards
-            only — no MIDI, no audio corpus, no learned vocoder. Every audio
-            file below is freshly rendered from the model weights in this
-            commit by an additive sine-bank synthesizer.
+            Small generators trained against psychoacoustic rewards only: no
+            MIDI, no audio corpus, no learned vocoder. The rewards and task
+            constraints are hand-designed. CI trains and renders everything
+            below from scratch for this commit.
           </p>
           {body}
           <section id="report">

@@ -14,12 +14,15 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
 import torch
 
-from src.render.synth import SAMPLE_RATE
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from src.render.synth import write_wav
 from src.reward.theory_judge import theory_reward_breakdown
 
 
@@ -29,6 +32,7 @@ def main():
     p.add_argument("--generator", required=True,
                    choices=["melody_v7", "melody_v3", "melody_v4",
                             "melody_v5", "melody_v6", "autoregressive",
+                            "autoregressive_expressive",
                             "counterpoint", "counterpoint_3v",
                             "counterpoint_4v", "melody_v8_vocal"])
     p.add_argument("--n-samples", type=int, default=5)
@@ -91,10 +95,8 @@ def main():
             breakdown = theory_reward_breakdown(freqs_np)
 
         # Save WAV
-        import scipy.io.wavfile
         wav_path = out_path / f"sample_{i}.wav"
-        audio_int16 = np.clip(audio * 32767, -32768, 32767).astype(np.int16)
-        scipy.io.wavfile.write(str(wav_path), SAMPLE_RATE, audio_int16)
+        write_wav(wav_path, audio)
 
         total = sum(breakdown.values())
         results.append({"file": str(wav_path), "total": total, **breakdown})

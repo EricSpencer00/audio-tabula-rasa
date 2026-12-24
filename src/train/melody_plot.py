@@ -52,7 +52,7 @@ def plot_melodies(results_dir="results/phase3_melodies"):
     axes[0, 2].grid(alpha=0.3)
 
     # Pitch-class histogram across all final melodies
-    pc_all = (np.log2(final.flatten()) * 12.0) % 12.0
+    pc_all = (np.log2(final.flatten() / 440.0) * 12.0) % 12.0
     axes[1, 0].hist(pc_all, bins=48, color="C0", alpha=0.75)
     axes[1, 0].set_xlabel("Pitch class (semitones above A)")
     axes[1, 0].set_ylabel("Note count")
@@ -69,7 +69,7 @@ def plot_melodies(results_dir="results/phase3_melodies"):
     axes[1, 1].bar(keys, [counts[k] for k in keys], color="C2", alpha=0.85)
     axes[1, 1].set_xlabel("Distinct pitch classes per melody")
     axes[1, 1].set_ylabel(f"Count (of {len(final)} melodies)")
-    axes[1, 1].set_title("Scale size discovered")
+    axes[1, 1].set_title("Pitch classes per melody")
     axes[1, 1].set_xticks(range(0, 9))
     axes[1, 1].grid(alpha=0.3, axis="y")
 
@@ -77,10 +77,10 @@ def plot_melodies(results_dir="results/phase3_melodies"):
     rng = np.random.default_rng(0)
     sample_idx = rng.choice(len(final), size=8, replace=False)
     for idx in sample_idx:
-        axes[1, 2].plot(np.log2(final[idx]) * 12, marker="o",
+        axes[1, 2].plot(np.log2(final[idx] / 440.0) * 12, marker="o",
                         markersize=4, alpha=0.7)
     axes[1, 2].set_xlabel("Note position")
-    axes[1, 2].set_ylabel("log₂(f) · 12  (semitones above A0)")
+    axes[1, 2].set_ylabel("Pitch (semitones from A4)")
     axes[1, 2].set_title("Sample melodies (8 random)")
     axes[1, 2].grid(alpha=0.3)
 
