@@ -1,7 +1,7 @@
 name: audio-preview
 
-# Re-render every phase's audio on every commit and publish a single
-# play-in-browser preview page to GitHub Pages.
+# Retrain and re-render every physics-only phase on every commit, and
+# publish a single play-in-browser preview page to GitHub Pages.
 on:
   push:
     branches: [main]
@@ -36,41 +36,13 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Sanity-check reward functions
+      - name: Tests (includes an end-to-end smoke run)
         run: |
           pip install pytest
           python -m pytest tests/ -q
 
-      - name: Train Phase 1 (fresh, per commit)
-        run: |
-          python -m src.train.reinforce --steps 1500 --seed 0
-          python -m src.train.plot
-
-      - name: Render audio for every committed phase
-        run: |
-          python -m src.render.render_phases
-
-      - name: Render the composed song (Phase 14)
-        run: |
-          python -m src.render.render_song
-
-      - name: Print quantitative report
-        run: |
-          python -m src.analysis.report | tee results/QUANTITATIVE_REPORT.txt
-
-      - name: Extract feature summary for each WAV
-        run: |
-          python -c "
-          from pathlib import Path
-          from src.analysis.audio_features import extract_directory
-          out = Path('results/AUDIO_FEATURES.txt')
-          lines = []
-          for f in extract_directory('results/audio'):
-              lines.append(f.text())
-              lines.append('')
-          out.write_text('\n'.join(lines))
-          print('wrote', out)
-          "
+      - name: Train, plot, render and report every phase
+        run: python -m src.pipeline --preset small
 
       - name: Build preview site
         run: |
