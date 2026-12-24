@@ -23,6 +23,7 @@ from src.generator.autoregressive_melody import (
 )
 from src.generator.rhythm_generator import RhythmGenerator
 from src.generator.toy_generator import ToyIntervalGenerator
+from src.generator.interval_generator import IntervalGenerator
 from src.train.rlaif_train import _ADAPTERS, _render_and_score
 
 
@@ -282,6 +283,7 @@ class TestReinforceGradientFlow:
 
     @pytest.mark.parametrize("name,build,sample_kwargs", [
         ("toy", lambda: ToyIntervalGenerator(), {}),
+        ("interval", lambda: IntervalGenerator(), {}),
         ("melody", lambda: MelodyGenerator(n_notes=8), {}),
         ("expressive_melody", lambda: ExpressiveMelodyGenerator(n_notes=8), {}),
         ("autoregressive",

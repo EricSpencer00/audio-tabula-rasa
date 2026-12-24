@@ -31,7 +31,8 @@ PHASES = [
      "scale, and a fixed 4/4 drum pattern. The drums, scale and layout are "
      "not learned."),
     ("phase1_intervals", "Phase 1: intervals", "training_summary.png",
-     "Two tones, rewarded for low Sethares roughness."),
+     "A random lower note and a learned interval above it, rewarded for "
+     "low Sethares roughness. Unison is ruled out."),
     ("phase2_triads", "Phase 2: triads", "phase2_triads/triad_summary.png",
      "Three voices, pairwise roughness plus a minimum spacing."),
     ("phase2_progressions", "Phase 2: chord progressions",

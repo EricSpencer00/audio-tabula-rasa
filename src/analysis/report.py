@@ -45,79 +45,32 @@ def _table(rows, headers):
 
 # ---------- per-phase reports ----------------------------------------
 
-def phase1_intervals(results_root="results"):
-    from src.reward.psychoacoustic import ratio_label
-    print("=" * 60)
-    print("Phase 1 — intervals (harmonic timbre)")
-    print("=" * 60)
+def intervals(results_root, title, partials):
+    """Phases 1, 8 and 8c: how well learned intervals match the timbre."""
     import torch
-    from src.generator.toy_generator import ToyIntervalGenerator
-    p = Path(results_root) / "toy_generator.pt"
-    if not p.exists():
-        print(f"  missing {p}")
+    from src.analysis import consonance_minima as cm
+    from src.generator.interval_generator import (
+        IntervalGenerator, load_interval_checkpoint)
+    print("=" * 60)
+    print(title)
+    print("=" * 60)
+    gen = load_interval_checkpoint(results_root)
+    if gen is None:
+        print(f"  missing interval checkpoint in {results_root}")
         return
-    gen = ToyIntervalGenerator()
-    gen.load_state_dict(torch.load(p))
-    gen.eval()
     torch.manual_seed(0)
     with torch.no_grad():
-        f, _ = gen.sample(512)
-    rs = (f.max(dim=1).values / f.min(dim=1).values).cpu().numpy()
-    labels = [ratio_label(float(p[0]), float(p[1])) for p in f.cpu().numpy()]
-    top = Counter(labels).most_common(5)
-    print(f"  median ratio: {np.median(rs):.3f}")
-    print(f"  top labels:")
-    for k, v in top:
-        print(f"    {v:4d}  {k}")
-    print()
-
-
-def phase8_intervals_odd(results_root="results/phase8_bohlen_pierce"):
-    from src.reward.psychoacoustic import ratio_label
-    print("=" * 60)
-    print("Phase 8 — intervals (ODD-partial timbre)")
-    print("=" * 60)
-    import torch
-    from src.generator.toy_generator import ToyIntervalGenerator
-    p = Path(results_root) / "toy_generator.pt"
-    if not p.exists():
-        print(f"  missing {p}")
-        return
-    gen = ToyIntervalGenerator()
-    gen.load_state_dict(torch.load(p))
-    gen.eval()
-    torch.manual_seed(0)
-    with torch.no_grad():
-        f, _ = gen.sample(512)
-    rs = (f.max(dim=1).values / f.min(dim=1).values).cpu().numpy()
-    print(f"  median ratio: {np.median(rs):.3f}")
-    # Bohlen-Pierce relevant labels
-    bp_targets = [
-        (1.0, "1:1"),
-        (1.190, "25:21"),
-        (1.286, "9:7"),
-        (1.4, "7:5"),
-        (1.5, "3:2"),
-        (1.667, "5:3"),
-        (1.8, "9:5"),
-        (1.857, "13:7"),
-        (2.0, "2:1"),
-        (2.143, "15:7"),
-        (2.333, "7:3"),
-        (2.5, "5:2"),
-        (3.0, "3:1 tritave"),
-    ]
-
-    def bp_label(r):
-        best = min(bp_targets, key=lambda t: abs(t[0] - r))
-        if abs(best[0] - r) / best[0] < 0.04:
-            return best[1]
-        return f"other (r={r:.3f})"
-
-    labels = [bp_label(r) for r in rs]
-    print(f"  top BP-style labels:")
-    for k, v in Counter(labels).most_common(5):
-        print(f"    {v:4d}  {k}")
+        f = gen.sample(2048)[0].numpy()
+    guess, scores = cm.identify_timbre(f)
+    print(f"  closer than 1.5 semitones: {cm.unison_fraction(f):.1%}")
+    print("  within 10 cents of a roughness minimum, by timbre: "
+          + ", ".join(f"{k} {v:.1%}" for k, v in scores.items()))
+    print(f"  best-matching timbre: {guess} (trained on {partials})")
+    if isinstance(gen, IntervalGenerator):
+        found, total, _ = cm.coverage(gen.settled_intervals(),
+                                      gen.bin_roots(), partials)
+        print(f"  minima up to the octave that some latent settled on, "
+              f"over {gen.n_root_bins} lower notes: {found}/{total}")
     print()
 
 
@@ -244,33 +197,6 @@ def phase7_counterpoint(results_root="results/phase7_counterpoint"):
     print()
 
 
-def phase8c_intervals_inharmonic(results_root="results/phase8c_inharmonic"):
-    from src.reward.psychoacoustic import ratio_label
-    print("=" * 60)
-    print("Phase 8c — intervals (INHARMONIC partials, negative control)")
-    print("=" * 60)
-    import torch
-    from src.generator.toy_generator import ToyIntervalGenerator
-    p = Path(results_root) / "toy_generator.pt"
-    if not p.exists():
-        print(f"  missing {p}")
-        return
-    gen = ToyIntervalGenerator()
-    gen.load_state_dict(torch.load(p))
-    gen.eval()
-    torch.manual_seed(0)
-    with torch.no_grad():
-        f, _ = gen.sample(512)
-    rs = (f.max(dim=1).values / f.min(dim=1).values).cpu().numpy()
-    labels = [ratio_label(float(p[0]), float(p[1])) for p in f.cpu().numpy()]
-    top = Counter(labels).most_common(5)
-    print(f"  median ratio: {np.median(rs):.3f}")
-    print(f"  top labels (under Western tuning):")
-    for k, v in top:
-        print(f"    {v:4d}  {k}")
-    print()
-
-
 def phase13_n_voice(results_root: str, n_voices_label: str):
     from src.reward.counterpoint import (shared_tonal_salience,
                                           vertical_dissonance,
@@ -358,14 +284,16 @@ def phase12_cadence(results_root="results/phase12_cadence_progressions"):
 def run_all(results_dir="results"):
     root = Path(results_dir)
     print()
-    phase1_intervals(root)
+    intervals(root, "Phase 1 — intervals (harmonic timbre)", "harmonic")
     phase2_triads(root / "phase2_triads")
     phase3_melodies(root / "phase3_melodies")
     phase4_rhythms(root / "phase4_rhythms")
     phase7_counterpoint(root / "phase7_counterpoint")
-    phase8_intervals_odd(root / "phase8_bohlen_pierce")
+    intervals(root / "phase8_bohlen_pierce",
+              "Phase 8 — intervals (ODD-partial timbre)", "odd")
     phase8b_triads_odd(root / "phase8b_bp_triads")
-    phase8c_intervals_inharmonic(root / "phase8c_inharmonic")
+    intervals(root / "phase8c_inharmonic",
+              "Phase 8c — intervals (INHARMONIC partials)", "inharmonic")
     phase11_autoregressive_melody(root / "phase11_autoregressive_melody")
     phase12_cadence(root / "phase12_cadence_progressions")
     phase13_n_voice(root / "phase13_3voice_counterpoint", "3")

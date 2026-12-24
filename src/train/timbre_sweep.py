@@ -19,12 +19,11 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from src.generator.toy_generator import ToyIntervalGenerator
-from src.reward.psychoacoustic import consonance_reward
-from src.train.reinforce import compute_rewards, train
+from src.generator.interval_generator import load_interval_checkpoint
+from src.train.reinforce import train
 
 
-def sweep(alphas, n_steps: int = 1500, seeds=(0, 1, 2),
+def sweep(alphas, n_steps: int = 9000, seeds=(0, 1, 2),
           out_dir: str = "results/phase9_timbre_sweep"):
     """For each α, train one model per seed and report the pooled
     discovered-ratio distribution. With REINFORCE the dissonance
@@ -45,9 +44,7 @@ def sweep(alphas, n_steps: int = 1500, seeds=(0, 1, 2),
                 partials=alpha,
                 out_dir=str(alpha_dir),
             )
-            gen = ToyIntervalGenerator()
-            gen.load_state_dict(torch.load(alpha_dir / "toy_generator.pt"))
-            gen.eval()
+            gen = load_interval_checkpoint(alpha_dir)
             torch.manual_seed(seed)
             with torch.no_grad():
                 f, _ = gen.sample(512)
@@ -78,7 +75,7 @@ def sweep(alphas, n_steps: int = 1500, seeds=(0, 1, 2),
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--n-steps", type=int, default=1500)
+    parser.add_argument("--n-steps", type=int, default=9000)
     parser.add_argument("--n-seeds", type=int, default=3)
     parser.add_argument("--n-alphas", type=int, default=7)
     parser.add_argument("--out-dir", type=str,

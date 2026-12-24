@@ -6,7 +6,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import torch
 
-from src.generator.toy_generator import ToyIntervalGenerator
+from src.generator.interval_generator import load_interval_checkpoint
 from src.reward.psychoacoustic import total_dissonance
 
 
@@ -64,17 +64,14 @@ def plot_sweep(results_dir="results/phase9_timbre_sweep"):
             alpha_dir = p / f"alpha_{alpha:.2f}_seed{seed}"
             if not alpha_dir.exists():
                 alpha_dir = p / f"alpha_{alpha:.2f}"   # fallback to old layout
-            try:
-                gen = ToyIntervalGenerator()
-                gen.load_state_dict(torch.load(alpha_dir / "toy_generator.pt"))
-                gen.eval()
-                torch.manual_seed(seed)
-                with torch.no_grad():
-                    f, _ = gen.sample(512)
-                rs = (f.max(dim=1).values / f.min(dim=1).values).cpu().numpy()
-                rs_pool.append(rs)
-            except FileNotFoundError:
+            gen = load_interval_checkpoint(alpha_dir)
+            if gen is None:
                 continue
+            torch.manual_seed(seed)
+            with torch.no_grad():
+                f, _ = gen.sample(512)
+            rs = (f.max(dim=1).values / f.min(dim=1).values).cpu().numpy()
+            rs_pool.append(rs)
         if not rs_pool:
             continue
         rs_all = np.concatenate(rs_pool)

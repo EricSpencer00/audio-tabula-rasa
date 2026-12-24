@@ -38,10 +38,10 @@ from src.generator.chord_generator import (
     ChordProgressionGenerator, TriadGenerator,
 )
 from src.generator.counterpoint_generator import CounterpointGenerator
+from src.generator.interval_generator import IntervalGenerator
 from src.generator.melodic_rhythm_generator import MelodicRhythmGenerator
 from src.generator.melody_generator import MelodyGenerator
 from src.generator.rhythm_generator import RhythmGenerator
-from src.generator.toy_generator import ToyIntervalGenerator
 from src.train import (
     autoregressive_melody_train, cadence_progression_train,
     counterpoint_train, melodic_rhythm_train, melody_train, reinforce,
@@ -67,13 +67,13 @@ class Phase:
     full: int
 
 
-def _toy(partials):
+def _intervals(partials):
     return dict(
-        checkpoint="toy_generator.pt",
-        build=ToyIntervalGenerator,
+        checkpoint="interval_generator.pt",
+        build=IntervalGenerator,
         train=lambda **kw: reinforce.train(partials=partials, **kw),
         score=lambda f: reinforce.compute_rewards(f, partials).numpy(),
-        small=1000, full=1500)
+        small=9000, full=9000)
 
 
 def _triads(partials):
@@ -99,7 +99,7 @@ def _counterpoint(n_voices):
 
 
 PHASES = {
-    "phase1": Phase("1: intervals, harmonic timbre", "", **_toy("harmonic")),
+    "phase1": Phase("1: intervals, harmonic timbre", "", **_intervals("harmonic")),
     "phase2_triads": Phase("2: triads", "phase2_triads",
                            **_triads("harmonic")),
     "phase2_progressions": Phase(
@@ -126,11 +126,11 @@ PHASES = {
     "phase7": Phase("7: counterpoint, 2 voices", "phase7_counterpoint",
                     **_counterpoint(2)),
     "phase8": Phase("8: intervals, odd partials", "phase8_bohlen_pierce",
-                    **_toy("odd")),
+                    **_intervals("odd")),
     "phase8b": Phase("8b: triads, odd partials", "phase8b_bp_triads",
                      **_triads("odd")),
     "phase8c": Phase("8c: intervals, inharmonic partials",
-                     "phase8c_inharmonic", **_toy("inharmonic")),
+                     "phase8c_inharmonic", **_intervals("inharmonic")),
     "phase11": Phase(
         "11: autoregressive melodies", "phase11_autoregressive_melody",
         "autoregressive_melody_generator.pt", AutoregressiveMelodyGenerator,
@@ -160,6 +160,10 @@ def random_outputs(gen, n: int, rng: np.random.Generator):
         t = np.sort(rng.uniform(0.0, DURATION * 0.95, (n, count)), axis=1)
         return torch.tensor(t, dtype=torch.float32)
 
+    if isinstance(gen, IntervalGenerator):
+        low = pitches(n, math.log(gen.ROOT_MIN), math.log(gen.ROOT_MAX))
+        up = torch.tensor(rng.uniform(0.0, gen.SPAN, n), dtype=torch.float32)
+        return (torch.stack([low, low * 2 ** (up / 12)], 1),)
     if isinstance(gen, RhythmGenerator):
         return (onsets(gen.n_onsets),)
     if isinstance(gen, CounterpointGenerator):

@@ -5,13 +5,17 @@ Side-by-side comparison of:
 - the interval-ratio distribution discovered by REINFORCE under each
 """
 import json
-from collections import Counter
 from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
+import torch
 
-from src.reward.psychoacoustic import ratio_label, total_dissonance
+from src.analysis.consonance_minima import roughness_minima
+from src.generator.interval_generator import (
+    IntervalGenerator, load_interval_checkpoint,
+)
+from src.reward.psychoacoustic import total_dissonance
 
 
 def _load_history(results_dir: Path):
@@ -19,22 +23,34 @@ def _load_history(results_dir: Path):
         return json.load(f)
 
 
-def _final_ratios(results_dir: Path):
-    """Recover the final ratios from the saved generator + samples."""
-    try:
-        import torch
-
-        from src.generator.toy_generator import ToyIntervalGenerator
-        gen = ToyIntervalGenerator()
-        gen.load_state_dict(torch.load(results_dir / "toy_generator.pt"))
-        gen.eval()
+def draw_learned_intervals(ax, results_dir, partials):
+    """Learned interval against lower note, over the true minima."""
+    gen = load_interval_checkpoint(results_dir)
+    if gen is None:
+        ax.text(0.5, 0.5, f"missing {results_dir}", ha="center",
+                va="center", transform=ax.transAxes)
+        return
+    if not isinstance(gen, IntervalGenerator):     # runs from older code
         torch.manual_seed(0)
         with torch.no_grad():
-            f, _ = gen.sample(512)
-        f = f.cpu().numpy()
-        return (f.max(axis=1) / f.min(axis=1))
-    except FileNotFoundError:
-        return None
+            f = gen.sample(512)[0].numpy()
+        ax.hist(f.max(axis=1) / f.min(axis=1), bins=80, range=(1.0, 3.1))
+        ax.set_xlabel("Discovered frequency ratio")
+        return
+    roots = np.geomspace(gen.ROOT_MIN, gen.ROOT_MAX, 60)
+    for k, r in enumerate(roots):
+        m = roughness_minima(float(r), partials) / 100
+        ax.plot(np.full(len(m), r), m, "s", color="0.75", ms=7, mew=0,
+                label="minimum of the roughness curve" if k == 0 else None)
+    x = gen.bin_roots().numpy()
+    y = gen.settled_intervals().numpy()
+    ax.plot(np.tile(x, (len(y), 1)), y, "o", color="C0", ms=3, zorder=3)
+    ax.plot([], [], "o", color="C0", ms=3, label="learned interval")
+    ax.set_xlabel("Lower note (Hz)")
+    ax.set_ylabel("Interval above it (semitones)")
+    ax.set_ylim(0, gen.SPAN + 0.5)
+    ax.set_yticks(range(0, 25, 2))
+    ax.legend(loc="lower right", fontsize=8)
 
 
 def plot_comparison(harmonic_dir="results",
@@ -72,18 +88,8 @@ def plot_comparison(harmonic_dir="results",
             axes[0, col].text(r, diss.max() * 1.02, name,
                               fontsize=7, ha="center", color="gray")
 
-        rs = _final_ratios(src)
-        if rs is None:
-            axes[1, col].text(0.5, 0.5, f"missing {src}",
-                              ha="center", va="center",
-                              transform=axes[1, col].transAxes)
-            continue
-        axes[1, col].hist(rs, bins=80, range=(1.0, 3.1),
-                          color="C0", alpha=0.85)
-        axes[1, col].set_xlim(1.0, 3.1)
-        axes[1, col].set_xlabel("Discovered frequency ratio")
-        axes[1, col].set_ylabel("Sample count (of 512)")
-        axes[1, col].set_title(f"Discovered intervals — {partials}")
+        draw_learned_intervals(axes[1, col], src, partials)
+        axes[1, col].set_title(f"Learned intervals — {partials} partials")
         axes[1, col].grid(alpha=0.3, axis="y")
 
     plt.tight_layout()
